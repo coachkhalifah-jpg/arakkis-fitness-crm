@@ -182,7 +182,8 @@ function createParticles(pixels) {
   PV.gl.bufferData(PV.gl.ARRAY_BUFFER, new Float32Array(colors), PV.gl.STATIC_DRAW);
 
   PV.geometry = { posBuf, colBuf, count: PV.particles.length };
-  console.log(`Particles created: ${PV.particles.length}`);
+  // Re-apply latest canvas size in case a resize landed during image load.
+  handleResize();
   animate();
 }
 
@@ -285,7 +286,7 @@ function handleMouseMove(e) {
 function handleResize() {
   // Use the actual element size (100svh/100% container) instead of
   // innerWidth/innerHeight to avoid "zoomed" scaling on mobile browsers.
-  if (!PV.canvas || !PV.gl || !PV.geometry || !PV.posArray) return;
+  if (!PV.canvas || !PV.gl) return;
 
   const { cssW, cssH } = getParticleCanvasSize();
 
@@ -294,6 +295,10 @@ function handleResize() {
   const dpr = Math.min(devicePixelRatio || 1, 2);
   PV.canvas.width = Math.floor(cssW * dpr);
   PV.canvas.height = Math.floor(cssH * dpr);
+
+  // Image/particle geometry may still be loading; keep the backing store
+  // current so createParticles picks up the latest size.
+  if (!PV.geometry || !PV.posArray || !PV.particles?.length) return;
 
   const cx = PV.canvas.width / 2;
   const cy = PV.canvas.height / 2;

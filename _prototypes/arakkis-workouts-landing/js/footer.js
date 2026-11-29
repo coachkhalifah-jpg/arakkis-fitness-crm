@@ -277,12 +277,20 @@ const CFG = {
     simReady = false;
     simulator = null;
     readState = null;
-    if (wgl?.gl) {
-      const lose = wgl.gl.getExtension("WEBGL_lose_context");
-      lose?.loseContext();
-    }
+    const oldWgl = wgl;
     wgl = null;
     simCanvas = null;
+    // Defer loseContext so in-flight shader XHRs can finish against a live
+    // context; generation checks already ignore stale Simulator ready callbacks.
+    if (oldWgl?.gl) {
+      setTimeout(() => {
+        try {
+          oldWgl.gl.getExtension("WEBGL_lose_context")?.loseContext();
+        } catch {
+          // ignore teardown errors on already-lost contexts
+        }
+      }, 2000);
+    }
   }
 
   function initGpuSim(onReady) {
