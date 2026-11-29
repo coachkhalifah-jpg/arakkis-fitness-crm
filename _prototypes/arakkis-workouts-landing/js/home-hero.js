@@ -4,9 +4,7 @@ const hero = document.querySelector(".hero");
 const heroHeader = document.querySelector(".hero-header");
 const particleCanvas = document.querySelector(".particle-canvas");
 const particleHeader = document.querySelector(".particle-header");
-const particleHeaderText = particleHeader
-  ? particleHeader.querySelector("h1")
-  : null;
+const particleHeaderText = particleHeader ? particleHeader.querySelector("h1") : null;
 
 function setupCursorTilt({ container, target }) {
   if (!container || !target) return;
