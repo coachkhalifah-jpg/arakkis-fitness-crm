@@ -12,8 +12,8 @@ try {
 gsap.registerPlugin(SplitText);
 
 const menuItems = [
-  { label: "Home", route: "/" },
-  { label: "Events", route: "http://localhost:3000/events" },
+  { label: "Home Work", route: "/" },
+  { label: "Events portal", route: "http://localhost:3000/events" },
   { label: "Bookings", route: "http://localhost:3000/manage-bookings" },
 ];
 
@@ -42,16 +42,16 @@ function buildNav() {
       <div class="menu-col" data-col="0">
         <div class="menu-content-group">
           <p>&copy; Arakkis</p>
-          <p>Boutique movement</p>
+          <p>Home Work</p>
           <p>Prototype</p>
         </div>
         <div class="menu-content-group">
-          <p>Studio</p>
-          <p>Classes &amp; community</p>
+          <p>Surface</p>
+          <p>Take-home timers</p>
         </div>
         <div class="menu-content-group">
-          <p>Also</p>
-          <p>Take-home timers</p>
+          <p>Not this page</p>
+          <p>Events portal stays at /</p>
         </div>
         <div class="menu-content-group">
           <p>Status</p>
@@ -60,9 +60,9 @@ function buildNav() {
       </div>
       <div class="menu-col" data-col="1">
         <div class="menu-content-group">
-          <p>Start</p>
+          <p>Also</p>
+          <a href="http://localhost:3000/">Events portal</a>
           <a href="http://localhost:3000/events">Browse events</a>
-          <a href="http://localhost:3000/">Public portal</a>
         </div>
         <div class="menu-content-group">
           <p>Look</p>
@@ -70,7 +70,7 @@ function buildNav() {
         </div>
         <div class="menu-content-group">
           <p>Note</p>
-          <p>Template as reference only</p>
+          <p>Separate from /</p>
           <p>Not production UI</p>
         </div>
       </div>
