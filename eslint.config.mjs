@@ -11,6 +11,8 @@ const eslintConfig = [
       "coverage/**",
       "playwright-report/**",
       "test-results/**",
+      // Isolated design prototypes (vanilla WebGL/GSAP; not Next/React app code)
+      "_prototypes/**",
     ],
   },
 ];

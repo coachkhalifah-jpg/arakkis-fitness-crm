@@ -9,6 +9,7 @@
   "scripts": {
     "dev": "next dev",
     "uat:start": "node scripts/start-uat.mjs",
+    "uat:start:alt": "node scripts/start-uat-alt.mjs",
     "dev:stack": "pnpm db:start && pnpm dev",
     "build": "next build",
     "start": "next start",
