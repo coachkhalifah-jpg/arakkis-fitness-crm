@@ -101,6 +101,18 @@ if (listeners.length > 0) {
 
 console.log(`Starting Arakkis UAT (alt) on http://${HOST}:${PORT}`);
 console.log("Reuses existing local Supabase — no fixture reset, no second database.");
+if (PORT === 3001) {
+  console.log(
+    "Auth redirects: ensure local Supabase was restarted after config.toml allowlisted :3001.",
+  );
+} else {
+  console.warn(
+    `Auth warning: port ${PORT} is not in supabase/config.toml additional_redirect_urls by default.`,
+  );
+  console.warn(
+    "Password-reset / redirectTo flows may silently fail until you add this exact origin and restart Supabase.",
+  );
+}
 
 const child = spawn("pnpm", ["exec", "next", "dev", "--hostname", HOST, "--port", String(PORT)], {
   cwd: repoRoot,
