@@ -286,8 +286,8 @@
   height: 15vw;
   min-height: 200px;
   padding: 2rem;
-  background: none;
-  border: 2px solid var(--d);
+  background: color-mix(in srgb, var(--l) 4%, transparent);
+  border: 2px solid color-mix(in srgb, var(--l) 35%, transparent);
 }
 
 .clients-marquee-item img {
@@ -297,6 +297,8 @@
   pointer-events: none;
   user-select: none;
   transform: scale(1.25);
+  /* Placeholder marks are dark-on-dark; keep readable on bone/black field */
+  filter: invert(1) grayscale(1) brightness(1.15);
 }
 
 @media (min-width: 1000px) {
