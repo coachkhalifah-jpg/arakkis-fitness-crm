@@ -3,13 +3,8 @@ import { Observer } from "gsap/Observer";
 
 gsap.registerPlugin(Observer);
 
-const clients = [
-  { name: "Cloudform", logo: "/clients/client-logo-1.png" },
-  { name: "Opal", logo: "/clients/client-logo-2.png" },
-  { name: "Oasis", logo: "/clients/client-logo-3.png" },
-  { name: "Arc", logo: "/clients/client-logo-4.png" },
-  { name: "Mainpoint", logo: "/clients/client-logo-5.png" },
-];
+// Empty until Coach supplies real Home Work proof marks; do not show lemon-bureau placeholders.
+const clients = [];
 
 const RADII = ["0.75rem", "5rem"];
 
@@ -125,6 +120,7 @@ function buildMarquee() {
 // ─── INIT ─────────────────────────────────────────────────────────────────────
 
 function init() {
+  if (!clients.length) return;
   const built = buildMarquee();
   if (!built) return;
   const { row1, row2 } = built;
