@@ -6,7 +6,7 @@
   width: 100%;
   height: 100svh;
   overflow: hidden;
-  background-color: var(--l);
+  background-color: var(--d);
   text-align: center;
   transform-style: preserve-3d;
   perspective: 1000px;
@@ -32,7 +32,8 @@
   width: 100%;
   padding: 2.5rem;
   color: var(--l);
-  mix-blend-mode: difference;
+  mix-blend-mode: normal;
+  opacity: 0.85;
 }
 
 .hero .hero-footer .hero-footer-col {

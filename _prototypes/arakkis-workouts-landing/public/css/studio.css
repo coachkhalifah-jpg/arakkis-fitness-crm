@@ -3,7 +3,7 @@
   width: 100%;
   height: 100svh;
   overflow: hidden;
-  background-color: var(--l);
+  background-color: var(--d);
 }
 
 .studio-hero-img {
@@ -72,7 +72,7 @@
 
 .studio-hero-copy h1 {
   font-size: 40vw;
-  color: var(--d);
+  color: var(--l);
 }
 
 .studio-hero .hero-footer {
@@ -86,7 +86,8 @@
   width: 100%;
   padding: 2.5rem;
   color: var(--l);
-  mix-blend-mode: difference;
+  mix-blend-mode: normal;
+  opacity: 0.85;
 }
 
 .studio-hero .hero-footer .hero-footer-col {

@@ -42,16 +42,16 @@ function buildNav() {
       <div class="menu-col" data-col="0">
         <div class="menu-content-group">
           <p>&copy; Arakkis</p>
-          <p>Home Workouts</p>
+          <p>Boutique movement</p>
           <p>Prototype</p>
         </div>
         <div class="menu-content-group">
-          <p>Section</p>
-          <p>Take-home timers</p>
+          <p>Studio</p>
+          <p>Classes &amp; community</p>
         </div>
         <div class="menu-content-group">
-          <p>Portal</p>
-          <p>Events stay separate</p>
+          <p>Also</p>
+          <p>Take-home timers</p>
         </div>
         <div class="menu-content-group">
           <p>Status</p>
@@ -60,17 +60,17 @@ function buildNav() {
       </div>
       <div class="menu-col" data-col="1">
         <div class="menu-content-group">
-          <p>Product</p>
-          <a href="http://localhost:3000/">Main portal</a>
+          <p>Start</p>
           <a href="http://localhost:3000/events">Browse events</a>
+          <a href="http://localhost:3000/">Public portal</a>
         </div>
         <div class="menu-content-group">
-          <p>Track</p>
-          <p>Workouts</p>
+          <p>Look</p>
+          <p>Black · bone · quiet</p>
         </div>
         <div class="menu-content-group">
           <p>Note</p>
-          <p>Template-adapted prototype</p>
+          <p>Template as reference only</p>
           <p>Not production UI</p>
         </div>
       </div>
