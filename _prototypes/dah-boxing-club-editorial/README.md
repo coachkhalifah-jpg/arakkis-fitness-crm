@@ -8,7 +8,7 @@ Mobile-first conversion landing inspired by the flyer + Coach mockups, with a Za
 
 ## Hero
 
-1. Black field + huge bold type (**You've made it** / **DAH Boxing Club**)
+1. Black field + huge bold type (**DAH Boxing Club**)
 2. Scroll-pin expands art-only flyer (`public/flyer-art.jpg`) — no baked-in text, no aberration
 3. Light Falls Church / Winter 2027 meta fades as the art opens
 

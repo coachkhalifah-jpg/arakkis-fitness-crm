@@ -137,7 +137,7 @@ export function Hero() {
       id="top"
       ref={rootRef}
       className="hero-pin relative h-[100svh] overflow-hidden bg-ink"
-      aria-label="You've made it — DAH Boxing Club"
+      aria-label="DAH Boxing Club"
     >
       <div className="hero-art absolute inset-0 z-0 overflow-hidden bg-cream will-change-[transform,clip-path]">
         <img
@@ -148,15 +148,15 @@ export function Hero() {
       </div>
 
       <div className="pointer-events-none absolute inset-0 z-10 flex flex-col items-center justify-center px-[var(--spacing-gutter)]">
-        <h1 className="flex w-full max-w-[22rem] flex-col items-center gap-1 text-center sm:max-w-none">
+        <h1 className="flex w-full max-w-[18ch] flex-col items-center text-center">
           <span className="hero-title-a reveal-mask block w-full overflow-hidden">
-            <span className="hero-line block whitespace-nowrap text-[clamp(2.15rem,11.5vw,6.5rem)] font-extrabold uppercase leading-[0.88] tracking-[-0.04em] text-cream">
-              You&apos;ve made it
+            <span className="hero-line block text-[clamp(2.6rem,13vw,7rem)] font-extrabold uppercase leading-[0.88] tracking-[-0.04em] text-cream">
+              DAH Boxing
             </span>
           </span>
           <span className="hero-title-b reveal-mask mt-1 block w-full overflow-hidden">
-            <span className="hero-line block whitespace-nowrap text-[clamp(1.9rem,10vw,5.75rem)] font-extrabold uppercase leading-[0.88] tracking-[-0.04em] text-orange">
-              DAH Boxing Club
+            <span className="hero-line block text-[clamp(2.6rem,13vw,7rem)] font-extrabold uppercase leading-[0.88] tracking-[-0.04em] text-orange">
+              Club
             </span>
           </span>
         </h1>
