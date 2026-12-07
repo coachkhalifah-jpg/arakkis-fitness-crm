@@ -1,0 +1,27 @@
+import { RevealText } from "../components/RevealText";
+
+export function FinalCta() {
+  return (
+    <section className="bg-orange px-[var(--spacing-gutter)] py-[var(--spacing-section)] text-ink">
+      <div className="mx-auto max-w-lg">
+        <RevealText
+          as="h2"
+          className="text-[clamp(2.4rem,11vw,3.5rem)] font-extrabold uppercase leading-[0.9] tracking-[-0.02em]"
+          lines={["Come here.", "Get stronger.", "Together."]}
+          stagger={0.12}
+        />
+
+        <a
+          href="#book"
+          className="mt-10 flex h-14 w-full items-center justify-center bg-ink text-sm font-bold uppercase tracking-[0.12em] text-cream"
+        >
+          Book your free trial ↗
+        </a>
+
+        <p className="mt-8 text-center text-xs font-medium text-ink/75">
+          Questions? Contact Coach Khalifah.
+        </p>
+      </div>
+    </section>
+  );
+}
