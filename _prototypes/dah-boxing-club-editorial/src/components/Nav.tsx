@@ -1,11 +1,13 @@
 import { useEffect, useState } from "react";
 
-const links = [
-  { href: "#program", label: "Program" },
-  { href: "#train", label: "Train" },
-  { href: "#season", label: "Season" },
-  { href: "#faq", label: "FAQ" },
-  { href: "#book", label: "Book" },
+const menuLinks = [
+  { n: "01", href: "#top", label: "home" },
+  { n: "02", href: "#programs", label: "programs" },
+  { n: "03", href: "#purpose", label: "purpose" },
+  { n: "04", href: "#culture", label: "culture" },
+  { n: "05", href: "#coach", label: "coach" },
+  { n: "06", href: "#seasons", label: "seasons" },
+  { n: "07", href: "#faq", label: "questions" },
 ];
 
 export function Nav() {
@@ -13,7 +15,6 @@ export function Nav() {
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    // Stay transparent through the pinned hero reveal (~2svh of scroll)
     const onScroll = () =>
       setScrolled(window.scrollY > Math.round(window.innerHeight * 1.85));
     onScroll();
@@ -29,9 +30,8 @@ export function Nav() {
   }, [open]);
 
   const solid = scrolled || open;
-  const inkOnLight = solid;
-  const mark = inkOnLight ? "text-ink" : "text-cream";
-  const bar = inkOnLight ? "bg-ink" : "bg-cream";
+  const mark = solid ? "text-ink" : "text-cream";
+  const action = solid ? "text-ink" : "text-cream";
 
   return (
     <>
@@ -45,59 +45,75 @@ export function Nav() {
         <div className="mx-auto flex h-14 max-w-lg items-center justify-between px-[var(--spacing-gutter)]">
           <a
             href="#top"
-            className={`text-[0.65rem] font-semibold uppercase tracking-[0.16em] transition-colors ${mark}`}
+            className={`text-[0.7rem] font-semibold uppercase tracking-[0.14em] transition-colors ${mark}`}
             onClick={() => setOpen(false)}
           >
-            Coach Khalifah
+            DAH / Boxing Club
           </a>
-          <button
-            type="button"
-            aria-label={open ? "Close menu" : "Open menu"}
-            aria-expanded={open}
-            className="flex h-10 w-10 items-center justify-center"
-            onClick={() => setOpen((v) => !v)}
-          >
-            <span className="relative block h-3 w-5">
-              <span
-                className={`absolute left-0 top-0 h-[1.5px] w-full transition-transform ${bar} ${
-                  open ? "translate-y-[5px] rotate-45" : ""
-                }`}
-              />
-              <span
-                className={`absolute bottom-0 left-0 h-[1.5px] w-full transition-transform ${bar} ${
-                  open ? "-translate-y-[5px] -rotate-45" : ""
-                }`}
-              />
-            </span>
-          </button>
+          <div className="flex items-center gap-5">
+            <a
+              href="#programs"
+              className={`text-[0.7rem] font-semibold uppercase tracking-[0.14em] transition-colors ${action}`}
+              onClick={() => setOpen(false)}
+            >
+              Programs
+            </a>
+            <button
+              type="button"
+              aria-label={open ? "Close menu" : "Open menu"}
+              aria-expanded={open}
+              className={`text-[0.7rem] font-semibold uppercase tracking-[0.14em] transition-colors ${action}`}
+              onClick={() => setOpen((v) => !v)}
+            >
+              Menu
+            </button>
+          </div>
         </div>
       </header>
 
       {open && (
         <nav
-          className="fixed inset-0 z-40 flex flex-col justify-end bg-cream px-[var(--spacing-gutter)] pb-10 pt-20"
+          className="fixed inset-0 z-[60] flex flex-col bg-menu px-[var(--spacing-gutter)] pt-6 pb-8 text-ink"
           aria-label="Primary"
         >
-          <ul className="space-y-1 border-t border-line">
-            {links.map((link) => (
-              <li key={link.href} className="border-b border-line">
+          <div className="flex items-start justify-between">
+            <p className="text-[clamp(2.5rem,12vw,4rem)] font-semibold leading-none tracking-tight">
+              Menu
+            </p>
+            <button
+              type="button"
+              aria-label="Close menu"
+              className="mt-1 flex h-10 w-10 items-center justify-center rounded-full border border-ink/25 text-lg"
+              onClick={() => setOpen(false)}
+            >
+              ✕
+            </button>
+          </div>
+
+          <ul className="mt-8 flex-1 border-t border-ink/15">
+            {menuLinks.map((link) => (
+              <li key={link.href} className="border-b border-ink/15">
                 <a
                   href={link.href}
-                  className="block py-5 text-2xl font-extrabold uppercase tracking-tight text-ink"
+                  className="grid grid-cols-[2.5rem_1fr] items-baseline gap-3 py-4"
                   onClick={() => setOpen(false)}
                 >
-                  {link.label}
+                  <span className="text-sm font-medium text-ink/45">{link.n}</span>
+                  <span className="text-[1.35rem] font-semibold lowercase tracking-tight">
+                    {link.label}
+                  </span>
                 </a>
               </li>
             ))}
           </ul>
-          <a
-            href="#book"
-            className="mt-8 flex h-14 items-center justify-center bg-orange text-sm font-bold uppercase tracking-[0.12em] text-ink"
-            onClick={() => setOpen(false)}
-          >
-            Book two free classes ↗
-          </a>
+
+          <p className="mt-6 text-sm font-medium text-ink">
+            <span className="mr-2 inline-block h-2 w-2 rounded-full bg-ink align-middle" />
+            Falls Church, VA
+          </p>
+          <p className="mt-4 text-center text-xs text-ink/45">
+            © DAH Boxing Club
+          </p>
         </nav>
       )}
     </>

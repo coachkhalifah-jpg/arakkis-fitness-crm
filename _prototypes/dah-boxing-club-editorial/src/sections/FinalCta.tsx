@@ -6,16 +6,16 @@ export function FinalCta() {
       <div className="mx-auto max-w-lg">
         <RevealText
           as="h2"
-          className="text-[clamp(2.4rem,11vw,3.5rem)] font-extrabold uppercase leading-[0.9] tracking-[-0.02em]"
+          className="text-[clamp(2.3rem,11vw,3.4rem)] font-semibold uppercase leading-[0.9] tracking-[-0.03em]"
           lines={["Come here.", "Get stronger.", "Together."]}
           stagger={0.12}
         />
 
         <a
-          href="#book"
-          className="mt-10 flex h-14 w-full items-center justify-center bg-ink text-sm font-bold uppercase tracking-[0.12em] text-cream"
+          href="#programs"
+          className="mt-10 flex h-14 w-full items-center justify-center bg-ink text-sm font-semibold uppercase tracking-[0.12em] text-cream"
         >
-          Book your free trial ↗
+          Explore current programs ↗
         </a>
 
         <p className="mt-8 text-center text-xs font-medium text-ink/75">

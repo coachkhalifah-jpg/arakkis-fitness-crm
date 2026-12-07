@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Archivo", system-ui, sans-serif;
+  --font-sans: "Switzer", system-ui, sans-serif;
 
   --color-cream: #f3ede3;
   --color-cream-deep: #e8e0d4;
@@ -11,6 +11,7 @@
   --color-muted: #6b6560;
   --color-line: rgba(10, 10, 10, 0.14);
   --color-line-light: rgba(243, 237, 227, 0.16);
+  --color-menu: #ffffff;
 
   --spacing-gutter: clamp(1.25rem, 5vw, 1.75rem);
   --spacing-section: clamp(3.5rem, 12vw, 5.5rem);
@@ -48,12 +49,10 @@
   }
 
   [id] {
-    /* Match fixed nav height so hash jumps do not flash the prior section */
     scroll-margin-top: 3.5rem;
   }
 }
 
-/* Masked scroll-up reveal (Codegrid-style, no aberration) */
 .reveal-mask {
   display: block;
   overflow: hidden;
@@ -64,7 +63,7 @@
   will-change: transform;
 }
 
-/* Hero art starts clipped so first paint matches the scroll reveal */
+/* Hero campaign art starts clipped */
 .hero-art {
   clip-path: polygon(38% 22%, 62% 22%, 62% 78%, 38% 78%);
   -webkit-clip-path: polygon(38% 22%, 62% 22%, 62% 78%, 38% 78%);
@@ -87,4 +86,10 @@
   .hero-art img {
     transform: none;
   }
+}
+
+/* Curved wipe leading edge for resilience interstitial */
+.wipe-curve {
+  border-top-left-radius: 50% 18%;
+  border-top-right-radius: 50% 18%;
 }

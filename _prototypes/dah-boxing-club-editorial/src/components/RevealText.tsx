@@ -6,7 +6,6 @@ type Props = {
   className?: string;
   lineClassName?: string;
   children?: ReactNode;
-  /** Explicit reveal lines (preferred for multi-line titles) */
   lines?: string[];
   start?: string;
   stagger?: number;
@@ -47,6 +46,7 @@ type LabelProps = {
   title: string;
   tone?: "ink" | "orange" | "cream" | "on-orange";
   className?: string;
+  trailing?: string;
 };
 
 export function SectionLabel({
@@ -54,6 +54,7 @@ export function SectionLabel({
   title,
   tone = "ink",
   className = "",
+  trailing,
 }: LabelProps) {
   const ref = useRef<HTMLParagraphElement | null>(null);
   useScrollReveal(ref, { start: "top 90%", stagger: 0, duration: 0.75 });
@@ -68,15 +69,26 @@ export function SectionLabel({
           : "text-muted";
 
   return (
-    <p
-      ref={ref}
-      className={`text-[0.7rem] font-semibold uppercase tracking-[0.18em] ${color} ${className}`}
+    <div
+      className={`flex items-baseline justify-between gap-4 ${className}`}
     >
-      <span className="reveal-mask">
-        <span className="reveal-line">
-          {index} / {title}
+      <p
+        ref={ref}
+        className={`text-[0.7rem] font-semibold uppercase tracking-[0.18em] ${color}`}
+      >
+        <span className="reveal-mask">
+          <span className="reveal-line">
+            {index} / {title}
+          </span>
         </span>
-      </span>
-    </p>
+      </p>
+      {trailing ? (
+        <p className={`text-[0.7rem] font-semibold uppercase tracking-[0.14em] ${
+          tone === "orange" || tone === "cream" ? "text-cream/70" : "text-muted"
+        }`}>
+          {trailing}
+        </p>
+      ) : null}
+    </div>
   );
 }

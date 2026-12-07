@@ -4,27 +4,13 @@ Isolated Vite + React + Tailwind + GSAP prototype. Does **not** touch production
 
 ## Intent
 
-Mobile-first conversion landing inspired by the flyer + Coach mockups, with a Zajno-adjacent cream / ink / orange editorial system and Codegrid-style **masked scroll-up text reveals** (no aberration).
+Mobile-first conversion landing from Coach mockups + design brief addendum:
 
-## Hero
-
-1. Black field + huge bold type (**DAH Boxing Club**)
-2. Scroll-pin expands art-only flyer (`public/flyer-art.jpg`) — no baked-in text, no aberration
-3. Light Falls Church / Winter 2027 meta fades as the art opens
-
-## Sections (mockup order)
-
-| # | Section |
-|---|---------|
-| 01 | Current program — *The Fight Within* + trial CTA |
-| 02 | What we train |
-| 03 | Begin where you are |
-| 04 | Your coach |
-| 05 | Your season — *12 weeks. One commitment.* |
-| 06 | The schedule (+ drawer) |
-| 07 | The commitment — 2 free classes + reserve |
-| 08 | FAQ |
-| — | Final orange CTA |
+- Temporary typographic identity (**DAH / Boxing Club**) + **Switzer** (~600)
+- Opening: black oversized type → scroll-reveal **campaign art** (art-only)
+- Nav: **Programs** shortcut + full-screen **Menu** (Zajno-style numbered list)
+- IA from new mockups; **RESILIENCE.** as a one-off interstitial curved wipe
+- Other narrative sections use editorial scroll + masked title reveals (no full-page wipe system)
 
 ## Run
 
@@ -34,11 +20,25 @@ npm install
 npm run dev
 ```
 
-Opens at `http://127.0.0.1:5176`.
+→ `http://127.0.0.1:5176`
+
+## Section map
+
+| # | Section |
+|---|---------|
+| — | Hero (identity + campaign art reveal) |
+| 01 | Current programs — *The Fight Within* |
+| 02 | Our purpose |
+| 03 | Our culture |
+| 04 | The challenge |
+| — | Resilience interstitial wipe |
+| 05 | Your coach |
+| 06 | Our seasons |
+| 07 | FAQ |
+| — | Orange CTA + footer |
 
 ## Notes
 
-- Trial / reserve links point at `/register/dah-boxing-club` (production registration surface).
-- Pricing and Ramadan timing are labeled proposed / illustrative pending confirmation.
-- Mockup PNGs live under `docs/mockups/` for design reference.
-- Zajno motion recording not required for this pass; timing can be tuned later if needed.
+- Pricing / Ramadan timing labeled illustrative / pending approval
+- Seasonal artwork: `public/flyer-art.jpg` (replaceable)
+- Docs: `docs/DESIGN_BRIEF_ADDENDUM.md`, `docs/DECISIONS_FROM_COACH.md`, `docs/mockups-v2/`

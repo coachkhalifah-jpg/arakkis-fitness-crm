@@ -1,14 +1,14 @@
 import { Nav } from "./components/Nav";
-import { Begin } from "./sections/Begin";
+import { Challenge } from "./sections/Challenge";
 import { Coach } from "./sections/Coach";
-import { Commitment } from "./sections/Commitment";
+import { Culture } from "./sections/Culture";
 import { Faq } from "./sections/Faq";
 import { FinalCta } from "./sections/FinalCta";
 import { Hero } from "./sections/Hero";
 import { Program } from "./sections/Program";
-import { Schedule } from "./sections/Schedule";
-import { Season } from "./sections/Season";
-import { WhatWeTrain } from "./sections/WhatWeTrain";
+import { Purpose } from "./sections/Purpose";
+import { ResilienceWipe } from "./sections/ResilienceWipe";
+import { Seasons } from "./sections/Seasons";
 
 export default function App() {
   return (
@@ -17,17 +17,18 @@ export default function App() {
       <main>
         <Hero />
         <Program />
-        <WhatWeTrain />
-        <Begin />
+        <Purpose />
+        <Culture />
+        <Challenge />
+        <ResilienceWipe />
         <Coach />
-        <Season />
-        <Schedule />
-        <Commitment />
+        <Seasons />
         <Faq />
         <FinalCta />
       </main>
-      <footer className="border-t border-line bg-cream px-[var(--spacing-gutter)] py-8 text-center text-[0.65rem] uppercase tracking-[0.14em] text-muted">
-        DAH Boxing Club · Prototype · Powered by Arakkis infrastructure
+      <footer className="flex items-center justify-between bg-ink px-[var(--spacing-gutter)] py-6 text-[0.65rem] uppercase tracking-[0.14em] text-cream/45">
+        <span>DAH Boxing Club</span>
+        <span>Contact / Legal</span>
       </footer>
     </div>
   );

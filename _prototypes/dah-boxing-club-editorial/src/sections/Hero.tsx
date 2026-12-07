@@ -5,9 +5,8 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 gsap.registerPlugin(ScrollTrigger);
 
 /**
- * Boutique-style hero (mobile-optimized):
- * black field + huge bold type → scroll pin expands art-only flyer.
- * No aberration. Flyer has no baked-in text.
+ * Black oversized type → scroll-reveal campaign art.
+ * Eyebrow: You've made it. Headline fits on screen. No aberration.
  */
 export function Hero() {
   const rootRef = useRef<HTMLElement | null>(null);
@@ -27,23 +26,23 @@ export function Hero() {
     const imgWrap = root.querySelector<HTMLElement>(".hero-art");
     const img = root.querySelector<HTMLElement>(".hero-art img");
     const footer = root.querySelector<HTMLElement>(".hero-meta");
+    const eyebrow = root.querySelector<HTMLElement>(".hero-eyebrow");
     const lines = [lineA, lineB].filter(Boolean) as HTMLElement[];
 
     if (reduceMotion) {
       gsap.set(lines, { yPercent: 0 });
+      gsap.set([eyebrow, footer], { opacity: 1 });
       gsap.set(imgWrap, {
         clipPath: "polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)",
         rotation: 0,
       });
       gsap.set(img, { scale: 1 });
-      gsap.set([headerA, headerB], { opacity: 0.15, scale: 1 });
-      gsap.set(footer, { opacity: 0.85 });
+      gsap.set([headerA, headerB], { opacity: 0.12 });
       return;
     }
 
-    // Entrance: masked slide-up (Codegrid feel, no aberration)
     gsap.set(lines, { yPercent: 115 });
-    gsap.set(footer, { opacity: 0, y: 12 });
+    gsap.set([eyebrow, footer], { opacity: 0, y: 10 });
     gsap.set(imgWrap, {
       rotation: 28,
       clipPath: "polygon(38% 22%, 62% 22%, 62% 78%, 38% 78%)",
@@ -52,11 +51,12 @@ export function Hero() {
 
     const intro = gsap.timeline({ defaults: { ease: "power3.out" } });
     intro
-      .to(lines, { yPercent: 0, duration: 1.05, stagger: 0.14 }, 0.15)
-      .to(footer, { opacity: 0.85, y: 0, duration: 0.7 }, 0.55);
+      .to(eyebrow, { opacity: 1, y: 0, duration: 0.55 }, 0.05)
+      .to(lines, { yPercent: 0, duration: 1, stagger: 0.1 }, 0.12)
+      .to(footer, { opacity: 0.85, y: 0, duration: 0.65 }, 0.45);
 
     const pinDistance = () =>
-      `${Math.round(window.innerHeight * (window.innerWidth < 768 ? 2.15 : 2.75))}px`;
+      `${Math.round(window.innerHeight * (window.innerWidth < 768 ? 2.05 : 2.6))}px`;
 
     const trigger = ScrollTrigger.create({
       trigger: root,
@@ -71,22 +71,24 @@ export function Hero() {
         const w = window.innerWidth;
         const h = window.innerHeight;
 
-        // Titles fly apart + scale (same energy as boutique, tuned for longer mobile copy)
         if (headerA) {
           gsap.set(headerA, {
-            x: -w * 1.35 * p,
-            y: -h * 0.35 * p,
-            scale: 1 + 4.5 * p,
-            opacity: Math.max(0, 1 - p * 1.35),
+            x: -w * 1.2 * p,
+            y: -h * 0.28 * p,
+            scale: 1 + 3.8 * p,
+            opacity: Math.max(0, 1 - p * 1.4),
           });
         }
         if (headerB) {
           gsap.set(headerB, {
-            x: w * 1.35 * p,
-            y: h * 0.2 * p,
-            scale: 1 + 4.5 * p,
-            opacity: Math.max(0, 1 - p * 1.35),
+            x: w * 1.2 * p,
+            y: h * 0.18 * p,
+            scale: 1 + 3.8 * p,
+            opacity: Math.max(0, 1 - p * 1.4),
           });
+        }
+        if (eyebrow) {
+          gsap.set(eyebrow, { opacity: Math.max(0, 0.95 * (1 - p * 1.8)) });
         }
 
         const start = { tl: 38, tt: 22, tr: 62, tb: 22, br: 62, bb: 78, bl: 38, bbt: 78 };
@@ -104,11 +106,9 @@ export function Hero() {
             )`,
           });
         }
-        if (img) {
-          gsap.set(img, { scale: 2.05 - 1.05 * p });
-        }
+        if (img) gsap.set(img, { scale: 2.05 - 1.05 * p });
         if (footer) {
-          gsap.set(footer, { opacity: 0.85 * (1 - Math.min(1, p * 1.6)) });
+          gsap.set(footer, { opacity: 0.85 * (1 - Math.min(1, p * 1.7)) });
         }
       },
     });
@@ -147,24 +147,27 @@ export function Hero() {
         />
       </div>
 
-      <div className="pointer-events-none absolute inset-0 z-10 flex flex-col items-center justify-center px-[var(--spacing-gutter)]">
-        <h1 className="flex w-full max-w-[18ch] flex-col items-center text-center">
+      <div className="pointer-events-none absolute inset-0 z-10 flex flex-col justify-center px-[var(--spacing-gutter)] pt-10">
+        <p className="hero-eyebrow mb-4 text-[0.85rem] font-medium text-cream/80">
+          You&apos;ve made it.
+        </p>
+        <h1 className="flex w-full flex-col">
           <span className="hero-title-a reveal-mask block w-full overflow-hidden">
-            <span className="hero-line block text-[clamp(2.6rem,13vw,7rem)] font-extrabold uppercase leading-[0.88] tracking-[-0.04em] text-cream">
+            <span className="hero-line block text-[clamp(2.75rem,13vw,5.75rem)] font-semibold uppercase leading-[0.9] tracking-[-0.045em] text-cream">
               DAH Boxing
             </span>
           </span>
           <span className="hero-title-b reveal-mask mt-1 block w-full overflow-hidden">
-            <span className="hero-line block text-[clamp(2.6rem,13vw,7rem)] font-extrabold uppercase leading-[0.88] tracking-[-0.04em] text-orange">
-              Club
+            <span className="hero-line block text-[clamp(2.75rem,13vw,5.75rem)] font-semibold uppercase leading-[0.9] tracking-[-0.045em] text-orange">
+              Club.
             </span>
           </span>
         </h1>
       </div>
 
       <div className="hero-meta absolute inset-x-0 bottom-0 z-20 flex items-end justify-between px-[var(--spacing-gutter)] pb-8 text-[0.65rem] font-semibold uppercase tracking-[0.16em] text-cream/80">
-        <span>Falls Church, VA</span>
-        <span>Winter / 2027</span>
+        <span>Community boxing &amp; fitness</span>
+        <span aria-hidden>↓</span>
       </div>
     </section>
   );
