@@ -1,4 +1,5 @@
-import { useEffect, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
+import gsap from "gsap";
 
 const menuLinks = [
   { n: "01", href: "#top", label: "home" },
@@ -10,9 +11,25 @@ const menuLinks = [
   { n: "07", href: "#faq", label: "questions" },
 ];
 
+/** Closest free GSAP stand-in for Zajno --o6 (.19,1,.22,1) */
+const O6 = "expo.out";
+
 export function Nav() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [rendered, setRendered] = useState(false);
+
+  const panelRef = useRef<HTMLElement | null>(null);
+  const bgRef = useRef<HTMLDivElement | null>(null);
+  const titleRef = useRef<HTMLParagraphElement | null>(null);
+  const closeWrapRef = useRef<HTMLButtonElement | null>(null);
+  const closeRingRef = useRef<SVGCircleElement | null>(null);
+  const rowsRef = useRef<HTMLUListElement | null>(null);
+  const footerRef = useRef<HTMLDivElement | null>(null);
+  const menuBtnRef = useRef<HTMLButtonElement | null>(null);
+  const tlRef = useRef<gsap.core.Timeline | null>(null);
+  const openRef = useRef(false);
+  const titleId = useId();
 
   useEffect(() => {
     const onScroll = () =>
@@ -23,15 +40,161 @@ export function Nav() {
   }, []);
 
   useEffect(() => {
+    openRef.current = open;
+    document.body.classList.toggle("no-scroll", open);
     document.body.style.overflow = open ? "hidden" : "";
     return () => {
+      document.body.classList.remove("no-scroll");
       document.body.style.overflow = "";
     };
   }, [open]);
 
-  const solid = scrolled || open;
-  const mark = solid ? "text-ink" : "text-cream";
-  const action = solid ? "text-ink" : "text-cream";
+  const closeMenu = () => {
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const bg = bgRef.current;
+    const title = titleRef.current;
+    const closeBtn = closeWrapRef.current;
+    const rowTexts =
+      rowsRef.current?.querySelectorAll<HTMLElement>(".menu-row-text") ?? [];
+    const rules =
+      rowsRef.current?.querySelectorAll<HTMLElement>(".menu-rule") ?? [];
+    const footer = footerRef.current;
+
+    const finish = () => {
+      setOpen(false);
+      setRendered(false);
+      panelRef.current?.setAttribute("data-open", "false");
+      menuBtnRef.current?.focus();
+    };
+
+    if (reduce || !bg) {
+      finish();
+      return;
+    }
+
+    tlRef.current?.kill();
+    const tl = gsap.timeline({
+      defaults: { ease: "power2.in" },
+      onComplete: finish,
+    });
+    tlRef.current = tl;
+
+    tl.to([title, footer, ...rowTexts], {
+      yPercent: 110,
+      duration: 0.35,
+      stagger: 0.015,
+    }, 0)
+      .to(rules, { xPercent: -110, duration: 0.35, stagger: 0.015 }, 0)
+      .to(closeBtn, { opacity: 0, duration: 0.25 }, 0)
+      .to(bg, { opacity: 0, duration: 0.4 }, 0.05);
+  };
+
+  const playOpen = () => {
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const panel = panelRef.current;
+    const bg = bgRef.current;
+    const title = titleRef.current;
+    const closeBtn = closeWrapRef.current;
+    const ring = closeRingRef.current;
+    const rowTexts =
+      rowsRef.current?.querySelectorAll<HTMLElement>(".menu-row-text") ?? [];
+    const rules =
+      rowsRef.current?.querySelectorAll<HTMLElement>(".menu-rule") ?? [];
+    const footer = footerRef.current;
+    if (!panel || !bg) return;
+
+    tlRef.current?.kill();
+
+    if (reduce) {
+      gsap.set(bg, { opacity: 1 });
+      gsap.set([title, footer, ...rowTexts], { yPercent: 0, opacity: 1 });
+      gsap.set(rules, { xPercent: 0 });
+      gsap.set(closeBtn, { opacity: 1 });
+      if (ring) gsap.set(ring, { strokeDashoffset: 0 });
+      panel.setAttribute("data-open", "true");
+      closeBtn?.focus();
+      return;
+    }
+
+    const circumference = 2 * Math.PI * 18;
+
+    gsap.set(bg, { opacity: 0 });
+    gsap.set([title, footer, ...rowTexts], { yPercent: 110 });
+    gsap.set(rules, { xPercent: -110 });
+    gsap.set(closeBtn, { opacity: 0 });
+    if (ring) {
+      gsap.set(ring, {
+        strokeDasharray: circumference,
+        strokeDashoffset: circumference,
+      });
+    }
+
+    const tl = gsap.timeline({
+      defaults: { ease: O6 },
+      onComplete: () => closeBtn?.focus(),
+    });
+    tlRef.current = tl;
+
+    // 1) bg fade 300ms
+    // 2) text + rules 1200ms, stagger ~25ms
+    // 3) ✕ fade 300ms; ring draw ~2000ms
+    tl.to(bg, { opacity: 1, duration: 0.3 }, 0)
+      .to(title, { yPercent: 0, duration: 1.2 }, 0.05)
+      .to(rowTexts, { yPercent: 0, duration: 1.2, stagger: 0.025 }, 0.08)
+      .to(rules, { xPercent: 0, duration: 1.2, stagger: 0.025 }, 0.08)
+      .to(footer, { yPercent: 0, duration: 1.2 }, 0.2)
+      .to(closeBtn, { opacity: 1, duration: 0.3 }, 0.15);
+
+    if (ring) {
+      tl.to(ring, { strokeDashoffset: 0, duration: 2, ease: O6 }, 0.15);
+    }
+
+    panel.setAttribute("data-open", "true");
+  };
+
+  const openMenu = () => {
+    setRendered(true);
+    setOpen(true);
+  };
+
+  useEffect(() => {
+    if (!open || !rendered) return;
+    const id = requestAnimationFrame(() => playOpen());
+    return () => cancelAnimationFrame(id);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open, rendered]);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        e.preventDefault();
+        closeMenu();
+        return;
+      }
+      if (e.key !== "Tab" || !panelRef.current) return;
+      const focusables = panelRef.current.querySelectorAll<HTMLElement>(
+        'a[href], button:not([disabled])',
+      );
+      if (!focusables.length) return;
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open]);
+
+  const solid = scrolled && !open;
+  const mark = open || solid ? "text-ink" : "text-cream";
+  const action = open || solid ? "text-ink" : "text-cream";
 
   return (
     <>
@@ -46,7 +209,9 @@ export function Nav() {
           <a
             href="#top"
             className={`text-[0.7rem] font-semibold uppercase tracking-[0.14em] transition-colors ${mark}`}
-            onClick={() => setOpen(false)}
+            onClick={() => {
+              if (openRef.current) closeMenu();
+            }}
           >
             DAH / Boxing Club
           </a>
@@ -54,16 +219,20 @@ export function Nav() {
             <a
               href="#programs"
               className={`text-[0.7rem] font-semibold uppercase tracking-[0.14em] transition-colors ${action}`}
-              onClick={() => setOpen(false)}
+              onClick={() => {
+                if (openRef.current) closeMenu();
+              }}
             >
               Programs
             </a>
             <button
+              ref={menuBtnRef}
               type="button"
               aria-label={open ? "Close menu" : "Open menu"}
               aria-expanded={open}
+              aria-controls={titleId}
               className={`text-[0.7rem] font-semibold uppercase tracking-[0.14em] transition-colors ${action}`}
-              onClick={() => setOpen((v) => !v)}
+              onClick={() => (open ? closeMenu() : openMenu())}
             >
               Menu
             </button>
@@ -71,49 +240,103 @@ export function Nav() {
         </div>
       </header>
 
-      {open && (
+      {rendered && (
         <nav
-          className="fixed inset-0 z-[60] flex flex-col bg-menu px-[var(--spacing-gutter)] pt-6 pb-8 text-ink"
+          ref={panelRef}
+          id={titleId}
+          className="menu-panel fixed inset-0 z-[60] flex flex-col text-ink"
           aria-label="Primary"
+          aria-modal="true"
+          role="dialog"
+          data-open="false"
         >
-          <div className="flex items-start justify-between">
-            <p className="text-[clamp(2.5rem,12vw,4rem)] font-semibold leading-none tracking-tight">
-              Menu
-            </p>
-            <button
-              type="button"
-              aria-label="Close menu"
-              className="mt-1 flex h-10 w-10 items-center justify-center rounded-full border border-ink/25 text-lg"
-              onClick={() => setOpen(false)}
-            >
-              ✕
-            </button>
-          </div>
+          <div
+            ref={bgRef}
+            className="menu-bg absolute inset-0 bg-menu"
+            aria-hidden
+          />
 
-          <ul className="mt-8 flex-1 border-t border-ink/15">
-            {menuLinks.map((link) => (
-              <li key={link.href} className="border-b border-ink/15">
-                <a
-                  href={link.href}
-                  className="grid grid-cols-[2.5rem_1fr] items-baseline gap-3 py-4"
-                  onClick={() => setOpen(false)}
+          <div className="relative z-10 flex h-full flex-col px-[var(--spacing-gutter)] pt-6 pb-8">
+            <div className="flex items-start justify-between">
+              <div className="overflow-hidden">
+                <p
+                  ref={titleRef}
+                  className="text-[clamp(2.5rem,12vw,4rem)] font-semibold leading-none tracking-tight"
                 >
-                  <span className="text-sm font-medium text-ink/45">{link.n}</span>
-                  <span className="text-[1.35rem] font-semibold lowercase tracking-tight">
-                    {link.label}
-                  </span>
-                </a>
-              </li>
-            ))}
-          </ul>
+                  Menu
+                </p>
+              </div>
+              <button
+                ref={closeWrapRef}
+                type="button"
+                aria-label="Close menu"
+                className="relative mt-1 flex h-10 w-10 items-center justify-center rounded-full text-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange"
+                onClick={closeMenu}
+              >
+                <svg
+                  className="absolute inset-0 h-full w-full"
+                  viewBox="0 0 40 40"
+                  aria-hidden
+                >
+                  <circle
+                    ref={closeRingRef}
+                    cx="20"
+                    cy="20"
+                    r="18"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1"
+                    strokeOpacity="0.35"
+                    transform="rotate(-90 20 20)"
+                  />
+                </svg>
+                <span aria-hidden>✕</span>
+              </button>
+            </div>
 
-          <p className="mt-6 text-sm font-medium text-ink">
-            <span className="mr-2 inline-block h-2 w-2 rounded-full bg-ink align-middle" />
-            Falls Church, VA
-          </p>
-          <p className="mt-4 text-center text-xs text-ink/45">
-            © DAH Boxing Club
-          </p>
+            <ul ref={rowsRef} className="mt-8 flex-1">
+              {menuLinks.map((link, index) => (
+                <li key={link.href} className="relative overflow-hidden">
+                  <span
+                    className="menu-rule absolute inset-x-0 top-0 h-px origin-left bg-ink/15"
+                    aria-hidden
+                  />
+                  {index === menuLinks.length - 1 ? (
+                    <span
+                      className="menu-rule absolute inset-x-0 bottom-0 h-px origin-left bg-ink/15"
+                      aria-hidden
+                    />
+                  ) : null}
+                  <div className="overflow-hidden">
+                    <a
+                      href={link.href}
+                      className="menu-row-text grid grid-cols-[2.5rem_1fr] items-baseline gap-3 py-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange"
+                      onClick={closeMenu}
+                    >
+                      <span className="text-sm font-medium text-ink/45">
+                        {link.n}
+                      </span>
+                      <span className="text-[1.35rem] font-semibold lowercase tracking-tight">
+                        {link.label}
+                      </span>
+                    </a>
+                  </div>
+                </li>
+              ))}
+            </ul>
+
+            <div className="overflow-hidden">
+              <div ref={footerRef}>
+                <p className="mt-6 text-sm font-medium text-ink">
+                  <span className="mr-2 inline-block h-2 w-2 rounded-full bg-ink align-middle" />
+                  Falls Church, VA
+                </p>
+                <p className="mt-4 text-center text-xs text-ink/45">
+                  © DAH Boxing Club
+                </p>
+              </div>
+            </div>
+          </div>
         </nav>
       )}
     </>
