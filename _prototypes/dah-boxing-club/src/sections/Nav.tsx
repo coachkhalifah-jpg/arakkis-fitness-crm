@@ -20,7 +20,7 @@ export function Nav({ mode }: Props) {
       className={
         wire
           ? "wf-box sticky top-[41px] z-50 border-b border-dashed border-ink/40 bg-white"
-          : "sticky top-[41px] z-50 border-b border-ink/10 bg-bone/90 backdrop-blur-md"
+          : "sticky top-[41px] z-50 border-b border-ink/10 bg-bone"
       }
     >
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-[var(--spacing-gutter)] py-3">

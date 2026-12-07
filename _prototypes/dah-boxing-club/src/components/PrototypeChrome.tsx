@@ -8,7 +8,7 @@ type Props = {
 export function PrototypeChrome({ mode, variant, onMode, onVariant }: Props) {
   return (
     <div
-      className="sticky top-0 z-[60] border-b border-black/15 bg-bone/95 backdrop-blur-sm"
+      className="sticky top-0 z-[60] border-b border-black/15 bg-bone"
       role="region"
       aria-label="Prototype controls"
     >
