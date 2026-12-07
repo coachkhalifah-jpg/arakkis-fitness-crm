@@ -48,5 +48,6 @@ Constraint: do not replace Arakkis `/` Events portal or change registration logi
 ## Deviations from brief (intentional)
 
 1. **Sections 02 + 03 merged visually** — sales details expand inside the program card so price/schedule never hide behind a separate page while still supporting progressive disclosure.
-2. **No scroll hijacking** — natural scroll; sticky nav + prototype chrome only.
+2. **No scroll hijacking** — natural scroll; sticky nav + prototype chrome only. Aligns with P2 motion being optional.
 3. **Social proof omitted in hi-fi** when empty — wireframe still shows the slot labeled optional.
+4. **P2 motion/video deferred** — acceptance is judged on P0 conversion structure first (see `DESIGN_RATIONALE.md` priority matrix).

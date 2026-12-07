@@ -24,6 +24,14 @@ Sticky chrome at top:
 - **Wireframe / High-fidelity** — IA sketch vs designed page  
 - **1 program / Multi program** — featured offer vs seasonal directory  
 
+## Priority gate
+
+**P0 (non-negotiable):** programs near top · clear trial path · mobile usability · commercial facts visible · multi-program scale.  
+**P1:** storytelling, branding, reusable components (creative freedom).  
+**P2:** scroll animations, cinematic video, advanced transitions — optional / deferred.
+
+Full matrix: `docs/DESIGN_RATIONALE.md`.
+
 ## Deliverables map
 
 | Ask | Location |

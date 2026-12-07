@@ -1,11 +1,29 @@
 # Design decisions & conversion rationale
 
-## Priority order
+## Requirement priority matrix (Product)
+
+| Priority | Requirement | Flexibility | Prototype stance |
+| --- | --- | --- | --- |
+| **P0** | Current programs near the top | Non-negotiable | Programs follow a short club intro — before purpose/culture/story |
+| **P0** | Clear trial registration pathway | Non-negotiable | Nav + hero + program + final CTA → **Book your free trial** → `/register/[slug]` |
+| **P0** | Mobile usability | Non-negotiable | Mobile-first layout, stacked CTAs, menu drawer, natural scroll |
+| **P0** | Essential commercial information | Non-negotiable | Schedule, duration, experience, price, trial, capacity visible without expand |
+| **P0** | Multiple-program scalability | Non-negotiable | Same `ProgramCard` for 1..n; multi toggle demonstrates directory |
+| **P1** | Editorial storytelling | Creative freedom | Purpose → Culture → Challenge → Coach after the offer |
+| **P1** | Distinctive club branding | Creative freedom | Ink / bone / orange; club identity over Arakkis product chrome |
+| **P1** | Reusable components | Implementation flexibility | Section + `ProgramCard` / `Accordion` / `Button` inventory |
+| **P2** | Scroll-triggered animations | Optional | **Deferred** — not required for acceptance |
+| **P2** | Cinematic video | Future enhancement | Coach media slot is a placeholder only |
+| **P2** | Advanced transitions | Optional | **Deferred** — disclosure toggles only |
+
+P0 items gate acceptance. P1 may evolve creatively. P2 must not delay structure or conversion.
+
+## Conversion sequence (serves P0 first)
 
 1. **Find the offer** — Programs sit immediately after a short intro so QR/flyer visitors are not blocked by brand story.
 2. **Decide with facts** — Schedule, price, eligibility, capacity, and trial remain visible without expanding details.
 3. **Commit** — Consistent CTA: **Book your free trial**.
-4. **Believe** — Purpose, culture, challenge, coach build trust after the commercial clarity.
+4. **Believe** — Purpose, culture, challenge, coach build trust after the commercial clarity (P1).
 5. **Resolve friction** — FAQ + footer contact/returning paths.
 
 ## Why programs before long narrative
