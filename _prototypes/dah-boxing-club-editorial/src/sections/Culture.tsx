@@ -6,7 +6,11 @@ const values = ["Respect.", "Kindness.", "Humility."];
 
 function ValueList() {
   const ref = useRef<HTMLUListElement | null>(null);
-  useScrollReveal(ref, { start: "top 90%", stagger: 0.12, duration: 1 });
+  useScrollReveal(ref, {
+    start: "top 88%",
+    stagger: 0.14,
+    duration: 1,
+  });
 
   return (
     <ul ref={ref} className="mt-8 border-t border-ink/20">
@@ -23,11 +27,6 @@ function ValueList() {
   );
 }
 
-/**
- * Section 03 — Codegrid-scale type + masked scroll-up on headline and values.
- * Boutique "Everyone Starts / Somewhere" used ~20vw h1s; we match that energy
- * on mobile without clipping (stacked lines, fit-to-width clamps).
- */
 export function Culture() {
   return (
     <section
@@ -38,10 +37,10 @@ export function Culture() {
         <SectionLabel index="03" title="Our culture" tone="on-orange" />
         <RevealText
           as="h2"
-          className="mt-5 text-[clamp(3.5rem,18vw,6.5rem)] font-semibold leading-[0.88] tracking-[-0.05em]"
+          className="mt-5 text-[clamp(3rem,15vw,5.75rem)] font-semibold leading-[0.88] tracking-[-0.05em]"
           lines={["Everyone starts", "somewhere."]}
           stagger={0.12}
-          start="top 80%"
+          start="top 85%"
         />
         <p className="mt-6 text-[0.95rem] leading-relaxed text-ink/80">
           Regardless of experience, all we ask is that you show up with:
