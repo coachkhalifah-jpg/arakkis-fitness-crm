@@ -2,9 +2,8 @@ import { CodegridSlide } from "../components/CodegridSlide";
 import { SectionLabel } from "../components/RevealText";
 
 /**
- * Section 03 — boutique Codegrid `.about` stack:
- * each display phrase is its own row + SplitText line-mask slide
- * (same as animated-copy.js). New mockup copy + 03 label only.
+ * Section 03 — boutique Codegrid stacked rows + SplitText line-mask slide.
+ * One display unit per row (no mid-phrase wrap).
  */
 export function Culture() {
   return (
@@ -13,21 +12,19 @@ export function Culture() {
         <SectionLabel index="03" title="Our culture" tone="on-orange" />
 
         <div className="codegrid-about__rows mt-8">
-          <div className="codegrid-about__row">
-            <div className="codegrid-about__col">
-              <CodegridSlide as="h2" className="codegrid-about__display">
-                Everyone Starts
-              </CodegridSlide>
+          {[
+            "Everyone",
+            "Starts",
+            "Somewhere.",
+          ].map((phrase) => (
+            <div key={phrase} className="codegrid-about__row">
+              <div className="codegrid-about__col">
+                <CodegridSlide as="h2" className="codegrid-about__display">
+                  {phrase}
+                </CodegridSlide>
+              </div>
             </div>
-          </div>
-
-          <div className="codegrid-about__row">
-            <div className="codegrid-about__col">
-              <CodegridSlide as="h2" className="codegrid-about__display">
-                Somewhere.
-              </CodegridSlide>
-            </div>
-          </div>
+          ))}
 
           <div className="codegrid-about__row">
             <div className="codegrid-about__col codegrid-about__col--copy">
@@ -38,29 +35,15 @@ export function Culture() {
             </div>
           </div>
 
-          <div className="codegrid-about__row">
-            <div className="codegrid-about__col">
-              <CodegridSlide as="h3" className="codegrid-about__display">
-                Respect.
-              </CodegridSlide>
+          {["Respect.", "Kindness.", "Humility."].map((phrase) => (
+            <div key={phrase} className="codegrid-about__row">
+              <div className="codegrid-about__col">
+                <CodegridSlide as="h3" className="codegrid-about__display">
+                  {phrase}
+                </CodegridSlide>
+              </div>
             </div>
-          </div>
-
-          <div className="codegrid-about__row">
-            <div className="codegrid-about__col">
-              <CodegridSlide as="h3" className="codegrid-about__display">
-                Kindness.
-              </CodegridSlide>
-            </div>
-          </div>
-
-          <div className="codegrid-about__row">
-            <div className="codegrid-about__col">
-              <CodegridSlide as="h3" className="codegrid-about__display">
-                Humility.
-              </CodegridSlide>
-            </div>
-          </div>
+          ))}
         </div>
       </div>
     </section>

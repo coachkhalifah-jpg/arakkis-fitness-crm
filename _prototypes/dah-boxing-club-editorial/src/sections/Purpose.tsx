@@ -1,7 +1,7 @@
 import { CodegridSlide } from "../components/CodegridSlide";
 import { SectionLabel } from "../components/RevealText";
 
-/** Section 02 — same Codegrid stacked display rows as boutique `.about`. */
+/** Section 02 — Codegrid stacked display rows, one phrase per reveal. */
 export function Purpose() {
   return (
     <section id="purpose" className="codegrid-about bg-cream text-ink">
@@ -9,29 +9,22 @@ export function Purpose() {
         <SectionLabel index="02" title="Our purpose" />
 
         <div className="codegrid-about__rows mt-8">
-          <div className="codegrid-about__row">
-            <div className="codegrid-about__col">
-              <CodegridSlide as="h2" className="codegrid-about__display">
-                Learn To Box
-              </CodegridSlide>
+          {[
+            "Learn",
+            "To Box.",
+            "Move",
+            "Better.",
+            "Grow",
+            "Stronger.",
+          ].map((phrase) => (
+            <div key={phrase} className="codegrid-about__row">
+              <div className="codegrid-about__col">
+                <CodegridSlide as="h2" className="codegrid-about__display">
+                  {phrase}
+                </CodegridSlide>
+              </div>
             </div>
-          </div>
-
-          <div className="codegrid-about__row">
-            <div className="codegrid-about__col">
-              <CodegridSlide as="h2" className="codegrid-about__display">
-                Move Better
-              </CodegridSlide>
-            </div>
-          </div>
-
-          <div className="codegrid-about__row">
-            <div className="codegrid-about__col">
-              <CodegridSlide as="h2" className="codegrid-about__display">
-                Grow Stronger
-              </CodegridSlide>
-            </div>
-          </div>
+          ))}
 
           <div className="codegrid-about__row">
             <div className="codegrid-about__col codegrid-about__col--copy">

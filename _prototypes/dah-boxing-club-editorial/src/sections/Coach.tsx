@@ -1,10 +1,7 @@
 import { CodegridSlide } from "../components/CodegridSlide";
 import { SectionLabel } from "../components/RevealText";
 
-/**
- * Section 05 — boutique `.clients` coach: oversized left-justified name
- * with Codegrid SplitText slide.
- */
+/** Section 05 — oversized left stack: Coach / Khalifah with SplitText slide. */
 export function Coach() {
   return (
     <section id="coach" className="codegrid-coach bg-cream text-ink">
@@ -13,7 +10,10 @@ export function Coach() {
 
         <div className="codegrid-coach__wrap mt-8">
           <CodegridSlide as="h2" className="codegrid-coach__title">
-            Coach Khalifah
+            Coach
+          </CodegridSlide>
+          <CodegridSlide as="h2" className="codegrid-coach__title">
+            Khalifah.
           </CodegridSlide>
 
           <CodegridSlide as="p" className="codegrid-coach__copy">
