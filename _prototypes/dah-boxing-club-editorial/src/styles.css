@@ -140,20 +140,27 @@
 
 .codegrid-about__display {
   margin: 0;
-  font-size: clamp(3.75rem, 18vw, 12rem);
+  max-width: 100%;
+  font-size: clamp(3.25rem, 16vw, 12rem);
   font-weight: 600;
-  line-height: 0.95;
-  letter-spacing: -0.045em;
+  line-height: 0.92;
+  letter-spacing: -0.05em;
   text-transform: uppercase;
 }
 
 .codegrid-about__value {
   margin: 0;
-  font-size: clamp(3rem, 14vw, 8rem);
+  max-width: 100%;
+  font-size: clamp(2.85rem, 14vw, 8rem);
   font-weight: 600;
   line-height: 0.95;
   letter-spacing: -0.04em;
   text-transform: uppercase;
+}
+
+.codegrid-about__row--value {
+  padding-top: 1.25rem;
+  padding-bottom: 1.25rem;
 }
 
 @media (max-width: 1000px) {
@@ -163,13 +170,9 @@
     gap: 0;
   }
 
-  .codegrid-about__row--flip {
-    flex-direction: column-reverse;
-  }
-
   .codegrid-about__col--copy p {
-    margin-top: 1.5rem;
-    margin-bottom: 1.5rem;
+    margin-top: 1.75rem;
+    margin-bottom: 2rem;
   }
 }
 

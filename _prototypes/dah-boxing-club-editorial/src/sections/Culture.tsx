@@ -4,14 +4,11 @@ const values = ["Respect.", "Kindness.", "Humility."];
 
 /**
  * Section 03 — Codegrid boutique `.about` row spacing + display scale
- * + slide-up reveals (animated-copy start top 70%). New mockup copy + 03 label.
+ * + slide-up reveals (start top 70%). New mockup copy + 03 label.
  */
 export function Culture() {
   return (
-    <section
-      id="culture"
-      className="codegrid-about bg-orange text-ink"
-    >
+    <section id="culture" className="codegrid-about bg-orange text-ink">
       <div className="mx-auto max-w-lg px-[var(--spacing-gutter)] md:max-w-none md:px-10">
         <SectionLabel index="03" title="Our culture" tone="on-orange" />
 
@@ -21,35 +18,34 @@ export function Culture() {
               <RevealText
                 as="h2"
                 className="codegrid-about__display"
-                lines={["Everyone starts"]}
+                lines={["Everyone", "starts"]}
                 start="top 70%"
-                stagger={0.1}
+                stagger={0.08}
               />
             </div>
           </div>
 
-          <div className="codegrid-about__row codegrid-about__row--flip">
+          <div className="codegrid-about__row">
             <div className="codegrid-about__col">
               <RevealText
                 as="h2"
                 className="codegrid-about__display"
                 lines={["Somewhere."]}
                 start="top 70%"
-                stagger={0.1}
               />
             </div>
+          </div>
+
+          <div className="codegrid-about__row">
             <div className="codegrid-about__col codegrid-about__col--copy">
-              <RevealText
-                as="p"
-                start="top 70%"
-              >
+              <RevealText as="p" start="top 70%">
                 Regardless of experience, all we ask is that you show up with:
               </RevealText>
             </div>
           </div>
 
           {values.map((value) => (
-            <div key={value} className="codegrid-about__row">
+            <div key={value} className="codegrid-about__row codegrid-about__row--value">
               <div className="codegrid-about__col">
                 <RevealText
                   as="h3"
