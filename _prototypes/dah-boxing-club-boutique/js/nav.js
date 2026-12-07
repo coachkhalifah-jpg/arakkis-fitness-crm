@@ -326,6 +326,52 @@ function initMenu() {
     targetHighlighterWidth = firstSpan.offsetWidth;
   }
 
+  let pendingAfterClose = null;
+
+  function scrollToHash(href) {
+    const target = document.querySelector(href);
+    const instance = getLenis();
+    if (target && instance && typeof instance.scrollTo === "function") {
+      instance.scrollTo(target, { offset: -24, duration: 1.15 });
+      return;
+    }
+    if (target) {
+      target.scrollIntoView({ behavior: "smooth" });
+      return;
+    }
+    window.location.hash = href.slice(1);
+  }
+
+  function runPendingAfterClose() {
+    if (!pendingAfterClose) return;
+    const fn = pendingAfterClose;
+    pendingAfterClose = null;
+    requestAnimationFrame(() => fn());
+  }
+
+  /** Close the overlay (waiting out open/close tweens), then run cb. */
+  function closeMenuThen(cb) {
+    pendingAfterClose = cb;
+
+    if (!isMenuOpen && !isMenuAnimating) {
+      runPendingAfterClose();
+      return;
+    }
+
+    if (isMenuOpen && !isMenuAnimating) {
+      toggleMenu();
+      return;
+    }
+
+    // Opening or closing: wait until idle, then close if still open.
+    const wait = window.setInterval(() => {
+      if (isMenuAnimating) return;
+      window.clearInterval(wait);
+      if (isMenuOpen) toggleMenu();
+      else runPendingAfterClose();
+    }, 40);
+  }
+
   menuLinkContainers.forEach((container) => {
     container.addEventListener("mouseenter", () => onLinkEnter(container));
     container.addEventListener("mouseleave", () => onLinkLeave(container));
@@ -336,26 +382,10 @@ function initMenu() {
         const href = a.getAttribute("href") || "";
         const currentPath = window.location.pathname;
 
-        // Same-page hash links: close overlay first, then scroll to the section.
+        // Same-page hash links: close overlay first, then Lenis-scroll to the section.
         if (href.startsWith("#")) {
           e.preventDefault();
-          const scrollToHash = () => {
-            const target = document.querySelector(href);
-            if (target) target.scrollIntoView({ behavior: "smooth" });
-            else window.location.hash = href.slice(1);
-          };
-
-          if (isMenuOpen && !isMenuAnimating) {
-            toggleMenu();
-            const wait = window.setInterval(() => {
-              if (!isMenuOpen && !isMenuAnimating) {
-                window.clearInterval(wait);
-                scrollToHash();
-              }
-            }, 40);
-          } else if (!isMenuOpen) {
-            scrollToHash();
-          }
+          closeMenuThen(() => scrollToHash(href));
           return;
         }
 
@@ -383,6 +413,8 @@ function initMenu() {
           menuLinkContainers.forEach((c) => (c.style.overflow = "visible"));
           isMenuOpen = true;
           isMenuAnimating = false;
+          // Hash click during open: immediately begin close so pending scroll can run.
+          if (pendingAfterClose) toggleMenu();
         },
       });
 
@@ -468,6 +500,7 @@ function initMenu() {
           isMenuAnimating = false;
 
           unlockPageScroll();
+          runPendingAfterClose();
         },
       });
     }
