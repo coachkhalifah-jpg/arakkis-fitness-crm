@@ -2,6 +2,7 @@
 
 @theme {
   --font-sans: "Switzer", system-ui, sans-serif;
+  --font-display: "Anton", "Switzer", system-ui, sans-serif;
 
   --color-cream: #f3ede3;
   --color-cream-deep: #e8e0d4;
@@ -51,6 +52,11 @@
   [id] {
     scroll-margin-top: 3.5rem;
   }
+}
+
+.font-display {
+  font-family: var(--font-display);
+  font-weight: 400;
 }
 
 .reveal-mask {
@@ -148,10 +154,11 @@
 .codegrid-about__display {
   margin: 0;
   width: 100%;
-  font-size: clamp(3.25rem, 14vw, 11rem);
-  font-weight: 600;
-  line-height: 0.95;
-  letter-spacing: -0.05em;
+  font-family: var(--font-display);
+  font-size: clamp(3.5rem, 16vw, 11rem);
+  font-weight: 400;
+  line-height: 0.92;
+  letter-spacing: 0.01em;
   text-transform: uppercase;
   white-space: nowrap;
 }
@@ -206,10 +213,11 @@
 .codegrid-coach__title {
   margin: 0;
   width: 100%;
-  font-size: clamp(4rem, 18vw, 12rem);
-  font-weight: 600;
+  font-family: var(--font-display);
+  font-size: clamp(4.25rem, 18vw, 12rem);
+  font-weight: 400;
   line-height: 0.9;
-  letter-spacing: -0.05em;
+  letter-spacing: 0.01em;
   text-transform: uppercase;
   text-align: left;
 }

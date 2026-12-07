@@ -153,12 +153,12 @@ export function Hero() {
         </p>
         <h1 className="flex w-full flex-col">
           <span className="hero-title-a block w-full overflow-hidden">
-            <span className="hero-line block text-[clamp(4.25rem,22vw,8rem)] font-semibold uppercase leading-[0.84] tracking-[-0.055em] text-cream">
+            <span className="hero-line block font-[family-name:var(--font-display)] text-[clamp(4.25rem,22vw,8rem)] font-normal uppercase leading-[0.84] tracking-[0.01em] text-cream">
               DAH Boxing
             </span>
           </span>
           <span className="hero-title-b mt-1 block w-full overflow-hidden">
-            <span className="hero-line block text-[clamp(4.25rem,22vw,8rem)] font-semibold uppercase leading-[0.84] tracking-[-0.055em] text-orange">
+            <span className="hero-line block font-[family-name:var(--font-display)] text-[clamp(4.25rem,22vw,8rem)] font-normal uppercase leading-[0.84] tracking-[0.01em] text-orange">
               Club.
             </span>
           </span>

@@ -71,7 +71,7 @@ export function ResilienceWipe() {
       aria-label="Resilience"
     >
       <div className="absolute inset-0 z-0 flex items-center justify-center px-[var(--spacing-gutter)]">
-        <p className="resilience-word text-center text-[clamp(3.5rem,18vw,7.5rem)] font-semibold uppercase leading-none tracking-[-0.05em] text-orange will-change-transform">
+        <p className="resilience-word text-center font-[family-name:var(--font-display)] text-[clamp(3.5rem,18vw,7.5rem)] font-normal uppercase leading-none tracking-[0.01em] text-orange will-change-transform">
           Resilience.
         </p>
       </div>
