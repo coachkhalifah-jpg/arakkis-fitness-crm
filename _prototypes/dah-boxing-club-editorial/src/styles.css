@@ -141,11 +141,12 @@
 .codegrid-about__display {
   margin: 0;
   max-width: 100%;
-  font-size: clamp(3.25rem, 16vw, 12rem);
+  font-size: clamp(2.85rem, 13.5vw, 12rem);
   font-weight: 600;
   line-height: 0.92;
-  letter-spacing: -0.05em;
+  letter-spacing: -0.055em;
   text-transform: uppercase;
+  overflow-wrap: anywhere;
 }
 
 .codegrid-about__value {
