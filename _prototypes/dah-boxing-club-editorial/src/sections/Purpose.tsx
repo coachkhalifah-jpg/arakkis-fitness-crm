@@ -1,23 +1,47 @@
-import { RevealText, SectionLabel } from "../components/RevealText";
+import { CodegridSlide } from "../components/CodegridSlide";
+import { SectionLabel } from "../components/RevealText";
 
+/** Section 02 — same Codegrid stacked display rows as boutique `.about`. */
 export function Purpose() {
   return (
-    <section
-      id="purpose"
-      className="bg-cream px-[var(--spacing-gutter)] py-[var(--spacing-section)]"
-    >
-      <div className="mx-auto max-w-lg">
+    <section id="purpose" className="codegrid-about bg-cream text-ink">
+      <div className="codegrid-about__container px-[var(--spacing-gutter)]">
         <SectionLabel index="02" title="Our purpose" />
-        <RevealText
-          as="h2"
-          className="mt-5 text-[clamp(2.6rem,11.5vw,4rem)] font-semibold uppercase leading-[0.92] tracking-[-0.03em] text-ink"
-          lines={["Learn to box.", "Move better.", "Grow stronger."]}
-          stagger={0.1}
-        />
-        <p className="mt-6 max-w-[34ch] text-[0.95rem] leading-relaxed text-ink/80">
-          We work together to develop our skills, build discipline and hold each
-          other accountable.
-        </p>
+
+        <div className="codegrid-about__rows mt-8">
+          <div className="codegrid-about__row">
+            <div className="codegrid-about__col">
+              <CodegridSlide as="h2" className="codegrid-about__display">
+                Learn To Box
+              </CodegridSlide>
+            </div>
+          </div>
+
+          <div className="codegrid-about__row">
+            <div className="codegrid-about__col">
+              <CodegridSlide as="h2" className="codegrid-about__display">
+                Move Better
+              </CodegridSlide>
+            </div>
+          </div>
+
+          <div className="codegrid-about__row">
+            <div className="codegrid-about__col">
+              <CodegridSlide as="h2" className="codegrid-about__display">
+                Grow Stronger
+              </CodegridSlide>
+            </div>
+          </div>
+
+          <div className="codegrid-about__row">
+            <div className="codegrid-about__col codegrid-about__col--copy">
+              <CodegridSlide as="p" className="codegrid-about__copy">
+                We work together to develop our skills, build discipline and hold
+                each other accountable.
+              </CodegridSlide>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   );

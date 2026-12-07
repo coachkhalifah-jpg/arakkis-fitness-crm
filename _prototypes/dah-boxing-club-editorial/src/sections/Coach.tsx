@@ -1,27 +1,24 @@
-import { RevealText, SectionLabel } from "../components/RevealText";
+import { CodegridSlide } from "../components/CodegridSlide";
+import { SectionLabel } from "../components/RevealText";
 
 /**
- * Section 05 — Codegrid boutique `.clients` coach block:
- * oversized left-justified name + slide reveal. Portrait below, not squeezing type.
+ * Section 05 — boutique `.clients` coach: oversized left-justified name
+ * with Codegrid SplitText slide.
  */
 export function Coach() {
   return (
     <section id="coach" className="codegrid-coach bg-cream text-ink">
-      <div className="mx-auto max-w-lg px-[var(--spacing-gutter)] md:max-w-5xl md:px-10">
+      <div className="codegrid-about__container px-[var(--spacing-gutter)]">
         <SectionLabel index="05" title="Your coach" />
 
-        <div className="codegrid-coach__wrap mt-6">
-          <RevealText
-            as="h2"
-            className="codegrid-coach__title"
-            lines={["Coach", "Khalifah."]}
-            start="top 70%"
-            stagger={0.1}
-          />
+        <div className="codegrid-coach__wrap mt-8">
+          <CodegridSlide as="h2" className="codegrid-coach__title">
+            Coach Khalifah
+          </CodegridSlide>
 
-          <RevealText as="p" className="codegrid-coach__copy" start="top 75%">
+          <CodegridSlide as="p" className="codegrid-coach__copy">
             Meeting you where you are. Challenging you to go further.
-          </RevealText>
+          </CodegridSlide>
 
           <p className="codegrid-coach__meta">
             Boxing coach &amp; personal trainer

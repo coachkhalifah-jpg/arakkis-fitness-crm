@@ -95,14 +95,20 @@
 }
 
 /*
- * Codegrid boutique ports — spacing / type scale from
- * dah-boxing-club-boutique studio.css (.about / .clients)
+ * Codegrid boutique ports — spacing / type from studio.css (.about / .clients)
+ * + SplitText line masks (see useCodegridSlide).
  */
 .codegrid-about {
   position: relative;
   width: 100%;
   padding-top: 2.5rem;
-  padding-bottom: 2.5rem;
+  padding-bottom: 4rem;
+}
+
+.codegrid-about__container {
+  width: 100%;
+  max-width: 72rem;
+  margin-inline: auto;
 }
 
 .codegrid-about__rows {
@@ -112,14 +118,16 @@
 
 .codegrid-about__row {
   display: flex;
-  justify-content: center;
+  justify-content: flex-start;
   align-items: center;
   gap: 2.5rem;
+  min-height: clamp(4.5rem, 18vw, 9rem);
 }
 
 .codegrid-about__col {
   flex: 2;
   min-width: 0;
+  width: 100%;
 }
 
 .codegrid-about__col--copy {
@@ -127,41 +135,41 @@
   justify-content: flex-start;
   align-items: center;
   flex: 1;
+  padding: 1.5rem 0 2rem;
 }
 
-.codegrid-about__col--copy p {
-  width: 100%;
-  margin: 0;
-  font-size: 1rem;
-  font-weight: 500;
-  line-height: 1.25;
-  text-transform: uppercase;
-}
-
+/* Boutique global h1 rhythm: clamp(5rem, 20vw, …) — stacked one phrase per row */
 .codegrid-about__display {
   margin: 0;
-  max-width: 100%;
-  font-size: clamp(2.85rem, 13.5vw, 12rem);
-  font-weight: 600;
-  line-height: 0.92;
-  letter-spacing: -0.055em;
-  text-transform: uppercase;
-  overflow-wrap: anywhere;
-}
-
-.codegrid-about__value {
-  margin: 0;
-  max-width: 100%;
-  font-size: clamp(2.85rem, 14vw, 8rem);
+  width: 100%;
+  font-size: clamp(3.5rem, 17vw, 12rem);
   font-weight: 600;
   line-height: 0.95;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.045em;
   text-transform: uppercase;
 }
 
-.codegrid-about__row--value {
-  padding-top: 1.25rem;
-  padding-bottom: 1.25rem;
+.codegrid-about__copy {
+  margin: 0;
+  max-width: 36ch;
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.codegrid-about__display .line-mask,
+.codegrid-about__copy .line-mask,
+.codegrid-coach__title .line-mask,
+.codegrid-coach__copy .line-mask {
+  display: block;
+  overflow: hidden;
+}
+
+.codegrid-about__display .line,
+.codegrid-coach__title .line {
+  display: block;
+  will-change: transform;
 }
 
 @media (max-width: 1000px) {
@@ -170,14 +178,9 @@
     align-items: stretch;
     gap: 0;
   }
-
-  .codegrid-about__col--copy p {
-    margin-top: 1.75rem;
-    margin-bottom: 2rem;
-  }
 }
 
-/* Coach — boutique .clients, forced left on mobile */
+/* Coach — boutique .clients, left-justified + oversized */
 .codegrid-coach {
   position: relative;
   width: 100%;

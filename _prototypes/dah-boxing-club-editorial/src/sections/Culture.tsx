@@ -1,61 +1,66 @@
-import { RevealText, SectionLabel } from "../components/RevealText";
-
-const values = ["Respect.", "Kindness.", "Humility."];
+import { CodegridSlide } from "../components/CodegridSlide";
+import { SectionLabel } from "../components/RevealText";
 
 /**
- * Section 03 — Codegrid boutique `.about` row spacing + display scale
- * + slide-up reveals (start top 70%). New mockup copy + 03 label.
+ * Section 03 — boutique Codegrid `.about` stack:
+ * each display phrase is its own row + SplitText line-mask slide
+ * (same as animated-copy.js). New mockup copy + 03 label only.
  */
 export function Culture() {
   return (
     <section id="culture" className="codegrid-about bg-orange text-ink">
-      <div className="mx-auto max-w-lg px-[var(--spacing-gutter)] md:max-w-none md:px-10">
+      <div className="codegrid-about__container px-[var(--spacing-gutter)]">
         <SectionLabel index="03" title="Our culture" tone="on-orange" />
 
-        <div className="codegrid-about__rows mt-6">
+        <div className="codegrid-about__rows mt-8">
           <div className="codegrid-about__row">
             <div className="codegrid-about__col">
-              <RevealText
-                as="h2"
-                className="codegrid-about__display"
-                lines={["Everyone", "starts"]}
-                start="top 70%"
-                stagger={0.08}
-              />
+              <CodegridSlide as="h2" className="codegrid-about__display">
+                Everyone Starts
+              </CodegridSlide>
             </div>
           </div>
 
           <div className="codegrid-about__row">
             <div className="codegrid-about__col">
-              <RevealText
-                as="h2"
-                className="codegrid-about__display"
-                lines={["Somewhere."]}
-                start="top 70%"
-              />
+              <CodegridSlide as="h2" className="codegrid-about__display">
+                Somewhere.
+              </CodegridSlide>
             </div>
           </div>
 
           <div className="codegrid-about__row">
             <div className="codegrid-about__col codegrid-about__col--copy">
-              <RevealText as="p" start="top 70%">
-                Regardless of experience, all we ask is that you show up with:
-              </RevealText>
+              <CodegridSlide as="p" className="codegrid-about__copy">
+                Regardless of experience, all we ask is that you show up with
+                respect, kindness and humility.
+              </CodegridSlide>
             </div>
           </div>
 
-          {values.map((value) => (
-            <div key={value} className="codegrid-about__row codegrid-about__row--value">
-              <div className="codegrid-about__col">
-                <RevealText
-                  as="h3"
-                  className="codegrid-about__value"
-                  lines={[value]}
-                  start="top 70%"
-                />
-              </div>
+          <div className="codegrid-about__row">
+            <div className="codegrid-about__col">
+              <CodegridSlide as="h3" className="codegrid-about__display">
+                Respect.
+              </CodegridSlide>
             </div>
-          ))}
+          </div>
+
+          <div className="codegrid-about__row">
+            <div className="codegrid-about__col">
+              <CodegridSlide as="h3" className="codegrid-about__display">
+                Kindness.
+              </CodegridSlide>
+            </div>
+          </div>
+
+          <div className="codegrid-about__row">
+            <div className="codegrid-about__col">
+              <CodegridSlide as="h3" className="codegrid-about__display">
+                Humility.
+              </CodegridSlide>
+            </div>
+          </div>
         </div>
       </div>
     </section>
