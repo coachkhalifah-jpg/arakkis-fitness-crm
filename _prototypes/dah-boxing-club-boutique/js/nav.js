@@ -328,15 +328,24 @@ function initMenu() {
 
   let pendingAfterClose = null;
 
+  function getNavClearance() {
+    const navEl = document.querySelector("nav");
+    const navHeight = navEl ? navEl.getBoundingClientRect().height : 72;
+    // Lenis ignores CSS scroll-margin; clear sticky nav + a little breathing room.
+    return -(navHeight + 16);
+  }
+
   function scrollToHash(href) {
     const target = document.querySelector(href);
     const instance = getLenis();
+    const offset = getNavClearance();
     if (target && instance && typeof instance.scrollTo === "function") {
-      instance.scrollTo(target, { offset: -24, duration: 1.15 });
+      instance.scrollTo(target, { offset, duration: 1.15 });
       return;
     }
     if (target) {
-      target.scrollIntoView({ behavior: "smooth" });
+      const top = target.getBoundingClientRect().top + window.scrollY + offset;
+      window.scrollTo({ top, behavior: "smooth" });
       return;
     }
     window.location.hash = href.slice(1);
