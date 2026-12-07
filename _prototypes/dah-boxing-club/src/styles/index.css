@@ -1,0 +1,83 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Bebas Neue", Impact, "Arial Narrow", sans-serif;
+  --font-body: "IBM Plex Sans", system-ui, sans-serif;
+
+  --color-ink: #0a0a0a;
+  --color-bone: #f4efe6;
+  --color-bone-dim: #e8e0d4;
+  --color-orange: #ff4d14;
+  --color-orange-deep: #d93c0a;
+  --color-muted: #6b6560;
+  --color-line: rgba(10, 10, 10, 0.14);
+  --color-line-light: rgba(244, 239, 230, 0.18);
+
+  --spacing-section: clamp(4rem, 10vw, 7.5rem);
+  --spacing-gutter: clamp(1.25rem, 4vw, 2.5rem);
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  body {
+    margin: 0;
+    font-family: var(--font-body);
+    background: var(--color-bone);
+    color: var(--color-ink);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-orange);
+    outline-offset: 3px;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: var(--font-display);
+    letter-spacing: 0.02em;
+    line-height: 0.9;
+    text-transform: uppercase;
+  }
+
+  .wireframe * {
+    border-radius: 0 !important;
+  }
+
+  .wireframe .wf-box {
+    border: 1px dashed #888 !important;
+    background: #fafafa !important;
+    color: #333 !important;
+    box-shadow: none !important;
+  }
+
+  .wireframe .wf-label {
+    font-family: ui-monospace, monospace !important;
+    font-size: 11px !important;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #666 !important;
+  }
+}
