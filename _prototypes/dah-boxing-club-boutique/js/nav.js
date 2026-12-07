@@ -3,11 +3,28 @@ import { SplitText } from "gsap/SplitText";
 
 gsap.registerPlugin(SplitText);
 
-let lenis = null;
+// Relative import so Vite bundles the module; Lenis instance is assigned later on window.
 try {
-  const lenisModule = await import("/js/lenis-scroll.js");
-  lenis = lenisModule.default || lenisModule.lenis || null;
+  await import("./lenis-scroll.js");
 } catch (e) {}
+
+function getLenis() {
+  return typeof window !== "undefined" ? window.lenis || null : null;
+}
+
+function lockPageScroll() {
+  const instance = getLenis();
+  if (instance) instance.stop();
+  document.documentElement.style.overflow = "hidden";
+  document.body.style.overflow = "hidden";
+}
+
+function unlockPageScroll() {
+  const instance = getLenis();
+  if (instance) instance.start();
+  document.documentElement.style.overflow = "";
+  document.body.style.overflow = "";
+}
 
 gsap.registerPlugin(SplitText);
 
@@ -313,13 +330,35 @@ function initMenu() {
     container.addEventListener("mouseenter", () => onLinkEnter(container));
     container.addEventListener("mouseleave", () => onLinkLeave(container));
 
-    // Let the browser perform a normal anchor navigation.
-    // This keeps cross-document view transitions eligible and reliable.
     const a = container.querySelector("a");
     if (a) {
       a.addEventListener("click", (e) => {
         const href = a.getAttribute("href") || "";
         const currentPath = window.location.pathname;
+
+        // Same-page hash links: close overlay first, then scroll to the section.
+        if (href.startsWith("#")) {
+          e.preventDefault();
+          const scrollToHash = () => {
+            const target = document.querySelector(href);
+            if (target) target.scrollIntoView({ behavior: "smooth" });
+            else window.location.hash = href.slice(1);
+          };
+
+          if (isMenuOpen && !isMenuAnimating) {
+            toggleMenu();
+            const wait = window.setInterval(() => {
+              if (!isMenuOpen && !isMenuAnimating) {
+                window.clearInterval(wait);
+                scrollToHash();
+              }
+            }, 40);
+          } else if (!isMenuOpen) {
+            scrollToHash();
+          }
+          return;
+        }
+
         if (href && currentPath === href) e.preventDefault();
       });
     }
@@ -330,7 +369,7 @@ function initMenu() {
     isMenuAnimating = true;
 
     if (!isMenuOpen) {
-      if (lenis) lenis.stop();
+      lockPageScroll();
       startDesktopTracking();
 
       gsap.to(openLabel, { y: "-100%", duration: 1, ease: "power3.out" });
@@ -428,7 +467,7 @@ function initMenu() {
           isMenuOpen = false;
           isMenuAnimating = false;
 
-          if (lenis) lenis.start();
+          unlockPageScroll();
         },
       });
     }
