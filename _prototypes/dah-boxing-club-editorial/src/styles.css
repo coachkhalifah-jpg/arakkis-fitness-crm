@@ -63,3 +63,28 @@
   display: block;
   will-change: transform;
 }
+
+/* Hero art starts clipped so first paint matches the scroll reveal */
+.hero-art {
+  clip-path: polygon(38% 22%, 62% 22%, 62% 78%, 38% 78%);
+  -webkit-clip-path: polygon(38% 22%, 62% 22%, 62% 78%, 38% 78%);
+  transform: rotate(28deg);
+  transform-origin: 50% 50%;
+}
+
+.hero-art img {
+  transform: scale(2.05);
+  transform-origin: 50% 50%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-art {
+    clip-path: none;
+    -webkit-clip-path: none;
+    transform: none;
+  }
+
+  .hero-art img {
+    transform: none;
+  }
+}

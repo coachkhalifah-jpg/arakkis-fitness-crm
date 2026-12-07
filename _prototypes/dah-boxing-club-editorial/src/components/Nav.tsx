@@ -13,7 +13,9 @@ export function Nav() {
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40);
+    // Stay transparent through the pinned hero reveal (~2svh of scroll)
+    const onScroll = () =>
+      setScrolled(window.scrollY > Math.round(window.innerHeight * 1.85));
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
