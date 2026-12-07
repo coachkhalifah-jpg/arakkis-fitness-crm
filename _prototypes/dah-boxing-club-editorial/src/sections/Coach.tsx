@@ -1,17 +1,34 @@
 import { RevealText, SectionLabel } from "../components/RevealText";
 
+/**
+ * Section 05 — Codegrid boutique `.clients` coach block:
+ * oversized left-justified name + slide reveal. Portrait below, not squeezing type.
+ */
 export function Coach() {
   return (
-    <section
-      id="coach"
-      className="bg-cream px-[var(--spacing-gutter)] py-[var(--spacing-section)]"
-    >
-      <div className="mx-auto max-w-lg">
+    <section id="coach" className="codegrid-coach bg-cream text-ink">
+      <div className="mx-auto max-w-lg px-[var(--spacing-gutter)] md:max-w-5xl md:px-10">
         <SectionLabel index="05" title="Your coach" />
 
-        <div className="mt-8 flex gap-5">
+        <div className="codegrid-coach__wrap mt-6">
+          <RevealText
+            as="h2"
+            className="codegrid-coach__title"
+            lines={["Coach", "Khalifah."]}
+            start="top 70%"
+            stagger={0.1}
+          />
+
+          <RevealText as="p" className="codegrid-coach__copy" start="top 75%">
+            Meeting you where you are. Challenging you to go further.
+          </RevealText>
+
+          <p className="codegrid-coach__meta">
+            Boxing coach &amp; personal trainer
+          </p>
+
           <div
-            className="flex aspect-[3/4] w-[42%] shrink-0 items-center justify-center bg-cream-deep text-center"
+            className="codegrid-coach__portrait"
             role="img"
             aria-label="Future portrait placeholder"
           >
@@ -23,21 +40,6 @@ export function Coach() {
                 Future portrait
               </p>
             </div>
-          </div>
-
-          <div className="flex min-w-0 flex-1 flex-col justify-center">
-            <RevealText
-              as="h2"
-              className="text-[clamp(2.1rem,9vw,3.25rem)] font-semibold uppercase leading-[0.95] tracking-[-0.03em] text-ink"
-              lines={["Coach", "Khalifah."]}
-              stagger={0.08}
-            />
-            <p className="mt-4 text-sm leading-relaxed text-ink/80">
-              Meeting you where you are. Challenging you to go further.
-            </p>
-            <p className="mt-4 text-xs text-muted">
-              Boxing coach &amp; personal trainer
-            </p>
           </div>
         </div>
       </div>

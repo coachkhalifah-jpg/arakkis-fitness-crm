@@ -93,3 +93,140 @@
   border-top-left-radius: 50% 18%;
   border-top-right-radius: 50% 18%;
 }
+
+/*
+ * Codegrid boutique ports — spacing / type scale from
+ * dah-boxing-club-boutique studio.css (.about / .clients)
+ */
+.codegrid-about {
+  position: relative;
+  width: 100%;
+  padding-top: 2.5rem;
+  padding-bottom: 2.5rem;
+}
+
+.codegrid-about__rows {
+  display: flex;
+  flex-direction: column;
+}
+
+.codegrid-about__row {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 2.5rem;
+}
+
+.codegrid-about__col {
+  flex: 2;
+  min-width: 0;
+}
+
+.codegrid-about__col--copy {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  flex: 1;
+}
+
+.codegrid-about__col--copy p {
+  width: 100%;
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.25;
+  text-transform: uppercase;
+}
+
+.codegrid-about__display {
+  margin: 0;
+  font-size: clamp(3.75rem, 18vw, 12rem);
+  font-weight: 600;
+  line-height: 0.95;
+  letter-spacing: -0.045em;
+  text-transform: uppercase;
+}
+
+.codegrid-about__value {
+  margin: 0;
+  font-size: clamp(3rem, 14vw, 8rem);
+  font-weight: 600;
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+}
+
+@media (max-width: 1000px) {
+  .codegrid-about__row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+  }
+
+  .codegrid-about__row--flip {
+    flex-direction: column-reverse;
+  }
+
+  .codegrid-about__col--copy p {
+    margin-top: 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+}
+
+/* Coach — boutique .clients, forced left on mobile */
+.codegrid-coach {
+  position: relative;
+  width: 100%;
+  padding: 4rem 0;
+  overflow: hidden;
+}
+
+.codegrid-coach__wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.5rem;
+  width: 100%;
+}
+
+.codegrid-coach__title {
+  margin: 0;
+  width: 100%;
+  font-size: clamp(4rem, 18vw, 12rem);
+  font-weight: 600;
+  line-height: 0.9;
+  letter-spacing: -0.05em;
+  text-transform: uppercase;
+  text-align: left;
+}
+
+.codegrid-coach__copy {
+  max-width: 28rem;
+  margin: 0;
+  padding-bottom: 0.5rem;
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.3;
+  text-transform: uppercase;
+  text-align: left;
+}
+
+.codegrid-coach__meta {
+  margin: 0;
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  opacity: 0.55;
+}
+
+.codegrid-coach__portrait {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 22rem;
+  aspect-ratio: 3 / 4;
+  margin-top: 1.5rem;
+  background: var(--color-cream-deep);
+  text-align: center;
+}
