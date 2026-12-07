@@ -7,15 +7,9 @@ type Props = {
 
 export function PrototypeChrome({ mode, variant, onMode, onVariant }: Props) {
   return (
-    <div
-      className="sticky top-0 z-[60] border-b border-black/15 bg-bone"
-      role="region"
-      aria-label="Prototype controls"
-    >
+    <div className="border-b border-black/15 bg-bone" role="region" aria-label="Prototype controls">
       <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-3 px-[var(--spacing-gutter)] py-2 text-xs sm:text-sm">
-        <span className="font-medium tracking-wide text-muted uppercase">
-          Prototype
-        </span>
+        <span className="font-medium tracking-wide text-muted uppercase">Prototype</span>
         <div className="flex overflow-hidden rounded border border-ink/20">
           <button
             type="button"

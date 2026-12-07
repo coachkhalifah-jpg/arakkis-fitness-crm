@@ -5,9 +5,10 @@ import { SectionLabel } from "../components/SectionLabel";
 type Props = {
   mode: "wireframe" | "hifi";
   programs: Program[];
+  variant: "single" | "multi";
 };
 
-export function Programs({ mode, programs }: Props) {
+export function Programs({ mode, programs, variant }: Props) {
   const wire = mode === "wireframe";
   const multi = programs.length > 1;
 
@@ -33,12 +34,10 @@ export function Programs({ mode, programs }: Props) {
         </p>
       </div>
 
-      <div
-        className={`mt-10 grid gap-5 ${multi ? "lg:grid-cols-1" : ""}`}
-      >
+      <div className={`mt-10 grid gap-5 ${multi ? "lg:grid-cols-1" : ""}`}>
         {programs.map((program, index) => (
           <ProgramCard
-            key={program.id}
+            key={`${variant}-${program.id}-${!multi}`}
             program={program}
             mode={mode}
             featured={!multi || index === 0}

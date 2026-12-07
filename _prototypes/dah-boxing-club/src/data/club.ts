@@ -57,12 +57,7 @@ export const fightWithin: Program = {
   pricingInstallments: "Three installments of $69",
   pricingTotal: "$207",
   included: ["Coached training", "Take-home workouts", "Accountability"],
-  focus: [
-    "Boxing fundamentals",
-    "Defensive movements",
-    "Footwork",
-    "Conditioning",
-  ],
+  focus: ["Boxing fundamentals", "Defensive movements", "Footwork", "Conditioning"],
   description:
     "A structured seasonal boxing and conditioning program for adult men who want to train with purpose — whether you are new to boxing or returning to the craft.",
   objectives: [

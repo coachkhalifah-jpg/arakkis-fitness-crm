@@ -6,13 +6,7 @@ type Props = ButtonHTMLAttributes<HTMLButtonElement> & {
   children: ReactNode;
 };
 
-export function Button({
-  href,
-  variant = "primary",
-  children,
-  className = "",
-  ...rest
-}: Props) {
+export function Button({ href, variant = "primary", children, className = "", ...rest }: Props) {
   const base =
     "inline-flex items-center justify-center gap-2 px-5 py-3 text-sm font-semibold tracking-wide uppercase transition-colors disabled:opacity-50";
 

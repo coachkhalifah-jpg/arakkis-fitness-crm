@@ -20,8 +20,7 @@ export function Faq({ mode }: Props) {
       <SectionLabel number="10" title="Frequently asked questions" mode={mode} />
       <h2 className="font-display text-5xl sm:text-6xl">Questions</h2>
       <p className="mt-3 max-w-xl text-sm text-ink/70 sm:text-base">
-        Shared club answers and program-specific details. Expand what you need —
-        skip the rest.
+        Shared club answers and program-specific details. Expand what you need — skip the rest.
       </p>
       <div className="mt-8">
         <Accordion items={items} mode={mode} />

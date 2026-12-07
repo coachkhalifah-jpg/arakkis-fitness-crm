@@ -9,12 +9,7 @@ type Props = {
   defaultExpanded?: boolean;
 };
 
-export function ProgramCard({
-  program,
-  mode,
-  featured = false,
-  defaultExpanded = false,
-}: Props) {
+export function ProgramCard({ program, mode, featured = false, defaultExpanded = false }: Props) {
   const [expanded, setExpanded] = useState(defaultExpanded);
   const panelId = useId();
   const wire = mode === "wireframe";
@@ -43,9 +38,7 @@ export function ProgramCard({
               {program.name}
             </h3>
           </div>
-          <div
-            className={`text-sm ${featured && !wire ? "text-bone/70" : "text-muted"}`}
-          >
+          <div className={`text-sm ${featured && !wire ? "text-bone/70" : "text-muted"}`}>
             <p>Capacity {program.capacity}</p>
             <p className={`font-semibold ${featured && !wire ? "text-orange" : "text-ink"}`}>
               {program.trialOffer}
@@ -53,7 +46,9 @@ export function ProgramCard({
           </div>
         </header>
 
-        <p className={`max-w-2xl text-sm leading-relaxed sm:text-base ${featured && !wire ? "text-bone/80" : "text-ink/80"}`}>
+        <p
+          className={`max-w-2xl text-sm leading-relaxed sm:text-base ${featured && !wire ? "text-bone/80" : "text-ink/80"}`}
+        >
           {program.description}
         </p>
 
@@ -133,16 +128,11 @@ export function ProgramCard({
                 ))}
               </ul>
               <h4 className="mt-6 font-display text-2xl">Technical focus</h4>
-              <p className="mt-3 text-sm leading-relaxed">
-                {program.focus.join(" · ")}
-              </p>
+              <p className="mt-3 text-sm leading-relaxed">{program.focus.join(" · ")}</p>
             </div>
           </div>
           <div className="mt-6">
-            <Button
-              href={program.registerHref}
-              variant={wire ? "wire" : "primary"}
-            >
+            <Button href={program.registerHref} variant={wire ? "wire" : "primary"}>
               Book your free trial
             </Button>
           </div>

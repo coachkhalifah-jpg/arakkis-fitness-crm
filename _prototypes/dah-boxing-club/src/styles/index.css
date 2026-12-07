@@ -26,6 +26,17 @@
     scroll-behavior: smooth;
   }
 
+  /* Clear sticky prototype chrome + club nav when jumping to anchors */
+  [id] {
+    scroll-margin-top: 8.5rem;
+  }
+
+  @media (min-width: 640px) {
+    [id] {
+      scroll-margin-top: 6.5rem;
+    }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     html {
       scroll-behavior: auto;

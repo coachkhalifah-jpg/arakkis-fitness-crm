@@ -2,9 +2,9 @@ import { club } from "../data/club";
 import { Button } from "../components/Button";
 import { SectionLabel } from "../components/SectionLabel";
 
-type Props = { mode: "wireframe" | "hifi" };
+type Props = { mode: "wireframe" | "hifi"; trialHref: string };
 
-export function Hero({ mode }: Props) {
+export function Hero({ mode, trialHref }: Props) {
   const wire = mode === "wireframe";
 
   return (
@@ -30,7 +30,12 @@ export function Hero({ mode }: Props) {
       ) : null}
 
       <div className="relative mx-auto max-w-6xl px-[var(--spacing-gutter)] py-14 sm:py-20 lg:py-24">
-        <SectionLabel number="01" title="Club introduction" mode={mode} />
+        <SectionLabel
+          number="01"
+          title="Club introduction"
+          mode={mode}
+          tone={wire ? "default" : "on-dark"}
+        />
         <p className="text-sm font-medium tracking-[0.2em] text-orange uppercase">
           You&apos;ve made it.
         </p>
@@ -44,15 +49,15 @@ export function Hero({ mode }: Props) {
         <p
           className={`mt-6 max-w-xl text-base leading-relaxed sm:text-lg ${wire ? "text-ink/70" : "text-bone/75"}`}
         >
-          Structured seasonal boxing and conditioning with {club.coach} — built
-          for beginners and returning athletes alike.
+          Structured seasonal boxing and conditioning with {club.coach} — built for beginners and
+          returning athletes alike.
         </p>
         <div className="mt-8 flex flex-col gap-3 sm:flex-row">
           <Button href="#programs" variant={wire ? "wire" : "primary"}>
             View current programs
           </Button>
           <Button
-            href="#programs"
+            href={trialHref}
             variant={wire ? "wire" : "ghost"}
             className={wire ? "" : "!border-bone/30 !text-bone hover:!border-bone"}
           >

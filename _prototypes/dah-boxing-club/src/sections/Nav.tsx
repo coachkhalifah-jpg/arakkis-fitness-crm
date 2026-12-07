@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { club } from "../data/club";
 
-type Props = { mode: "wireframe" | "hifi" };
+type Props = { mode: "wireframe" | "hifi"; trialHref: string };
 
 const links = [
   { href: "#programs", label: "Programs" },
@@ -11,7 +11,7 @@ const links = [
   { href: "#contact", label: "Contact" },
 ];
 
-export function Nav({ mode }: Props) {
+export function Nav({ mode, trialHref }: Props) {
   const [open, setOpen] = useState(false);
   const wire = mode === "wireframe";
 
@@ -19,15 +19,13 @@ export function Nav({ mode }: Props) {
     <header
       className={
         wire
-          ? "wf-box sticky top-[41px] z-50 border-b border-dashed border-ink/40 bg-white"
-          : "sticky top-[41px] z-50 border-b border-ink/10 bg-bone"
+          ? "wf-box border-b border-dashed border-ink/40 bg-white"
+          : "border-b border-ink/10 bg-bone"
       }
     >
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-[var(--spacing-gutter)] py-3">
         <a href="#top" className="group flex items-baseline gap-2 no-underline">
-          <span className="font-display text-2xl text-ink sm:text-3xl">
-            {club.shortName}
-          </span>
+          <span className="font-display text-2xl text-ink sm:text-3xl">{club.shortName}</span>
           <span className="hidden text-xs tracking-[0.14em] text-muted uppercase sm:inline">
             Boxing Club
           </span>
@@ -44,7 +42,7 @@ export function Nav({ mode }: Props) {
             </a>
           ))}
           <a
-            href="#programs"
+            href={trialHref}
             className={
               wire
                 ? "border border-dashed border-ink px-3 py-2 text-xs font-semibold uppercase no-underline"
@@ -83,7 +81,7 @@ export function Nav({ mode }: Props) {
               </a>
             ))}
             <a
-              href="#programs"
+              href={trialHref}
               className="mt-2 bg-orange px-3 py-3 text-center text-sm font-semibold text-bone uppercase no-underline"
               onClick={() => setOpen(false)}
             >

@@ -21,18 +21,19 @@ export default function App() {
     [variant],
   );
 
+  const multi = variant === "multi";
+  // Single-program: primary trial goes straight to register. Multi: land on programs.
+  const trialHref = multi ? "#programs" : programs[0].registerHref;
+
   return (
     <div className={mode === "wireframe" ? "wireframe min-h-screen bg-white" : "min-h-screen"}>
-      <PrototypeChrome
-        mode={mode}
-        variant={variant}
-        onMode={setMode}
-        onVariant={setVariant}
-      />
-      <Nav mode={mode} />
+      <div className="sticky top-0 z-[60]">
+        <PrototypeChrome mode={mode} variant={variant} onMode={setMode} onVariant={setVariant} />
+        <Nav mode={mode} trialHref={trialHref} />
+      </div>
       <main>
-        <Hero mode={mode} />
-        <Programs mode={mode} programs={programs} />
+        <Hero mode={mode} trialHref={trialHref} />
+        <Programs mode={mode} programs={programs} variant={variant} />
         <Purpose mode={mode} />
         <Culture mode={mode} />
         <Challenge mode={mode} />
@@ -40,7 +41,7 @@ export default function App() {
         <Seasons mode={mode} />
         <SocialProof mode={mode} enabled={false} />
         <Faq mode={mode} />
-        <FinalCta mode={mode} multi={variant === "multi"} />
+        <FinalCta mode={mode} multi={multi} trialHref={trialHref} />
       </main>
       <Footer mode={mode} />
     </div>

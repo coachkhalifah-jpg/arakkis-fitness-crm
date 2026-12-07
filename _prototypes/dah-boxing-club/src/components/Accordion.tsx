@@ -28,7 +28,9 @@ export function Accordion({ items, mode, allowMultiple = false }: Props) {
   }
 
   return (
-    <div className={`divide-y ${mode === "wireframe" ? "divide-ink/30 border border-dashed border-ink/40" : "divide-line border-y border-line"}`}>
+    <div
+      className={`divide-y ${mode === "wireframe" ? "divide-ink/30 border border-dashed border-ink/40" : "divide-line border-y border-line"}`}
+    >
       {items.map((item, index) => {
         const isOpen = open.includes(item.id);
         const panelId = `${baseId}-panel-${item.id}`;
@@ -50,9 +52,7 @@ export function Accordion({ items, mode, allowMultiple = false }: Props) {
                   {String(index + 1).padStart(2, "0")}
                 </span>
                 <span className="flex-1">
-                  <span className="block text-base font-semibold sm:text-lg">
-                    {item.title}
-                  </span>
+                  <span className="block text-base font-semibold sm:text-lg">{item.title}</span>
                   {item.meta ? (
                     <span className="mt-1 block text-xs tracking-wide text-muted uppercase">
                       {item.meta}

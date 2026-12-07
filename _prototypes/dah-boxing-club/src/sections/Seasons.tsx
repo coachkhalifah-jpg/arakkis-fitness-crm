@@ -13,9 +13,8 @@ export function Seasons({ mode }: Props) {
           Different seasons. Different challenges. One community.
         </h2>
         <p className="mt-6 max-w-2xl text-base leading-relaxed text-ink/75 sm:text-lg">
-          Each season, we offer structured training programs designed around the
-          needs, goals and routines of our community. Schedules, focus, and
-          offers refresh — the club stays.
+          Each season, we offer structured training programs designed around the needs, goals and
+          routines of our community. Schedules, focus, and offers refresh — the club stays.
         </p>
       </div>
     </section>

@@ -31,9 +31,7 @@ export function Coach({ mode }: Props) {
               <div>
                 <div className="mb-4 h-16 w-16 rotate-45 border border-orange" aria-hidden />
                 <p className="font-display text-4xl text-bone">{club.coach}</p>
-                <p className="mt-1 text-sm text-bone/60">
-                  Authentic photography & footage TBD
-                </p>
+                <p className="mt-1 text-sm text-bone/60">Authentic photography & footage TBD</p>
               </div>
             </div>
           )}
@@ -44,13 +42,12 @@ export function Coach({ mode }: Props) {
             Boxing coach · Personal trainer
           </p>
           <p className="mt-6 text-base leading-relaxed text-ink/80 sm:text-lg">
-            An experienced boxing coach and personal trainer who meets
-            participants where they are — then challenges them to go further.
+            An experienced boxing coach and personal trainer who meets participants where they are —
+            then challenges them to go further.
           </p>
           <p className="mt-4 text-base leading-relaxed text-ink/80 sm:text-lg">
-            Training is structured, progressive, and grounded in respect. No
-            unsupported claims. No fabricated credentials. Just honest coaching
-            and a community that shows up.
+            Training is structured, progressive, and grounded in respect. No unsupported claims. No
+            fabricated credentials. Just honest coaching and a community that shows up.
           </p>
         </div>
       </div>

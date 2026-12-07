@@ -7,14 +7,11 @@ export function Footer({ mode }: Props) {
   const wire = mode === "wireframe";
 
   return (
-    <footer
-      id="contact"
-      className={wire ? "mx-[var(--spacing-gutter)] mb-8" : "bg-ink text-bone"}
-    >
+    <footer id="contact" className={wire ? "mx-[var(--spacing-gutter)] mb-8" : "bg-ink text-bone"}>
       <div
         className={`mx-auto max-w-6xl px-[var(--spacing-gutter)] py-12 sm:py-16 ${wire ? "wf-box p-6" : ""}`}
       >
-        <SectionLabel number="12" title="Footer" mode={mode} />
+        <SectionLabel number="12" title="Footer" mode={mode} tone={wire ? "default" : "on-dark"} />
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
           <div>
             <p className="font-display text-3xl">{club.name}</p>
@@ -23,9 +20,7 @@ export function Footer({ mode }: Props) {
             </p>
           </div>
           <div>
-            <p className="text-xs tracking-[0.14em] text-orange uppercase">
-              Coach
-            </p>
+            <p className="text-xs tracking-[0.14em] text-orange uppercase">Coach</p>
             <p className="mt-2 text-sm">{club.coach}</p>
             <a
               href={`mailto:${club.contactEmail}`}
@@ -45,10 +40,7 @@ export function Footer({ mode }: Props) {
                 </a>
               </li>
               <li>
-                <a
-                  href="/manage-bookings"
-                  className={wire ? "text-ink/80" : "text-bone/80"}
-                >
+                <a href="/manage-bookings" className={wire ? "text-ink/80" : "text-bone/80"}>
                   Manage bookings
                 </a>
               </li>
@@ -60,9 +52,7 @@ export function Footer({ mode }: Props) {
             </ul>
           </div>
           <div>
-            <p className="text-xs tracking-[0.14em] text-orange uppercase">
-              Legal & social
-            </p>
+            <p className="text-xs tracking-[0.14em] text-orange uppercase">Legal & social</p>
             <ul className="mt-2 space-y-2 text-sm">
               <li>
                 <a href="#" className={wire ? "text-ink/80" : "text-bone/80"}>
@@ -83,8 +73,8 @@ export function Footer({ mode }: Props) {
           </div>
         </div>
         <p className={`mt-10 text-xs ${wire ? "text-ink/50" : "text-bone/40"}`}>
-          Prototype for /clubs/{club.slug} · Registration via existing Arakkis
-          routes · Pricing & policies provisional
+          Prototype for /clubs/{club.slug} · Registration via existing Arakkis routes · Pricing &
+          policies provisional
         </p>
       </div>
     </footer>
