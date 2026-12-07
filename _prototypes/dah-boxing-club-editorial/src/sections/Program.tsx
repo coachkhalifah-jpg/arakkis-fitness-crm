@@ -31,7 +31,7 @@ export function Program() {
 
           <RevealText
             as="h2"
-            className="mt-3 text-[clamp(2.2rem,10vw,3.25rem)] font-semibold uppercase leading-[0.92] tracking-[-0.03em]"
+            className="mt-3 text-[clamp(2.75rem,12vw,4.25rem)] font-semibold uppercase leading-[0.92] tracking-[-0.03em]"
             lines={["The fight", "within."]}
             stagger={0.1}
           />

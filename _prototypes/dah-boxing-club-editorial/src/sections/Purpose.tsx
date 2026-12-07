@@ -10,7 +10,7 @@ export function Purpose() {
         <SectionLabel index="02" title="Our purpose" />
         <RevealText
           as="h2"
-          className="mt-5 text-[clamp(2rem,9vw,3rem)] font-semibold uppercase leading-[0.92] tracking-[-0.03em] text-ink"
+          className="mt-5 text-[clamp(2.6rem,11.5vw,4rem)] font-semibold uppercase leading-[0.92] tracking-[-0.03em] text-ink"
           lines={["Learn to box.", "Move better.", "Grow stronger."]}
           stagger={0.1}
         />

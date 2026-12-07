@@ -6,7 +6,7 @@ export function FinalCta() {
       <div className="mx-auto max-w-lg">
         <RevealText
           as="h2"
-          className="text-[clamp(2.3rem,11vw,3.4rem)] font-semibold uppercase leading-[0.9] tracking-[-0.03em]"
+          className="text-[clamp(2.85rem,12.5vw,4.5rem)] font-semibold uppercase leading-[0.9] tracking-[-0.03em]"
           lines={["Come here.", "Get stronger.", "Together."]}
           stagger={0.12}
         />

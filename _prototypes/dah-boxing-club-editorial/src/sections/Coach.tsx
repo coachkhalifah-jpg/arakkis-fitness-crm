@@ -28,7 +28,7 @@ export function Coach() {
           <div className="flex min-w-0 flex-1 flex-col justify-center">
             <RevealText
               as="h2"
-              className="text-[clamp(1.6rem,7vw,2.35rem)] font-semibold uppercase leading-[0.95] tracking-[-0.03em] text-ink"
+              className="text-[clamp(2.1rem,9vw,3.25rem)] font-semibold uppercase leading-[0.95] tracking-[-0.03em] text-ink"
               lines={["Coach", "Khalifah."]}
               stagger={0.08}
             />

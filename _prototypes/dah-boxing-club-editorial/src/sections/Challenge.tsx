@@ -10,7 +10,7 @@ export function Challenge() {
         <SectionLabel index="04" title="The challenge" tone="cream" />
         <RevealText
           as="h2"
-          className="mt-5 text-[clamp(2rem,9vw,3rem)] font-semibold uppercase leading-[0.92] tracking-[-0.03em]"
+          className="mt-5 text-[clamp(2.6rem,11.5vw,4rem)] font-semibold uppercase leading-[0.92] tracking-[-0.03em]"
           lines={["It won't always", "be easy."]}
           stagger={0.1}
         />

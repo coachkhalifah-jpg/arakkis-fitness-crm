@@ -20,10 +20,10 @@ export function useScrollReveal(
   options: RevealOptions = {},
 ) {
   const {
-    start = "top 85%",
-    stagger = 0.08,
-    duration = 0.9,
-    yPercent = 110,
+    start = "top 88%",
+    stagger = 0.1,
+    duration = 1,
+    yPercent = 120,
   } = options;
 
   useEffect(() => {
