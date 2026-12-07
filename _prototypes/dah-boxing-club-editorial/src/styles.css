@@ -124,6 +124,12 @@
   min-height: clamp(4.5rem, 18vw, 9rem);
 }
 
+/* Tall stack rows so the next line needs a real scroll to enter */
+.codegrid-about__row--stack {
+  min-height: clamp(5.5rem, 28vh, 12rem);
+  padding-block: 0.35rem;
+}
+
 .codegrid-about__col {
   flex: 2;
   min-width: 0;
@@ -142,7 +148,7 @@
 .codegrid-about__display {
   margin: 0;
   width: 100%;
-  font-size: clamp(3.75rem, 18vw, 12rem);
+  font-size: clamp(3.25rem, 14vw, 11rem);
   font-weight: 600;
   line-height: 0.95;
   letter-spacing: -0.05em;
