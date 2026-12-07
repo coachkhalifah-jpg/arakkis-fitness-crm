@@ -10,7 +10,9 @@
 | File | Contents |
 |------|----------|
 | [`ANALYSIS.md`](./ANALYSIS.md) | Full deliverable: architecture, design system, components, UX, implementation mapping, verification plan |
-| [`screenshots/`](./screenshots/) | Desktop / tablet / mobile evidence (PNG) + homepage scroll walkthrough (WebM) |
+| [`FREE_FONTS_AND_MOBILE_HANDOFF.md`](./FREE_FONTS_AND_MOBILE_HANDOFF.md) | Free Söhne alternatives + mobile menu/background/section handoff shots |
+| [`screenshots/`](./screenshots/) | Desktop / tablet / mobile evidence (PNG) + scroll walkthrough (WebM) |
+| [`screenshots/mobile-handoff/`](./screenshots/mobile-handoff/) | Clean mobile (390) + tablet menu/section frames for implementation handoff |
 
 ## Method notes
 
