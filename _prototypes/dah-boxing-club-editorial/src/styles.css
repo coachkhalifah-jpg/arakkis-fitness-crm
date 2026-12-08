@@ -123,22 +123,17 @@
   flex-direction: column;
 }
 
-/* Full-width stacked rows (Coach 4B) — one unit per scrub window */
+/* Tight full-width stack — boutique about rhythm (no tall empty rows) */
 .codegrid-about__row {
   display: flex;
   justify-content: flex-start;
   align-items: center;
   width: 100%;
-}
-
-.codegrid-about__row--stack {
-  min-height: clamp(5.5rem, 36vh, 14rem);
-  padding-block: 0.35rem;
+  padding-block: 0.05rem;
 }
 
 .codegrid-about__row--copy {
-  min-height: clamp(3.5rem, 18vh, 7rem);
-  padding-block: 0.75rem 1.25rem;
+  padding-block: 1rem 1.35rem;
 }
 
 .codegrid-about__col {
@@ -156,8 +151,8 @@
   margin: 0;
   width: 100%;
   font-family: var(--font-display);
-  /* Anton: big, but fit longest stack word (“Somewhere.”) on ~390px */
-  font-size: clamp(3.75rem, 15.5vw, 11rem);
+  /* Short stack words (Everyone, Respect.) — walkthrough mass with Anton */
+  font-size: clamp(4rem, 17vw, 11rem);
   font-weight: 400;
   line-height: 0.9;
   letter-spacing: 0.005em;
@@ -165,11 +160,17 @@
   white-space: nowrap;
 }
 
+/* Longer phrases (“Starts Somewhere.”, “Learn To Box.”) — still one line */
+.codegrid-about__display--long {
+  font-size: clamp(2.6rem, 10.8vw, 8rem);
+  letter-spacing: -0.02em;
+}
+
 .codegrid-about__copy {
   margin: 0;
   width: 100%;
-  max-width: 28ch;
-  font-size: clamp(1rem, 3.6vw, 1.15rem);
+  max-width: 30ch;
+  font-size: clamp(0.95rem, 3.4vw, 1.1rem);
   font-weight: 500;
   line-height: 1.2;
   text-align: left;
@@ -193,11 +194,11 @@
 
 @media (max-width: 1000px) {
   .codegrid-about__display {
-    font-size: clamp(3.5rem, 14.5vw, 8.5rem);
+    font-size: clamp(3.75rem, 16vw, 9rem);
   }
 
-  .codegrid-about__row--stack {
-    min-height: clamp(5rem, 40vh, 13rem);
+  .codegrid-about__display--long {
+    font-size: clamp(2.4rem, 10vw, 6.5rem);
   }
 }
 

@@ -34,12 +34,16 @@ export function useLenis() {
     gsap.ticker.add(ticker);
     gsap.ticker.lagSmoothing(0);
 
-    requestAnimationFrame(() => ScrollTrigger.refresh());
-    const onLoad = () => ScrollTrigger.refresh();
-    window.addEventListener("load", onLoad, { once: true });
+    const refresh = () => ScrollTrigger.refresh();
+    requestAnimationFrame(refresh);
+    const t1 = window.setTimeout(refresh, 250);
+    const t2 = window.setTimeout(refresh, 800);
+    window.addEventListener("load", refresh, { once: true });
 
     return () => {
-      window.removeEventListener("load", onLoad);
+      window.clearTimeout(t1);
+      window.clearTimeout(t2);
+      window.removeEventListener("load", refresh);
       gsap.ticker.remove(ticker);
       lenis.destroy();
     };

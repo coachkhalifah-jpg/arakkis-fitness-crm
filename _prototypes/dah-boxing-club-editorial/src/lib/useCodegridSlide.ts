@@ -29,7 +29,7 @@ export function useCodegridSlide(
 ) {
   const {
     split = "lines",
-    start = "top 70%",
+    start = "top 88%",
     end = "top 45%",
     duration = 0.75,
     stagger = 0.1,
