@@ -137,6 +137,10 @@
   padding-block: 0.35rem 0.55rem;
 }
 
+.codegrid-about__row--lead {
+  justify-content: flex-end;
+}
+
 .codegrid-about__row--copy {
   padding-block: 1rem 1.35rem;
 }
@@ -165,10 +169,17 @@
   white-space: nowrap;
 }
 
-/* Longer phrases (“Starts Somewhere.”, “Learn To Box.”) — still one line */
+/* Longer phrases (“Learn To Box.”) — still one line */
 .codegrid-about__display--long {
   font-size: clamp(2.6rem, 10.8vw, 8rem);
   letter-spacing: -0.02em;
+}
+
+/* “Everyone Starts” — slightly larger than short stack lines, right-justified */
+.codegrid-about__display--lead {
+  font-size: clamp(3.4rem, 14.5vw, 11rem);
+  letter-spacing: -0.03em;
+  text-align: right;
 }
 
 .codegrid-about__copy {
@@ -204,6 +215,11 @@
 
   .codegrid-about__display--long {
     font-size: clamp(2.4rem, 10vw, 6.5rem);
+  }
+
+  .codegrid-about__display--lead {
+    /* Beat short-word 16vw where possible; track tighter to keep one line */
+    font-size: clamp(3.1rem, 13.2vw, 9.5rem);
   }
 }
 

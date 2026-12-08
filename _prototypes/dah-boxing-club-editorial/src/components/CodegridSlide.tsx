@@ -12,11 +12,13 @@ type Props = {
   stagger?: number;
   delay?: number;
   scrub?: boolean | number;
+  /** Mini sticky pause while scrub finishes (ScrollTrigger pin). */
+  pin?: boolean | string;
 };
 
 /**
  * Boutique Codegrid text unit — SplitText masked slide.
- * Use scrub on stacked display rows for scroll-driven line-by-line reveals.
+ * Use scrub (+ optional pin) on stacked display rows for pull-up reveals.
  */
 export function CodegridSlide({
   as: Tag = "h2",
@@ -29,9 +31,19 @@ export function CodegridSlide({
   stagger = 0.1,
   delay = 0,
   scrub = false,
+  pin = false,
 }: Props) {
   const ref = useRef<HTMLElement | null>(null);
-  useCodegridSlide(ref, { split, start, end, duration, stagger, delay, scrub });
+  useCodegridSlide(ref, {
+    split,
+    start,
+    end,
+    duration,
+    stagger,
+    delay,
+    scrub,
+    pin,
+  });
 
   return (
     <Tag ref={ref as never} className={className}>

@@ -2,14 +2,17 @@ import { CodegridSlide } from "../components/CodegridSlide";
 import { SectionLabel } from "../components/RevealText";
 
 /**
- * Section 03 — Concept Driven stack with scroll-tied “pull up” reveals.
- * “Everyone Starts” / “Somewhere.” rise out of their masks as you scroll
- * (scrubbed SplitText — same mask as lemon, progress linked to scroll).
+ * Section 03 — pull-up stack with a short pin (“mini sticky”) so each line
+ * finishes revealing before scroll continues.
  */
 const STACK = [
-  { kind: "display", text: "Everyone Starts" },
-  { kind: "copy", text: "Regardless of experience" },
+  {
+    kind: "display",
+    text: "Everyone Starts",
+    emphasize: true,
+  },
   { kind: "display", text: "Somewhere." },
+  { kind: "copy", text: "Regardless of experience" },
   {
     kind: "copy",
     text: "All we ask is that you show up with respect, kindness and humility.",
@@ -27,15 +30,18 @@ export function Culture() {
 
         <div className="codegrid-about__rows mt-6">
           {STACK.map((item) => {
+            const emphasize = "emphasize" in item && item.emphasize;
             const isLongDisplay =
-              item.kind === "display" && item.text.length > 10;
+              item.kind === "display" && item.text.length > 10 && !emphasize;
 
             return (
               <div
                 key={`${item.kind}-${item.text}`}
                 className={
                   item.kind === "display"
-                    ? "codegrid-about__row codegrid-about__row--pull"
+                    ? emphasize
+                      ? "codegrid-about__row codegrid-about__row--pull codegrid-about__row--lead"
+                      : "codegrid-about__row codegrid-about__row--pull"
                     : "codegrid-about__row codegrid-about__row--copy"
                 }
               >
@@ -50,14 +56,15 @@ export function Culture() {
                     as={item.kind === "display" ? "h2" : "p"}
                     className={
                       item.kind === "display"
-                        ? isLongDisplay
-                          ? "codegrid-about__display codegrid-about__display--long"
-                          : "codegrid-about__display"
+                        ? emphasize
+                          ? "codegrid-about__display codegrid-about__display--lead"
+                          : isLongDisplay
+                            ? "codegrid-about__display codegrid-about__display--long"
+                            : "codegrid-about__display"
                         : "codegrid-about__copy"
                     }
                     scrub={0.55}
-                    start="top 100%"
-                    end="top 58%"
+                    pin={item.kind === "display" ? "+=20%" : "+=14%"}
                     stagger={item.kind === "copy" ? 0.06 : 0}
                   >
                     {item.text}

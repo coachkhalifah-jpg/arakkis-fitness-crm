@@ -17,11 +17,16 @@ type Options = {
    * Culture stack uses scrub when Coach wants scroll-tied reveals.
    */
   scrub?: boolean | number;
+  /**
+   * Mini sticky pause while the line finishes pulling up (ScrollTrigger pin).
+   * Pass true for a short default distance, or a string like "+=22%".
+   */
+  pin?: boolean | string;
 };
 
 /**
  * Boutique Codegrid SplitText slide mask (`animated-copy.js` / LB-SLIDE).
- * Default: play-once on enter. Pass `scrub` for scroll-linked stacks.
+ * Default: play-once on enter. Pass `scrub` (+ optional `pin`) for pull-up stacks.
  */
 export function useCodegridSlide(
   ref: RefObject<HTMLElement | null>,
@@ -35,6 +40,7 @@ export function useCodegridSlide(
     stagger = 0.1,
     delay = 0,
     scrub = false,
+    pin = false,
   } = options;
 
   useEffect(() => {
@@ -69,8 +75,16 @@ export function useCodegridSlide(
           gsap.set(targets, { yPercent: 100 });
 
           if (scrub) {
-            // Scroll-tied pull: line rises from the mask as you scroll
-            // (Concept Driven feel, but progress follows the wheel/finger).
+            const pinTarget =
+              (el.closest(".codegrid-about__row") as HTMLElement | null) || el;
+            const pinEnd =
+              typeof pin === "string"
+                ? pin
+                : pin
+                  ? "+=22%"
+                  : end;
+
+            // Scroll-tied pull; optional short pin = mini sticky until fully revealed.
             tween = gsap.fromTo(
               targets,
               { yPercent: 115 },
@@ -80,10 +94,13 @@ export function useCodegridSlide(
                 stagger,
                 immediateRender: false,
                 scrollTrigger: {
-                  trigger: el,
-                  start,
-                  end,
+                  trigger: pin ? pinTarget : el,
+                  start: pin ? "top 72%" : start,
+                  end: pin ? pinEnd : end,
                   scrub: typeof scrub === "number" ? scrub : 0.55,
+                  pin: Boolean(pin),
+                  pinSpacing: Boolean(pin),
+                  anticipatePin: pin ? 1 : 0,
                   invalidateOnRefresh: true,
                 },
               },
@@ -132,5 +149,5 @@ export function useCodegridSlide(
       tween?.kill();
       splitInstance?.revert();
     };
-  }, [ref, split, start, end, duration, stagger, delay, scrub]);
+  }, [ref, split, start, end, duration, stagger, delay, scrub, pin]);
 }
