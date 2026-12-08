@@ -9,8 +9,11 @@ import { Program } from "./sections/Program";
 import { Purpose } from "./sections/Purpose";
 import { ResilienceWipe } from "./sections/ResilienceWipe";
 import { Seasons } from "./sections/Seasons";
+import { useLenis } from "./lib/useLenis";
 
 export default function App() {
+  useLenis();
+
   return (
     <div className="min-h-svh bg-cream font-sans text-ink antialiased">
       <Nav />

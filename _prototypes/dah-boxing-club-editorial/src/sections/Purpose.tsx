@@ -17,7 +17,7 @@ export function Purpose() {
             "Grow",
             "Stronger.",
           ].map((phrase) => (
-            <div key={phrase} className="codegrid-about__row">
+            <div key={phrase} className="codegrid-about__row codegrid-about__row--stack">
               <div className="codegrid-about__col">
                 <CodegridSlide as="h2" className="codegrid-about__display">
                   {phrase}

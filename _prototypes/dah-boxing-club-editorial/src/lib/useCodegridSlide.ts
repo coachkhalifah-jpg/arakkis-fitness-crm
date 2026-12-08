@@ -13,15 +13,15 @@ type Options = {
   stagger?: number;
   delay?: number;
   /**
-   * Scrub ties the mask slide to scroll (stronger “line by line as you scroll”).
-   * Boutique default was play-on-enter; set scrub for stack sections that should feel scroll-driven.
+   * Boutique default is play-on-enter (no scrub) — each element rises once
+   * when it hits `start`. Scrub is optional and usually wrong for stack rows.
    */
   scrub?: boolean | number;
 };
 
 /**
- * Boutique Codegrid SplitText slide mask (animated-copy.js).
- * Optional scrub for scroll-driven stack reveals.
+ * Boutique Codegrid SplitText slide mask (`animated-copy.js` / LB-SLIDE).
+ * Default: play-once on enter at `top 70%` — matches the walkthrough.
  */
 export function useCodegridSlide(
   ref: RefObject<HTMLElement | null>,
@@ -29,7 +29,7 @@ export function useCodegridSlide(
 ) {
   const {
     split = "lines",
-    start = "top 80%",
+    start = "top 70%",
     end = "top 45%",
     duration = 0.75,
     stagger = 0.1,

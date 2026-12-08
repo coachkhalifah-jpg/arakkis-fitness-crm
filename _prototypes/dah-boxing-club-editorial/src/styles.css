@@ -19,8 +19,9 @@
 }
 
 @layer base {
+  /* Lenis owns smooth scroll; keep native auto to avoid fighting CG-LENIS */
   html {
-    scroll-behavior: smooth;
+    scroll-behavior: auto;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -107,13 +108,13 @@
 .codegrid-about {
   position: relative;
   width: 100%;
+  height: 100%;
   padding-top: 2.5rem;
   padding-bottom: 4rem;
 }
 
 .codegrid-about__container {
   width: 100%;
-  max-width: 72rem;
   margin-inline: auto;
 }
 
@@ -122,18 +123,18 @@
   flex-direction: column;
 }
 
+/* Boutique .about-row — centered stack; each row is its own ScrollTrigger */
 .codegrid-about__row {
   display: flex;
-  justify-content: flex-start;
+  justify-content: center;
   align-items: center;
   gap: 2.5rem;
-  min-height: clamp(4.5rem, 18vw, 9rem);
 }
 
-/* Tall stack rows so the next line needs a real scroll to enter */
+/* Tall enough that only ~1 display line enters at a time (walkthrough feel) */
 .codegrid-about__row--stack {
-  min-height: clamp(5.5rem, 28vh, 12rem);
-  padding-block: 0.35rem;
+  min-height: clamp(7rem, 42vh, 18rem);
+  padding-block: 0.5rem;
 }
 
 .codegrid-about__col {
@@ -144,20 +145,19 @@
 
 .codegrid-about__col--copy {
   display: flex;
-  justify-content: flex-start;
+  justify-content: center;
   align-items: center;
   flex: 1;
-  padding: 1.5rem 0 2rem;
 }
 
-/* Boutique h1 rhythm — one stacked unit per row, single-line */
 .codegrid-about__display {
   margin: 0;
   width: 100%;
   font-family: var(--font-display);
-  font-size: clamp(3.5rem, 16vw, 11rem);
+  /* Walkthrough-scale stack type (Anton; single words need more vw than Humane) */
+  font-size: clamp(4.5rem, 22vw, 12rem);
   font-weight: 400;
-  line-height: 0.92;
+  line-height: 0.88;
   letter-spacing: 0.01em;
   text-transform: uppercase;
   white-space: nowrap;
@@ -165,10 +165,12 @@
 
 .codegrid-about__copy {
   margin: 0;
-  max-width: 36ch;
+  width: 75%;
+  max-width: 28ch;
   font-size: 1rem;
   font-weight: 500;
   line-height: 1.2;
+  text-align: center;
   text-transform: uppercase;
 }
 
@@ -191,6 +193,30 @@
     flex-direction: column;
     align-items: stretch;
     gap: 0;
+  }
+
+  .codegrid-about__row--reverse-mobile {
+    flex-direction: column-reverse;
+  }
+
+  .codegrid-about__col--copy {
+    justify-content: flex-start;
+  }
+
+  .codegrid-about__copy {
+    width: 100%;
+    max-width: none;
+    margin-top: 1.5rem;
+    margin-bottom: 1.5rem;
+    text-align: left;
+  }
+
+  .codegrid-about__display {
+    font-size: clamp(4.25rem, 20vw, 9rem);
+  }
+
+  .codegrid-about__row--stack {
+    min-height: clamp(6.5rem, 48vh, 16rem);
   }
 }
 
