@@ -1,8 +1,8 @@
 import { CodegridSlide } from "../components/CodegridSlide";
 
 /**
- * Resilience beat — scrubbed pull-up only.
- * Brief pin was skipping / jumping on scroll-up (pinSpacing + Lenis).
+ * Resilience beat — compact emotional close after Challenge.
+ * Shorter stage height so emphasis stays without prolonging the page.
  */
 export function ResilienceWipe() {
   return (
@@ -11,16 +11,16 @@ export function ResilienceWipe() {
       className="codegrid-about bg-ink text-orange"
       aria-label="Resilience"
     >
-      <div className="codegrid-about__container flex min-h-[70svh] items-center px-[var(--spacing-gutter)] py-[var(--spacing-section)]">
+      <div className="codegrid-about__container flex min-h-[42svh] items-center px-[var(--spacing-gutter)] py-10 md:py-14">
         <div className="codegrid-about__rows w-full">
           <div className="codegrid-about__row">
             <div className="codegrid-about__col">
               <CodegridSlide
                 as="h2"
                 className="codegrid-about__display codegrid-about__display--resilience"
-                scrub={0.5}
-                start="top 95%"
-                end="top 50%"
+                scrub={0.45}
+                start="top 90%"
+                end="top 55%"
               >
                 Resilience.
               </CodegridSlide>

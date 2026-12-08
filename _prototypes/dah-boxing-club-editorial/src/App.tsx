@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Nav } from "./components/Nav";
 import { PrototypeChrome } from "./components/PrototypeChrome";
+import { club } from "./data/club";
 import { allPrograms, fightWithin } from "./data/programs";
 import { Challenge } from "./sections/Challenge";
 import { Coach } from "./sections/Coach";
@@ -19,7 +20,6 @@ export default function App() {
   useLenis();
   const [variant, setVariant] = useState<"single" | "multi">("single");
   const programs = variant === "multi" ? [...allPrograms] : [fightWithin];
-  // Multi stack changes height above Culture scrub triggers — remount + refresh.
   useScrollTriggerRefresh(`${variant}-${programs.length}`);
 
   return (
@@ -36,11 +36,18 @@ export default function App() {
         <Coach />
         <Seasons />
         <Faq />
-        <FinalCta multi={variant === "multi"} />
+        <FinalCta programs={programs} />
       </main>
-      <footer className="flex items-center justify-between bg-ink px-[var(--spacing-gutter)] py-6 text-[0.65rem] uppercase tracking-[0.14em] text-cream/45">
-        <span>DAH Boxing Club</span>
-        <span>Contact / Legal</span>
+      <footer className="flex flex-wrap items-center justify-between gap-3 bg-ink px-[var(--spacing-gutter)] py-6 text-[0.65rem] uppercase tracking-[0.14em] text-cream/45">
+        <span>{club.name}</span>
+        <span className="flex gap-4">
+          <a href={club.contactHref} className="hover:text-cream">
+            Contact
+          </a>
+          <a href={club.legalHref} className="hover:text-cream">
+            Legal
+          </a>
+        </span>
       </footer>
     </div>
   );

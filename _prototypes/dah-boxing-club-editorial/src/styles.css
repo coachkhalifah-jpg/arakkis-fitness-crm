@@ -308,6 +308,10 @@
   width: 100%;
 }
 
+.codegrid-coach__band:not(:has(.codegrid-coach__portrait)) .codegrid-coach__title {
+  font-size: clamp(3.1rem, 13vw, 6.5rem);
+}
+
 .codegrid-coach__names {
   display: flex;
   flex: 1 1 auto;
