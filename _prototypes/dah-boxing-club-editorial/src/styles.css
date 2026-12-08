@@ -342,6 +342,10 @@
   max-width: 36ch;
 }
 
+.challenge-culmination__lead-in {
+  margin: 0.15rem 0 0;
+}
+
 .challenge-culmination__closing--center {
   margin-inline: auto;
   text-align: center;

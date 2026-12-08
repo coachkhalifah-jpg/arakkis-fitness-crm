@@ -21,6 +21,8 @@ type Props = {
  */
 export function Challenge({ type = "a" }: Props) {
   const { headlineLines, body } = club.challenge;
+  const leadBody = body.slice(0, -1);
+  const closingLine = body[body.length - 1] ?? "";
   const culminationRef = useRef<HTMLDivElement | null>(null);
   const resilienceRef = useRef<HTMLHeadingElement | null>(null);
 
@@ -151,7 +153,7 @@ export function Challenge({ type = "a" }: Props) {
             </div>
           ))}
 
-          {body.map((paragraph) => (
+          {leadBody.map((paragraph) => (
             <div key={paragraph} className={`${rowAlign} codegrid-about__row--copy`}>
               <div className="codegrid-about__col codegrid-about__col--copy">
                 <CodegridSlide
@@ -170,7 +172,7 @@ export function Challenge({ type = "a" }: Props) {
         </div>
       </div>
 
-      {/* “You will build” + Resilience share one pinned composition */}
+      {/* Closing line → You will build → Resilience (one pinned composition) */}
       <div
         ref={culminationRef}
         id="resilience"
@@ -178,7 +180,10 @@ export function Challenge({ type = "a" }: Props) {
         aria-label="Resilience"
       >
         <div className="challenge-culmination__inner">
-          <p className={`${bodyClass} ${closingAlign}`}>You will build</p>
+          <p className={`${bodyClass} ${closingAlign}`}>{closingLine}</p>
+          <p className={`${bodyClass} ${closingAlign} challenge-culmination__lead-in`}>
+            You will build
+          </p>
           <h2
             ref={resilienceRef}
             className="codegrid-about__display codegrid-about__display--resilience"
