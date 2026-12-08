@@ -123,13 +123,18 @@
   flex-direction: column;
 }
 
-/* Tight full-width stack — boutique about rhythm (no tall empty rows) */
+/* Tight full-width stack — boutique about rhythm */
 .codegrid-about__row {
   display: flex;
   justify-content: flex-start;
   align-items: center;
   width: 100%;
   padding-block: 0.05rem;
+}
+
+/* Slight scroll room so scrub can “pull” the line without huge gaps */
+.codegrid-about__row--pull {
+  padding-block: 0.35rem 0.55rem;
 }
 
 .codegrid-about__row--copy {

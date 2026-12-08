@@ -69,19 +69,25 @@ export function useCodegridSlide(
           gsap.set(targets, { yPercent: 100 });
 
           if (scrub) {
-            tween = gsap.to(targets, {
-              yPercent: 0,
-              ease: "none",
-              stagger,
-              immediateRender: false,
-              scrollTrigger: {
-                trigger: el,
-                start,
-                end,
-                scrub: typeof scrub === "number" ? scrub : 0.55,
-                invalidateOnRefresh: true,
+            // Scroll-tied pull: line rises from the mask as you scroll
+            // (Concept Driven feel, but progress follows the wheel/finger).
+            tween = gsap.fromTo(
+              targets,
+              { yPercent: 115 },
+              {
+                yPercent: 0,
+                ease: "none",
+                stagger,
+                immediateRender: false,
+                scrollTrigger: {
+                  trigger: el,
+                  start,
+                  end,
+                  scrub: typeof scrub === "number" ? scrub : 0.55,
+                  invalidateOnRefresh: true,
+                },
               },
-            });
+            );
             trigger = tween.scrollTrigger;
           } else {
             tween = gsap.to(targets, {
