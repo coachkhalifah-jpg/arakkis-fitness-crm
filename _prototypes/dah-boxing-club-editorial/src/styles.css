@@ -291,6 +291,13 @@
   font: inherit;
   letter-spacing: inherit;
   line-height: inherit;
+  white-space: nowrap;
+}
+
+@media (max-width: 420px) {
+  .challenge-editorial__title {
+    font-size: clamp(2.85rem, 12.2vw, 3.75rem);
+  }
 }
 
 .challenge-editorial__aside {
