@@ -1,25 +1,150 @@
+import { useLayoutEffect, useRef } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { SplitText } from "gsap/SplitText";
 import { CodegridSlide } from "../components/CodegridSlide";
 import { SectionLabel } from "../components/RevealText";
+import type { ChallengeType } from "../components/PrototypeChrome";
 import { club } from "../data/club";
 
+gsap.registerPlugin(ScrollTrigger, SplitText);
+
+type Props = {
+  type?: ChallengeType;
+};
+
 /**
- * Section 04 — progressive challenge + beginner accessibility.
+ * Section 04 — natural scroll through Challenge, then a short pinned
+ * culmination that reveals Resilience as the emotional close.
+ *
+ * Type A/B/C: typography experiments for review (PrototypeChrome).
  */
-export function Challenge() {
+export function Challenge({ type = "a" }: Props) {
   const { headlineLines, body } = club.challenge;
+  const culminationRef = useRef<HTMLDivElement | null>(null);
+  const resilienceRef = useRef<HTMLHeadingElement | null>(null);
+
+  useLayoutEffect(() => {
+    const stage = culminationRef.current;
+    const heading = resilienceRef.current;
+    if (!stage || !heading) return;
+
+    const reduceMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+
+    if (reduceMotion) {
+      gsap.set(heading, { clearProps: "all" });
+      return;
+    }
+
+    let cancelled = false;
+    let tl: gsap.core.Timeline | undefined;
+    let split: InstanceType<typeof SplitText> | undefined;
+
+    const teardown = () => {
+      tl?.scrollTrigger?.kill(true);
+      tl?.kill();
+      tl = undefined;
+      split?.revert();
+      split = undefined;
+    };
+
+    const build = () => {
+      if (cancelled) return;
+      teardown();
+
+      split = SplitText.create(heading, {
+        type: "lines",
+        mask: "lines",
+        autoSplit: true,
+        linesClass: "line",
+      });
+      gsap.set(split.lines, { yPercent: 115 });
+
+      // Short pin: reveal only — avoid prolonged empty scroll after complete
+      const pinDistance = () =>
+        Math.round(window.innerHeight * (window.innerWidth < 768 ? 0.7 : 0.85));
+
+      tl = gsap.timeline({
+        defaults: { ease: "none" },
+        scrollTrigger: {
+          trigger: stage,
+          start: "top top",
+          end: () => `+=${pinDistance()}`,
+          pin: true,
+          pinSpacing: true,
+          scrub: 0.4,
+          anticipatePin: 1,
+          invalidateOnRefresh: true,
+          id: "challenge-resilience-culmination",
+        },
+      });
+
+      tl.to(split.lines, { yPercent: 0, duration: 1, stagger: 0.04 }, 0);
+      ScrollTrigger.refresh();
+    };
+
+    const boot = () => {
+      build();
+      requestAnimationFrame(() => ScrollTrigger.refresh());
+    };
+
+    const fontsReady = document.fonts?.ready;
+    if (fontsReady && typeof fontsReady.then === "function") {
+      fontsReady.then(boot).catch(boot);
+    } else {
+      boot();
+    }
+
+    window.addEventListener("resize", boot);
+    return () => {
+      cancelled = true;
+      window.removeEventListener("resize", boot);
+      teardown();
+    };
+  }, [type]);
+
+  const headlineClass =
+    type === "b"
+      ? "codegrid-about__display codegrid-about__display--challenge-b"
+      : type === "c"
+        ? "codegrid-about__display codegrid-about__display--challenge-c"
+        : "codegrid-about__display codegrid-about__display--challenge";
+
+  const bodyClass =
+    type === "b"
+      ? "codegrid-about__copy codegrid-about__copy--cream codegrid-about__copy--challenge-b"
+      : type === "c"
+        ? "codegrid-about__copy codegrid-about__copy--cream codegrid-about__copy--challenge-c"
+        : "codegrid-about__copy codegrid-about__copy--cream";
+
+  const rowAlign =
+    type === "b"
+      ? "codegrid-about__row codegrid-about__row--challenge-center"
+      : type === "c"
+        ? "codegrid-about__row codegrid-about__row--challenge-airy"
+        : "codegrid-about__row";
 
   return (
-    <section id="challenge" className="codegrid-about bg-ink text-cream">
-      <div className="codegrid-about__container px-[var(--spacing-gutter)] py-[var(--spacing-section)]">
+    <section
+      id="challenge"
+      className={`codegrid-about bg-ink text-cream challenge-type-${type}`}
+    >
+      <div className="codegrid-about__container px-[var(--spacing-gutter)] pt-[var(--spacing-section)] pb-8">
         <SectionLabel index="04" title="The challenge" tone="cream" />
 
-        <div className="codegrid-about__rows mt-5">
+        <div
+          className={`codegrid-about__rows mt-5 ${
+            type === "c" ? "challenge-rows--airy" : ""
+          }`}
+        >
           {headlineLines.map((line) => (
-            <div key={line} className="codegrid-about__row">
+            <div key={line} className={rowAlign}>
               <div className="codegrid-about__col">
                 <CodegridSlide
                   as="h2"
-                  className="codegrid-about__display codegrid-about__display--challenge"
+                  className={headlineClass}
                   scrub={0.5}
                   start="top 95%"
                   end="top 55%"
@@ -33,12 +158,12 @@ export function Challenge() {
           {body.map((paragraph) => (
             <div
               key={paragraph}
-              className="codegrid-about__row codegrid-about__row--copy"
+              className={`${rowAlign} codegrid-about__row--copy`}
             >
               <div className="codegrid-about__col codegrid-about__col--copy">
                 <CodegridSlide
                   as="p"
-                  className="codegrid-about__copy codegrid-about__copy--cream"
+                  className={bodyClass}
                   scrub={0.5}
                   start="top 95%"
                   end="top 65%"
@@ -49,6 +174,23 @@ export function Challenge() {
               </div>
             </div>
           ))}
+        </div>
+      </div>
+
+      {/* Culmination: pin briefly while Resilience reveals */}
+      <div
+        ref={culminationRef}
+        id="resilience"
+        className="challenge-culmination"
+        aria-label="Resilience"
+      >
+        <div className="challenge-culmination__inner px-[var(--spacing-gutter)]">
+          <h2
+            ref={resilienceRef}
+            className="codegrid-about__display codegrid-about__display--resilience"
+          >
+            Resilience.
+          </h2>
         </div>
       </div>
     </section>

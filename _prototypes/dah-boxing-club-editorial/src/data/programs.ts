@@ -170,7 +170,57 @@ export const openFloor: ProgramOffer = {
   pricingDisclaimer: "*Illustrative price and venue pending approval.",
 };
 
-export const allPrograms = [fightWithin, openFloor] as const;
+/** Third program for 3-program prototype QA only */
+export const footworkLab: ProgramOffer = {
+  id: "footwork-lab",
+  indexLabel: "03",
+  meta: "Movement",
+  name: "Footwork Lab",
+  titleLines: ["Footwork", "lab."],
+  lede: "A focused movement block for athletes who want cleaner footwork, balance, and ring awareness alongside the main season.",
+  seasonLabel: "Winter 2027",
+  seasonStart: "Feb 3, 2027",
+  seasonEnd: "Mar 24, 2027",
+  audience: "Adult men",
+  experience: "Some boxing preferred",
+  location: "Falls Church, VA — venue TBD*",
+  scheduleSummary: "Wed · 7:30–8:30 PM",
+  scheduleFull: [
+    { label: "Regular sessions", detail: "Wednesdays, 7:30–8:30 PM" },
+    { label: "Season window", detail: "Feb 3 – Mar 24, 2027 (8 weeks)" },
+    {
+      label: "Holidays",
+      detail: "Policy placeholder — confirm with coach before enrollment",
+    },
+  ],
+  capacityPaid: 8,
+  pricingInstallments: "2 × $59",
+  pricingTotal: "$118",
+  trialOffer: "One complimentary class",
+  howToBegin: {
+    title: "How to begin",
+    body: "Experience one complimentary class before committing.",
+  },
+  objectives: [
+    "Improve balance, angles, and exit footwork",
+    "Build ring awareness under fatigue",
+    "Carry cleaner movement into seasonal sparring prep",
+  ],
+  included: ["Coached footwork circuits", "Shadowboxing progressions", "Accountability"],
+  focus: ["Footwork", "Balance", "Angles"],
+  trainingMethod: trainingMethodDefault,
+  registerHref: "/register/footwork-lab-trial",
+  ctaLabel: "Book your free trial",
+  pricingDisclaimer: "*Illustrative price and venue pending approval.",
+};
+
+export const allPrograms = [fightWithin, openFloor, footworkLab] as const;
+
+export type ProgramCount = 1 | 2 | 3;
+
+export function programsForCount(count: ProgramCount): ProgramOffer[] {
+  return allPrograms.slice(0, count).map((p) => ({ ...p }));
+}
 
 export function primaryCtaHref(programs: ProgramOffer[]): string {
   if (programs.length === 1) return programs[0].registerHref;

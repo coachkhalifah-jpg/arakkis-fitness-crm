@@ -67,8 +67,6 @@ function ProgramModule({
         ))}
       </dl>
 
-      <p className="mt-4 text-sm font-semibold text-orange">{program.trialOffer}</p>
-
       {program.seasonalNote ? (
         <aside
           className="mt-6 border-l-2 border-orange bg-cream/[0.03] px-4 py-4"
@@ -223,11 +221,12 @@ function ProgramModule({
             </ol>
           </div>
 
-          <div>
+          {/* How to Begin → explanation → Book free trial */}
+          <div className="border-t border-line-light pt-8">
             <p className="font-sans text-[0.95rem] font-semibold text-cream">
               {program.howToBegin.title}
             </p>
-            <p className="mt-1 max-w-[34ch] font-sans text-sm leading-relaxed text-cream/80">
+            <p className="mt-2 w-full font-sans text-sm leading-relaxed text-cream/80">
               {program.howToBegin.body}
             </p>
             <a

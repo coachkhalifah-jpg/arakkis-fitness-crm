@@ -116,7 +116,7 @@
 /* Pinned culture chapter — first line (03 / Our culture) stays put */
 .codegrid-about--culture-pin {
   position: relative;
-  min-height: calc(100svh - 3.5rem);
+  min-height: calc(100svh - 5.75rem);
   overflow: hidden;
   padding-top: 0;
   padding-bottom: 0;
@@ -125,9 +125,9 @@
 .culture-stage {
   display: flex;
   flex-direction: column;
-  min-height: calc(100svh - 3.5rem);
-  padding-top: 1rem;
-  padding-bottom: 1.5rem;
+  min-height: calc(100svh - 5.75rem);
+  padding-top: 1.75rem;
+  padding-bottom: 1.75rem;
 }
 
 .culture-first-line {
@@ -240,6 +240,7 @@
   color: rgba(243, 237, 227, 0.8);
 }
 
+/* Challenge type A — current approved scale */
 .codegrid-about__display--challenge {
   font-size: clamp(1.85rem, 7.5vw, 3rem);
   font-family: var(--font-sans);
@@ -248,10 +249,80 @@
   white-space: normal;
 }
 
+/* Challenge type B — quieter, centered */
+.codegrid-about__display--challenge-b {
+  font-size: clamp(1.55rem, 5.8vw, 2.35rem);
+  font-family: var(--font-sans);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  text-align: center;
+  white-space: normal;
+}
+
+.codegrid-about__row--challenge-center {
+  justify-content: center;
+}
+
+.codegrid-about__row--challenge-center .codegrid-about__col--copy {
+  justify-content: center;
+}
+
+.codegrid-about__copy--challenge-b {
+  max-width: 34ch;
+  margin-inline: auto;
+  text-align: center;
+  font-size: clamp(0.9rem, 3vw, 1.05rem);
+  opacity: 0.78;
+}
+
+/* Challenge type C — larger display + airy stack */
+.codegrid-about__display--challenge-c {
+  font-size: clamp(2.2rem, 9vw, 3.75rem);
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  white-space: normal;
+  line-height: 0.95;
+}
+
+.challenge-rows--airy .codegrid-about__row {
+  padding-block: 0.35rem;
+}
+
+.codegrid-about__row--challenge-airy.codegrid-about__row--copy {
+  padding-block: 0.85rem 1.1rem;
+}
+
+.codegrid-about__copy--challenge-c {
+  max-width: 36ch;
+  font-size: clamp(0.95rem, 3.2vw, 1.1rem);
+  line-height: 1.35;
+  opacity: 0.82;
+}
+
 .codegrid-about__display--resilience {
   font-size: clamp(3.5rem, 16vw, 8rem);
   color: var(--color-orange);
   text-align: center;
+}
+
+.challenge-culmination {
+  position: relative;
+  width: 100%;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-ink);
+  overflow: hidden;
+}
+
+.challenge-culmination__inner {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .codegrid-about__display .line-mask,

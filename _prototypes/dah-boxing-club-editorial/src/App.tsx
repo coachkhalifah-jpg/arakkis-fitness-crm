@@ -1,8 +1,14 @@
 import { useState } from "react";
+import {
+  PrototypeChrome,
+  type ChallengeType,
+} from "./components/PrototypeChrome";
 import { Nav } from "./components/Nav";
-import { PrototypeChrome } from "./components/PrototypeChrome";
 import { club } from "./data/club";
-import { allPrograms, fightWithin } from "./data/programs";
+import {
+  programsForCount,
+  type ProgramCount,
+} from "./data/programs";
 import { Challenge } from "./sections/Challenge";
 import { Coach } from "./sections/Coach";
 import { Culture } from "./sections/Culture";
@@ -11,28 +17,34 @@ import { FinalCta } from "./sections/FinalCta";
 import { Hero } from "./sections/Hero";
 import { Program } from "./sections/Program";
 import { Purpose } from "./sections/Purpose";
-import { ResilienceWipe } from "./sections/ResilienceWipe";
 import { Seasons } from "./sections/Seasons";
 import { useLenis } from "./lib/useLenis";
 import { useScrollTriggerRefresh } from "./lib/useScrollTriggerRefresh";
 
 export default function App() {
   useLenis();
-  const [variant, setVariant] = useState<"single" | "multi">("single");
-  const programs = variant === "multi" ? [...allPrograms] : [fightWithin];
-  useScrollTriggerRefresh(`${variant}-${programs.length}`);
+  const [programCount, setProgramCount] = useState<ProgramCount>(1);
+  const [challengeType, setChallengeType] = useState<ChallengeType>("a");
+  const programs = programsForCount(programCount);
+  useScrollTriggerRefresh(`${programCount}-${challengeType}`);
 
   return (
     <div className="min-h-svh bg-cream font-sans text-ink antialiased">
-      <PrototypeChrome variant={variant} onVariant={setVariant} />
+      <PrototypeChrome
+        programCount={programCount}
+        onProgramCount={setProgramCount}
+        challengeType={challengeType}
+        onChallengeType={setChallengeType}
+      />
       <Nav />
       <main>
         <Hero />
-        <Program programs={programs} />
-        <Purpose key={`purpose-${variant}`} />
-        <Culture key={`culture-${variant}`} />
-        <Challenge key={`challenge-${variant}`} />
-        <ResilienceWipe key={`resilience-${variant}`} />
+        {/* Remount only Program on count change — pinned Culture/Challenge
+            must not remount while ScrollTrigger owns their DOM parents. */}
+        <Program key={`programs-${programCount}`} programs={programs} />
+        <Purpose />
+        <Culture />
+        <Challenge key={`challenge-${challengeType}`} type={challengeType} />
         <Coach />
         <Seasons />
         <Faq />

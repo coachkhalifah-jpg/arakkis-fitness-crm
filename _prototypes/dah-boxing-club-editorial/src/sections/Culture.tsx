@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useLayoutEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText";
@@ -13,13 +13,15 @@ gsap.registerPlugin(ScrollTrigger, SplitText);
  */
 const STACK = club.culture.stack;
 
-const NAV_OFFSET = "3.5rem";
+/* Extra air under fixed nav (h-14) so 03 doesn’t crowd the viewport top */
+const NAV_OFFSET = "5.75rem";
 
 export function Culture() {
   const sectionRef = useRef<HTMLElement | null>(null);
   const rowsRef = useRef<HTMLDivElement | null>(null);
 
-  useEffect(() => {
+  // Layout effect: unpin + revert SplitText before React touches the tree.
+  useLayoutEffect(() => {
     const section = sectionRef.current;
     const rows = rowsRef.current;
     if (!section || !rows) return;
@@ -33,12 +35,17 @@ export function Culture() {
     let tl: gsap.core.Timeline | undefined;
     const splits: InstanceType<typeof SplitText>[] = [];
 
-    const build = () => {
-      if (cancelled) return;
-      tl?.scrollTrigger?.kill();
+    const teardown = () => {
+      tl?.scrollTrigger?.kill(true);
       tl?.kill();
+      tl = undefined;
       splits.splice(0).forEach((s) => s.revert());
       gsap.set(rows, { clearProps: "transform" });
+    };
+
+    const build = () => {
+      if (cancelled) return;
+      teardown();
 
       const units = Array.from(
         rows.querySelectorAll<HTMLElement>("[data-culture-unit]"),
@@ -118,10 +125,7 @@ export function Culture() {
     return () => {
       cancelled = true;
       window.removeEventListener("resize", boot);
-      tl?.scrollTrigger?.kill();
-      tl?.kill();
-      splits.forEach((s) => s.revert());
-      gsap.set(rows, { clearProps: "transform" });
+      teardown();
     };
   }, []);
 

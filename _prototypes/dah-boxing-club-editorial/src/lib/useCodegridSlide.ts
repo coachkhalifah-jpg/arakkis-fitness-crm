@@ -1,4 +1,4 @@
-import { useEffect, type RefObject } from "react";
+import { useLayoutEffect, type RefObject } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText";
@@ -43,7 +43,8 @@ export function useCodegridSlide(
     pin = false,
   } = options;
 
-  useEffect(() => {
+  // Layout effect so SplitText/pin DOM is restored before React unmounts.
+  useLayoutEffect(() => {
     const el = ref.current;
     if (!el) return;
 
@@ -58,11 +59,18 @@ export function useCodegridSlide(
     let tween: gsap.core.Tween | undefined;
     let cancelled = false;
 
+    const teardown = () => {
+      trigger?.kill(true);
+      tween?.kill();
+      splitInstance?.revert();
+      trigger = undefined;
+      tween = undefined;
+      splitInstance = undefined;
+    };
+
     const run = () => {
       if (cancelled) return;
-      splitInstance?.revert();
-      trigger?.kill();
-      tween?.kill();
+      teardown();
 
       splitInstance = SplitText.create(el, {
         type: split,
@@ -143,9 +151,7 @@ export function useCodegridSlide(
     return () => {
       cancelled = true;
       window.removeEventListener("resize", boot);
-      trigger?.kill();
-      tween?.kill();
-      splitInstance?.revert();
+      teardown();
     };
   }, [ref, split, start, end, duration, stagger, delay, scrub, pin]);
 }
