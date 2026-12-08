@@ -37,8 +37,11 @@ Use the **LB-** IDs below when directing changes.
 | **LB-CONTACT-JS** | `js/contact.js` | Contact cube / page motion. |
 | **LB-FOOTER** | `js/footer.js` | Footer CTA + canvas. |
 | **LB-SIM** | `js/simulation.js` + `simulator.js` + `wrappedgl.js` | WebGL sim stack used by particles/footer/cube. |
+| **LB-SERVICES** | `js/studio-services.js` | Hover-follow image reveal on `.service-item` rows (desktop). |
+| **LB-FLUID** | `js/fluidparticles.js` | Fluid particle field (canvas `#canvas`). |
+| **LB-FOOTER-FLUID** | `js/footer-fluid.js` | `FooterFluidField` class for footer WebGL wash. |
 
-*(Also in original zip, not in this HTML pack: `studio-services.js`, `fluidparticles.js`, `footer-fluid.js`.)*
+All of the above JS files are now present under `js/`. Shaders: only `js/shaders/addforce.frag` so far — particle/footer/cube need the rest of the `.frag`/`.vert` set.
 
 ---
 
@@ -87,9 +90,9 @@ DAH editorial currently uses **Anton** (display) + **Switzer** (UI) by design ch
 
 ## Still needed to run lemon-bureau as-is
 
-1. Full `js/` folder (or rely on boutique’s existing JS copies)  
+1. ~~Full `js/` folder~~ **done**  
 2. `public/fonts/`  
 3. Media: `public/home`, `studio`, `work`, `team-cards`, `clients`, `menu`, `sample-project`  
-4. `js/shaders/`
+4. Rest of `js/shaders/` (beyond `addforce.frag`)
 
-For DAH work we usually only need the **pattern IDs** above + boutique JS — not a full lemon re-run.
+For DAH work we usually only need the **pattern IDs** above — not a full lemon re-run.

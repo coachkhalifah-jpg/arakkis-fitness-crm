@@ -10,11 +10,11 @@ Licensed Codegrid template (`CGMWTAPR2026` / lemon-bureau) kept here as a **read
 | CSS (`globals`, `fonts`, `nav`, `preloader`, `home`, `studio`, `work`, `contact`, `project`, `footer`) | Present |
 | Chrome (`public/logo`, `public/icons`) | Present (`lemon-chrome.zip`) |
 | `package.json` / `vite.config.js` / `vercel.json` | Present |
-| `js/` (motion modules) | **Missing from this upload** |
+| `js/` (19 modules) | **Present** (this upload) |
+| Shaders | **Partial** — only `addforce.frag` so far |
 | Fonts (`Humane`, `Neue Montreal`, `DM Mono`) | **Missing** |
 | Media (`home/`, `studio/`, `work/`, `team-cards/`, `clients/`, `menu/`, `sample-project/`) | **Missing** |
-| Shaders | **Missing** |
 
-Runnable JS for DAH already lives in `_prototypes/dah-boxing-club-boutique/js/`. Use that for motion; use **this** folder for the full multi-page HTML/CSS structure.
+Canonical lemon JS now lives here under `js/`. Boutique (`dah-boxing-club-boutique/js/`) remains the DAH-adapted runnable copy on **5175**.
 
 See `COMPONENT_INVENTORY.md` for IDs you can reference in chat.
