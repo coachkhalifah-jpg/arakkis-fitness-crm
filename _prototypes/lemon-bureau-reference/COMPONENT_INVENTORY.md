@@ -91,8 +91,9 @@ DAH editorial currently uses **Anton** (display) + **Switzer** (UI) by design ch
 ## Still needed to run lemon-bureau as-is
 
 1. ~~Full `js/` folder~~ **done**  
-2. `public/fonts/`  
-3. Media: `public/home`, `studio`, `work`, `team-cards`, `clients`, `menu`, `sample-project`  
-4. Rest of `js/shaders/` (beyond `addforce.frag`)
+2. ~~`public/fonts/`~~ **mostly done** — optional: `neue-montreal-thin.ttf`  
+3. ~~`public/clients/`~~ **done** (PNG)  
+4. Media: `public/home`, `studio`, `work`, `team-cards`, `menu`, `sample-project`  
+5. Rest of `js/shaders/` (beyond `addforce.frag`) — boutique already has the full set if needed
 
 For DAH work we usually only need the **pattern IDs** above — not a full lemon re-run.

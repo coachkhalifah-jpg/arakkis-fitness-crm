@@ -10,10 +10,11 @@ Licensed Codegrid template (`CGMWTAPR2026` / lemon-bureau) kept here as a **read
 | CSS (`globals`, `fonts`, `nav`, `preloader`, `home`, `studio`, `work`, `contact`, `project`, `footer`) | Present |
 | Chrome (`public/logo`, `public/icons`) | Present (`lemon-chrome.zip`) |
 | `package.json` / `vite.config.js` / `vercel.json` | Present |
-| `js/` (19 modules) | **Present** (this upload) |
-| Shaders | **Partial** — only `addforce.frag` so far |
-| Fonts (`Humane`, `Neue Montreal`, `DM Mono`) | **Missing** |
-| Media (`home/`, `studio/`, `work/`, `team-cards/`, `clients/`, `menu/`, `sample-project/`) | **Missing** |
+| `js/` (19 modules) | **Present** |
+| Fonts (`Humane` full, `DM Mono` full, `Neue Montreal` 5/6) | **Mostly present** — still missing `neue-montreal-thin.ttf` |
+| Client logos (`public/clients/`) | **Present** (PNG; original zip used SVG) |
+| Shaders | **Partial** — only `addforce.frag` in this pack (boutique already has the full set) |
+| Media (`home/`, `studio/`, `work/`, `team-cards/`, `menu/`, `sample-project/`) | **Missing** |
 
 Canonical lemon JS now lives here under `js/`. Boutique (`dah-boxing-club-boutique/js/`) remains the DAH-adapted runnable copy on **5175**.
 
