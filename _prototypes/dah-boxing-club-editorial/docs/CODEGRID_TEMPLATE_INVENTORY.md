@@ -1,9 +1,11 @@
 # Codegrid template inventory (boutique source)
 
-Source of truth for the template Coach provided:  
-`_prototypes/dah-boxing-club-boutique/` (run on **5175**).
+Sources for the template Coach provided:
 
-Use the **IDs** below when directing scroll / motion changes on the editorial page (**5176**).
+1. **Full multi-page lemon-bureau HTML/CSS:** `_prototypes/lemon-bureau-reference/` (see `COMPONENT_INVENTORY.md` for **LB-** IDs).  
+2. **Runnable DAH-adapted motion:** `_prototypes/dah-boxing-club-boutique/` on **5175** (**CG-** IDs below).
+
+Use the **IDs** below when directing scroll / motion changes on the editorial page (**5176**). For patterns that only exist on Studio/Work/Contact (team sticky, work carousel, contact cube), use the **LB-** IDs in the lemon reference inventory.
 
 ---
 
