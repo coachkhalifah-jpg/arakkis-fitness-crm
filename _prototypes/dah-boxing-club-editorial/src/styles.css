@@ -60,22 +60,6 @@
   font-weight: 400;
 }
 
-/* Editorial section marks — prominent, still below display stacks */
-.section-label__index {
-  font-size: clamp(0.8rem, 2.4vw, 0.95rem);
-}
-
-.section-label__title {
-  font-size: clamp(1.05rem, 3.6vw, 1.35rem);
-  letter-spacing: 0.08em;
-  line-height: 1.1;
-}
-
-.section-label__rule {
-  width: 100%;
-  max-width: 7.5rem;
-}
-
 .reveal-mask {
   display: block;
   overflow: hidden;

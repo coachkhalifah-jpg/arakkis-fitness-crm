@@ -49,10 +49,6 @@ type LabelProps = {
   trailing?: string;
 };
 
-/**
- * Editorial section mark — more present than a micro-kicker,
- * still subordinate to the stack display type.
- */
 export function SectionLabel({
   index,
   title,
@@ -60,69 +56,41 @@ export function SectionLabel({
   className = "",
   trailing,
 }: LabelProps) {
-  const ref = useRef<HTMLDivElement | null>(null);
-  useScrollReveal(ref, { start: "top 92%", stagger: 0.06, duration: 0.8 });
+  const ref = useRef<HTMLParagraphElement | null>(null);
+  useScrollReveal(ref, { start: "top 90%", stagger: 0, duration: 0.75 });
 
-  const tones = {
-    ink: {
-      index: "text-orange",
-      title: "text-ink",
-      trailing: "text-muted",
-      rule: "border-ink/20",
-    },
-    orange: {
-      index: "text-orange",
-      title: "text-cream",
-      trailing: "text-cream/55",
-      rule: "border-cream/20",
-    },
-    cream: {
-      index: "text-orange",
-      title: "text-cream",
-      trailing: "text-cream/55",
-      rule: "border-cream/20",
-    },
-    "on-orange": {
-      index: "text-ink/70",
-      title: "text-ink",
-      trailing: "text-ink/50",
-      rule: "border-ink/20",
-    },
-  }[tone];
+  const color =
+    tone === "orange"
+      ? "text-orange"
+      : tone === "cream"
+        ? "text-cream/70"
+        : tone === "on-orange"
+          ? "text-ink/55"
+          : "text-muted";
 
   return (
-    <div ref={ref} className={`section-label ${className}`}>
-      <div className="flex items-end justify-between gap-4">
-        <p className="m-0 flex flex-wrap items-baseline gap-x-3 gap-y-1">
-          <span
-            className={`reveal-mask inline-block`}
-          >
-            <span
-              className={`reveal-line section-label__index font-semibold uppercase tracking-[0.14em] ${tones.index}`}
-            >
-              {index}
-            </span>
+    <div className={`flex items-baseline justify-between gap-4 ${className}`}>
+      <p
+        ref={ref}
+        className={`text-[0.7rem] font-semibold uppercase tracking-[0.18em] ${color}`}
+      >
+        <span className="reveal-mask">
+          <span className="reveal-line">
+            {index} / {title}
           </span>
-          <span className="reveal-mask inline-block">
-            <span
-              className={`reveal-line section-label__title font-semibold uppercase ${tones.title}`}
-            >
-              {title}
-            </span>
-          </span>
+        </span>
+      </p>
+      {trailing ? (
+        <p
+          className={`text-[0.7rem] font-semibold uppercase tracking-[0.14em] ${
+            tone === "orange" || tone === "cream"
+              ? "text-cream/70"
+              : "text-muted"
+          }`}
+        >
+          {trailing}
         </p>
-        {trailing ? (
-          <p
-            className={`reveal-mask m-0 shrink-0 text-[0.72rem] font-semibold uppercase tracking-[0.14em] ${tones.trailing}`}
-          >
-            <span className="reveal-line">{trailing}</span>
-          </p>
-        ) : null}
-      </div>
-      <div
-        className={`section-label__rule mt-3 border-t ${tones.rule}`}
-        aria-hidden="true"
-      />
+      ) : null}
     </div>
   );
 }
