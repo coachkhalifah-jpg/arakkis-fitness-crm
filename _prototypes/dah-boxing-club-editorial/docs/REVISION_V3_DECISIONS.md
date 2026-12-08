@@ -31,7 +31,7 @@ Toggle in Prototype chrome for side-by-side review before locking a final.
 ## Resilience transition
 
 - Challenge body scrolls naturally.
-- Closing line (“You’ll build more than strength and endurance.”) and **Resilience.** share one pinned composition with **near-zero gap** so the pin scrub doesn’t pull them apart.
+- Culmination reads **You will build** → **Resilience.** in one pinned composition with **near-zero gap** (Challenge body still ends with “You’ll build more than strength and endurance.”).
 - Brief pin (`top 72%`, ~0.35–0.4 viewport) reveals Resilience; then releases into Coach.
 - `prefers-reduced-motion`: no pin; Resilience shows statically.
 
