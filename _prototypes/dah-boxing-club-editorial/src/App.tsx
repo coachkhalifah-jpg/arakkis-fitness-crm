@@ -1,14 +1,8 @@
 import { useState } from "react";
-import {
-  PrototypeChrome,
-  type ChallengeType,
-} from "./components/PrototypeChrome";
+import { PrototypeChrome, type ChallengeType } from "./components/PrototypeChrome";
 import { Nav } from "./components/Nav";
 import { club } from "./data/club";
-import {
-  programsForCount,
-  type ProgramCount,
-} from "./data/programs";
+import { programsForCount, type ProgramCount } from "./data/programs";
 import { Challenge } from "./sections/Challenge";
 import { Coach } from "./sections/Coach";
 import { Culture } from "./sections/Culture";

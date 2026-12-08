@@ -37,9 +37,7 @@ export function Accordion({ items, tone = "cream" }: Props) {
               <span>{item.question}</span>
               <span
                 aria-hidden
-                className={`text-lg leading-none transition-transform ${
-                  open ? "rotate-45" : ""
-                }`}
+                className={`text-lg leading-none transition-transform ${open ? "rotate-45" : ""}`}
               >
                 +
               </span>

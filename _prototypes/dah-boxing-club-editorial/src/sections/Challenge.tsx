@@ -29,9 +29,7 @@ export function Challenge({ type = "a" }: Props) {
     const heading = resilienceRef.current;
     if (!stage || !heading) return;
 
-    const reduceMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     if (reduceMotion) {
       gsap.set(heading, { clearProps: "all" });
@@ -127,18 +125,11 @@ export function Challenge({ type = "a" }: Props) {
         : "codegrid-about__row";
 
   return (
-    <section
-      id="challenge"
-      className={`codegrid-about bg-ink text-cream challenge-type-${type}`}
-    >
+    <section id="challenge" className={`codegrid-about bg-ink text-cream challenge-type-${type}`}>
       <div className="codegrid-about__container px-[var(--spacing-gutter)] pt-[var(--spacing-section)] pb-8">
         <SectionLabel index="04" title="The challenge" tone="cream" />
 
-        <div
-          className={`codegrid-about__rows mt-5 ${
-            type === "c" ? "challenge-rows--airy" : ""
-          }`}
-        >
+        <div className={`codegrid-about__rows mt-5 ${type === "c" ? "challenge-rows--airy" : ""}`}>
           {headlineLines.map((line) => (
             <div key={line} className={rowAlign}>
               <div className="codegrid-about__col">
@@ -156,10 +147,7 @@ export function Challenge({ type = "a" }: Props) {
           ))}
 
           {body.map((paragraph) => (
-            <div
-              key={paragraph}
-              className={`${rowAlign} codegrid-about__row--copy`}
-            >
+            <div key={paragraph} className={`${rowAlign} codegrid-about__row--copy`}>
               <div className="codegrid-about__col codegrid-about__col--copy">
                 <CodegridSlide
                   as="p"

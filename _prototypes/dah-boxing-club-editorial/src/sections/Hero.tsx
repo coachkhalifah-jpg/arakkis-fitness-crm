@@ -17,9 +17,7 @@ export function Hero() {
     const root = rootRef.current;
     if (!root) return;
 
-    const reduceMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     const lineA = root.querySelector<HTMLElement>(".hero-title-a .hero-line");
     const lineB = root.querySelector<HTMLElement>(".hero-title-b .hero-line");

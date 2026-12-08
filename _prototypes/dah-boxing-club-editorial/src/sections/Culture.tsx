@@ -26,9 +26,7 @@ export function Culture() {
     const rows = rowsRef.current;
     if (!section || !rows) return;
 
-    const reduceMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduceMotion) return;
 
     let cancelled = false;
@@ -47,9 +45,7 @@ export function Culture() {
       if (cancelled) return;
       teardown();
 
-      const units = Array.from(
-        rows.querySelectorAll<HTMLElement>("[data-culture-unit]"),
-      );
+      const units = Array.from(rows.querySelectorAll<HTMLElement>("[data-culture-unit]"));
       const lineTargets: Element[] = [];
 
       units.forEach((unit) => {
@@ -94,8 +90,7 @@ export function Culture() {
         );
       });
 
-      const overflow = () =>
-        Math.max(0, rows.scrollHeight - window.innerHeight * 0.62);
+      const overflow = () => Math.max(0, rows.scrollHeight - window.innerHeight * 0.62);
       tl.to(
         rows,
         {
@@ -147,14 +142,10 @@ export function Culture() {
         </p>
 
         <div className="culture-stack-window">
-          <div
-            ref={rowsRef}
-            className="codegrid-about__rows will-change-transform"
-          >
+          <div ref={rowsRef} className="codegrid-about__rows will-change-transform">
             {STACK.map((item) => {
               const emphasize = "emphasize" in item && item.emphasize;
-              const isLongDisplay =
-                item.kind === "display" && item.text.length > 10 && !emphasize;
+              const isLongDisplay = item.kind === "display" && item.text.length > 10 && !emphasize;
 
               return (
                 <div

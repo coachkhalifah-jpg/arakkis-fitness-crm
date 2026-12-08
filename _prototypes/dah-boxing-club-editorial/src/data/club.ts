@@ -32,8 +32,7 @@ export type ClubContent = {
   };
   culture: {
     stack: Array<
-      | { kind: "display"; text: string; emphasize?: boolean }
-      | { kind: "copy"; text: string }
+      { kind: "display"; text: string; emphasize?: boolean } | { kind: "copy"; text: string }
     >;
   };
   challenge: {
@@ -98,11 +97,7 @@ export const club: ClubContent = {
     ],
   },
   seasons: {
-    headlineLines: [
-      "Different seasons.",
-      "Different challenges.",
-      "One community.",
-    ],
+    headlineLines: ["Different seasons.", "Different challenges.", "One community."],
     body: [
       "Each season gives us a new opportunity to learn, develop and challenge ourselves together.",
       "Our programs are designed around the needs, goals and routines of our community, with a clear beginning, a purpose and something to work towards.",

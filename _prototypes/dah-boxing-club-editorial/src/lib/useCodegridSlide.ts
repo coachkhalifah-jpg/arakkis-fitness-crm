@@ -28,10 +28,7 @@ type Options = {
  * Boutique Codegrid SplitText slide mask (`animated-copy.js` / LB-SLIDE).
  * Default: play-once on enter. Pass `scrub` (+ optional `pin`) for pull-up stacks.
  */
-export function useCodegridSlide(
-  ref: RefObject<HTMLElement | null>,
-  options: Options = {},
-) {
+export function useCodegridSlide(ref: RefObject<HTMLElement | null>, options: Options = {}) {
   const {
     split = "lines",
     start = "top 88%",
@@ -48,9 +45,7 @@ export function useCodegridSlide(
     const el = ref.current;
     if (!el) return;
 
-    const reduceMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     if (reduceMotion) return;
 
@@ -83,11 +78,9 @@ export function useCodegridSlide(
           gsap.set(targets, { yPercent: 100 });
 
           if (scrub) {
-            const pinTarget =
-              (el.closest(".codegrid-about__row") as HTMLElement | null) || el;
+            const pinTarget = (el.closest(".codegrid-about__row") as HTMLElement | null) || el;
             const usePin = Boolean(pin);
-            const pinEnd =
-              typeof pin === "string" ? pin : pin ? "+=64" : end;
+            const pinEnd = typeof pin === "string" ? pin : pin ? "+=64" : end;
 
             // Scroll-tied pull; optional short pin = mini sticky.
             // Keep pin distances in small px values — % pins stacked and skipped 04.

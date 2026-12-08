@@ -5,10 +5,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
  * Re-measure ScrollTriggers after layout shifts above scrub sections
  * (e.g. single ↔ multi program toggle, details expand).
  */
-export function useScrollTriggerRefresh(
-  layoutKey: string | number,
-  observeId = "programs",
-) {
+export function useScrollTriggerRefresh(layoutKey: string | number, observeId = "programs") {
   useEffect(() => {
     let frame = 0;
     let t1 = 0;

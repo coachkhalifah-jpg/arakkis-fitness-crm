@@ -32,9 +32,7 @@ export function PrototypeChrome({
                 key={n}
                 type="button"
                 className={`px-2.5 py-1 text-[0.7rem] font-semibold uppercase tracking-[0.1em] ${
-                  programCount === n
-                    ? "bg-orange text-ink"
-                    : "bg-transparent text-ink/55"
+                  programCount === n ? "bg-orange text-ink" : "bg-transparent text-ink/55"
                 }`}
                 onClick={() => onProgramCount(n)}
               >
@@ -60,9 +58,7 @@ export function PrototypeChrome({
                 key={id}
                 type="button"
                 className={`px-2.5 py-1 text-[0.7rem] font-semibold uppercase tracking-[0.1em] ${
-                  challengeType === id
-                    ? "bg-orange text-ink"
-                    : "bg-transparent text-ink/55"
+                  challengeType === id ? "bg-orange text-ink" : "bg-transparent text-ink/55"
                 }`}
                 onClick={() => onChallengeType(id)}
               >

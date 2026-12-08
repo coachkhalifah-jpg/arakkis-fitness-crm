@@ -23,13 +23,7 @@ function commercialFacts(program: ProgramOffer) {
   ];
 }
 
-function ProgramModule({
-  program,
-  multi,
-}: {
-  program: ProgramOffer;
-  multi: boolean;
-}) {
+function ProgramModule({ program, multi }: { program: ProgramOffer; multi: boolean }) {
   const [detailsOpen, setDetailsOpen] = useState(false);
   const [scheduleOpen, setScheduleOpen] = useState(false);
   const detailsId = useId();
@@ -72,9 +66,7 @@ function ProgramModule({
           className="mt-6 border-l-2 border-orange bg-cream/[0.03] px-4 py-4"
           aria-label={program.seasonalNote.title}
         >
-          <p className="text-sm font-semibold text-orange">
-            {program.seasonalNote.title}
-          </p>
+          <p className="text-sm font-semibold text-orange">{program.seasonalNote.title}</p>
           <p className="mt-1 text-sm text-cream/75">{program.seasonalNote.body}</p>
         </aside>
       ) : null}
@@ -142,11 +134,7 @@ function ProgramModule({
         </button>
       </div>
 
-      <div
-        id={detailsId}
-        hidden={!detailsOpen}
-        className="mt-8 border-t border-line-light pt-8"
-      >
+      <div id={detailsId} hidden={!detailsOpen} className="mt-8 border-t border-line-light pt-8">
         <div className="flex flex-col gap-8">
           <div>
             <h3 className="font-display text-[clamp(2rem,7vw,3.25rem)] font-normal uppercase leading-[0.95] tracking-[0.01em] text-cream">
@@ -154,10 +142,7 @@ function ProgramModule({
             </h3>
             <ul className="mt-4 space-y-2.5">
               {program.objectives.map((item) => (
-                <li
-                  key={item}
-                  className="text-[0.9rem] leading-snug text-cream/75"
-                >
+                <li key={item} className="text-[0.9rem] leading-snug text-cream/75">
                   <span className="text-cream/40" aria-hidden>
                     /{" "}
                   </span>
@@ -173,10 +158,7 @@ function ProgramModule({
             </h3>
             <ul className="mt-4 space-y-2.5">
               {program.included.map((item) => (
-                <li
-                  key={item}
-                  className="text-[0.9rem] leading-snug text-cream/75"
-                >
+                <li key={item} className="text-[0.9rem] leading-snug text-cream/75">
                   <span className="text-cream/40" aria-hidden>
                     /{" "}
                   </span>
@@ -205,9 +187,7 @@ function ProgramModule({
                   <p className="text-[0.65rem] font-semibold uppercase tracking-[0.14em] text-orange">
                     {String(index + 1).padStart(2, "0")} · {stage.title}
                   </p>
-                  <p className="mt-1 text-sm leading-snug text-cream/75">
-                    {stage.summary}
-                  </p>
+                  <p className="mt-1 text-sm leading-snug text-cream/75">{stage.summary}</p>
                   <div
                     className="mt-3 flex aspect-[16/9] max-w-sm items-center justify-center border border-dashed border-line-light bg-cream/[0.03]"
                     aria-hidden
@@ -240,9 +220,7 @@ function ProgramModule({
       </div>
 
       {multi ? null : (
-        <p className="mt-5 text-[0.7rem] text-cream/45">
-          {program.pricingDisclaimer}
-        </p>
+        <p className="mt-5 text-[0.7rem] text-cream/45">{program.pricingDisclaimer}</p>
       )}
     </article>
   );

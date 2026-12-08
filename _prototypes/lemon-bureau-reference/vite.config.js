@@ -12,22 +12,12 @@ function copyToDist() {
 
       fs.mkdirSync(distJsDir, { recursive: true });
 
-      fs.copyFileSync(
-        resolve(__dirname, "js/wrappedgl.js"),
-        resolve(distJsDir, "wrappedgl.js"),
-      );
-      fs.copyFileSync(
-        resolve(__dirname, "js/simulator.js"),
-        resolve(distJsDir, "simulator.js"),
-      );
+      fs.copyFileSync(resolve(__dirname, "js/wrappedgl.js"), resolve(distJsDir, "wrappedgl.js"));
+      fs.copyFileSync(resolve(__dirname, "js/simulator.js"), resolve(distJsDir, "simulator.js"));
 
-      fs.cpSync(
-        resolve(__dirname, "js/shaders"),
-        resolve(distJsDir, "shaders"),
-        {
-          recursive: true,
-        },
-      );
+      fs.cpSync(resolve(__dirname, "js/shaders"), resolve(distJsDir, "shaders"), {
+        recursive: true,
+      });
     },
   };
 }
@@ -44,13 +34,7 @@ export default defineConfig({
         contact: resolve(__dirname, "contact.html"),
       },
     },
-    assetsInclude: [
-      "**/*.jpeg",
-      "**/*.jpg",
-      "**/*.png",
-      "**/*.svg",
-      "**/*.gif",
-    ],
+    assetsInclude: ["**/*.jpeg", "**/*.jpg", "**/*.png", "**/*.svg", "**/*.gif"],
     copyPublicDir: true,
   },
 });

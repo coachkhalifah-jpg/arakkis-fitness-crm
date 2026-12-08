@@ -24,8 +24,7 @@ export function Nav() {
   const titleId = useId();
 
   useEffect(() => {
-    const onScroll = () =>
-      setScrolled(window.scrollY > Math.round(window.innerHeight * 1.85));
+    const onScroll = () => setScrolled(window.scrollY > Math.round(window.innerHeight * 1.85));
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -46,10 +45,8 @@ export function Nav() {
     const bg = bgRef.current;
     const title = titleRef.current;
     const closeBtn = closeWrapRef.current;
-    const rowTexts =
-      rowsRef.current?.querySelectorAll<HTMLElement>(".menu-row-text") ?? [];
-    const rules =
-      rowsRef.current?.querySelectorAll<HTMLElement>(".menu-rule") ?? [];
+    const rowTexts = rowsRef.current?.querySelectorAll<HTMLElement>(".menu-row-text") ?? [];
+    const rules = rowsRef.current?.querySelectorAll<HTMLElement>(".menu-rule") ?? [];
     const footer = footerRef.current;
 
     const finish = () => {
@@ -71,11 +68,15 @@ export function Nav() {
     });
     tlRef.current = tl;
 
-    tl.to([title, footer, ...rowTexts], {
-      yPercent: 110,
-      duration: 0.35,
-      stagger: 0.015,
-    }, 0)
+    tl.to(
+      [title, footer, ...rowTexts],
+      {
+        yPercent: 110,
+        duration: 0.35,
+        stagger: 0.015,
+      },
+      0,
+    )
       .to(rules, { xPercent: -110, duration: 0.35, stagger: 0.015 }, 0)
       .to(closeBtn, { opacity: 0, duration: 0.25 }, 0)
       .to(bg, { opacity: 0, duration: 0.4 }, 0.05);
@@ -88,10 +89,8 @@ export function Nav() {
     const title = titleRef.current;
     const closeBtn = closeWrapRef.current;
     const ring = closeRingRef.current;
-    const rowTexts =
-      rowsRef.current?.querySelectorAll<HTMLElement>(".menu-row-text") ?? [];
-    const rules =
-      rowsRef.current?.querySelectorAll<HTMLElement>(".menu-rule") ?? [];
+    const rowTexts = rowsRef.current?.querySelectorAll<HTMLElement>(".menu-row-text") ?? [];
+    const rules = rowsRef.current?.querySelectorAll<HTMLElement>(".menu-rule") ?? [];
     const footer = footerRef.current;
     if (!panel || !bg) return;
 
@@ -239,11 +238,7 @@ export function Nav() {
           role="dialog"
           data-open="false"
         >
-          <div
-            ref={bgRef}
-            className="menu-bg absolute inset-0 bg-menu"
-            aria-hidden
-          />
+          <div ref={bgRef} className="menu-bg absolute inset-0 bg-menu" aria-hidden />
 
           <div className="relative z-10 flex h-full flex-col px-[var(--spacing-gutter)] pt-6 pb-[max(2rem,env(safe-area-inset-bottom))]">
             <div className="flex items-start justify-between gap-4">
@@ -265,11 +260,7 @@ export function Nav() {
                 className="relative mt-1 flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange"
                 onClick={closeMenu}
               >
-                <svg
-                  className="absolute inset-0 h-full w-full"
-                  viewBox="0 0 40 40"
-                  aria-hidden
-                >
+                <svg className="absolute inset-0 h-full w-full" viewBox="0 0 40 40" aria-hidden>
                   <circle
                     ref={closeRingRef}
                     cx="20"
@@ -286,10 +277,7 @@ export function Nav() {
               </button>
             </div>
 
-            <div
-              ref={rowsRef}
-              className="mt-6 flex-1 overflow-y-auto overscroll-contain"
-            >
+            <div ref={rowsRef} className="mt-6 flex-1 overflow-y-auto overscroll-contain">
               {navGroups.map((group) => (
                 <div key={group.id} className="mb-8 last:mb-4">
                   <p className="sticky top-0 z-[1] mb-1 bg-menu/95 py-2 text-[0.65rem] font-semibold uppercase tracking-[0.16em] text-ink/45 backdrop-blur-sm">
@@ -317,9 +305,7 @@ export function Nav() {
                             className="menu-row-text grid min-h-12 grid-cols-[2.5rem_1fr] items-center gap-3 py-3.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange md:min-h-0 md:items-baseline md:py-3.5"
                             onClick={closeMenu}
                           >
-                            <span className="text-sm font-medium text-ink/45">
-                              {link.n}
-                            </span>
+                            <span className="text-sm font-medium text-ink/45">{link.n}</span>
                             <span className="text-[1.15rem] font-semibold tracking-tight md:text-[1.2rem]">
                               {link.label}
                             </span>
@@ -342,9 +328,7 @@ export function Nav() {
                   <a href={club.contactHref}>Contact</a>
                   <a href={club.legalHref}>Legal</a>
                 </p>
-                <p className="mt-3 text-center text-xs text-ink/45">
-                  © {club.name}
-                </p>
+                <p className="mt-3 text-center text-xs text-ink/45">© {club.name}</p>
               </div>
             </div>
           </div>

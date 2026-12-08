@@ -19,20 +19,13 @@ export function useScrollReveal(
   containerRef: RefObject<HTMLElement | null>,
   options: RevealOptions = {},
 ) {
-  const {
-    start = "top 70%",
-    stagger = 0.1,
-    duration = 0.75,
-    yPercent = 100,
-  } = options;
+  const { start = "top 70%", stagger = 0.1, duration = 0.75, yPercent = 100 } = options;
 
   useEffect(() => {
     const root = containerRef.current;
     if (!root) return;
 
-    const reduceMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const lines = root.querySelectorAll<HTMLElement>(".reveal-line");
     if (!lines.length) return;
 
