@@ -4,9 +4,9 @@ export function Challenge() {
   return (
     <section
       id="challenge"
-      className="bg-ink px-[var(--spacing-gutter)] py-[var(--spacing-section)] text-cream"
+      className="flex min-h-[88svh] items-center bg-ink px-[var(--spacing-gutter)] py-[var(--spacing-section)] text-cream"
     >
-      <div className="mx-auto max-w-lg">
+      <div className="mx-auto w-full max-w-lg">
         <SectionLabel index="04" title="The challenge" tone="cream" />
         <RevealText
           as="h2"

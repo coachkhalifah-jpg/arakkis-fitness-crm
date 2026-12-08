@@ -33,7 +33,7 @@ export function ResilienceWipe() {
     const trigger = ScrollTrigger.create({
       trigger: root,
       start: "top top",
-      end: () => `+=${Math.round(window.innerHeight * 1.6)}px`,
+      end: () => `+=${Math.round(window.innerHeight * 1.1)}px`,
       pin: true,
       pinSpacing: true,
       scrub: true,

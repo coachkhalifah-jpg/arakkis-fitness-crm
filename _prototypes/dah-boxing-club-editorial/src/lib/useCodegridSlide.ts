@@ -77,14 +77,12 @@ export function useCodegridSlide(
           if (scrub) {
             const pinTarget =
               (el.closest(".codegrid-about__row") as HTMLElement | null) || el;
+            const usePin = Boolean(pin);
             const pinEnd =
-              typeof pin === "string"
-                ? pin
-                : pin
-                  ? "+=22%"
-                  : end;
+              typeof pin === "string" ? pin : pin ? "+=64" : end;
 
-            // Scroll-tied pull; optional short pin = mini sticky until fully revealed.
+            // Scroll-tied pull; optional short pin = mini sticky.
+            // Keep pin distances in small px values — % pins stacked and skipped 04.
             tween = gsap.fromTo(
               targets,
               { yPercent: 115 },
@@ -94,13 +92,13 @@ export function useCodegridSlide(
                 stagger,
                 immediateRender: false,
                 scrollTrigger: {
-                  trigger: pin ? pinTarget : el,
-                  start: pin ? "top 72%" : start,
-                  end: pin ? pinEnd : end,
-                  scrub: typeof scrub === "number" ? scrub : 0.55,
-                  pin: Boolean(pin),
-                  pinSpacing: Boolean(pin),
-                  anticipatePin: pin ? 1 : 0,
+                  trigger: usePin ? pinTarget : el,
+                  start: usePin ? "top 80%" : start,
+                  end: usePin ? pinEnd : end,
+                  scrub: typeof scrub === "number" ? scrub : 0.45,
+                  pin: usePin,
+                  pinSpacing: usePin,
+                  anticipatePin: usePin ? 1 : 0,
                   invalidateOnRefresh: true,
                 },
               },

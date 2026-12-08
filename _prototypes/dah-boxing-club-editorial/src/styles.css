@@ -129,12 +129,11 @@
   justify-content: flex-start;
   align-items: center;
   width: 100%;
-  padding-block: 0.05rem;
+  padding-block: 0;
 }
 
-/* Slight scroll room so scrub can “pull” the line without huge gaps */
 .codegrid-about__row--pull {
-  padding-block: 0.35rem 0.55rem;
+  padding-block: 0;
 }
 
 .codegrid-about__row--lead {
@@ -142,7 +141,7 @@
 }
 
 .codegrid-about__row--copy {
-  padding-block: 1rem 1.35rem;
+  padding-block: 0.55rem 0.75rem;
 }
 
 .codegrid-about__col {
