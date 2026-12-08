@@ -1,6 +1,10 @@
 import { RevealText } from "../components/RevealText";
 
-export function FinalCta() {
+type Props = {
+  multi?: boolean;
+};
+
+export function FinalCta({ multi = false }: Props) {
   return (
     <section className="bg-orange px-[var(--spacing-gutter)] py-[var(--spacing-section)] text-ink">
       <div className="mx-auto max-w-lg">
@@ -12,10 +16,10 @@ export function FinalCta() {
         />
 
         <a
-          href="#programs"
+          href={multi ? "#programs" : "/register/dah-boxing-club"}
           className="mt-10 flex h-14 w-full items-center justify-center bg-ink text-sm font-semibold uppercase tracking-[0.12em] text-cream"
         >
-          Explore current programs ↗
+          {multi ? "View current programs ↗" : "Book Free Class"}
         </a>
 
         <p className="mt-8 text-center text-xs font-medium text-ink/75">

@@ -47,6 +47,8 @@ type LabelProps = {
   tone?: "ink" | "orange" | "cream" | "on-orange";
   className?: string;
   trailing?: string;
+  /** Skip masked reveal when the label must stay visible (pinned section mark). */
+  animate?: boolean;
 };
 
 export function SectionLabel({
@@ -55,6 +57,7 @@ export function SectionLabel({
   tone = "ink",
   className = "",
   trailing,
+  animate = true,
 }: LabelProps) {
   const ref = useRef<HTMLParagraphElement | null>(null);
   useScrollReveal(ref, { start: "top 90%", stagger: 0, duration: 0.75 });
@@ -68,21 +71,29 @@ export function SectionLabel({
           ? "text-ink/55"
           : "text-muted";
 
+  const labelText = (
+    <>
+      {index} / {title}
+    </>
+  );
+
   return (
     <div className={`flex items-baseline justify-between gap-4 ${className}`}>
       <p
-        ref={ref}
-        className={`text-[0.7rem] font-semibold uppercase tracking-[0.18em] ${color}`}
+        ref={animate ? ref : undefined}
+        className={`text-[0.85rem] font-semibold uppercase tracking-[0.16em] ${color}`}
       >
-        <span className="reveal-mask">
-          <span className="reveal-line">
-            {index} / {title}
+        {animate ? (
+          <span className="reveal-mask">
+            <span className="reveal-line">{labelText}</span>
           </span>
-        </span>
+        ) : (
+          labelText
+        )}
       </p>
       {trailing ? (
         <p
-          className={`text-[0.7rem] font-semibold uppercase tracking-[0.14em] ${
+          className={`text-[0.85rem] font-semibold uppercase tracking-[0.14em] ${
             tone === "orange" || tone === "cream"
               ? "text-cream/70"
               : "text-muted"

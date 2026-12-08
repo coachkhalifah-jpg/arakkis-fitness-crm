@@ -1,8 +1,8 @@
 import { CodegridSlide } from "../components/CodegridSlide";
 
 /**
- * Resilience beat — same motion model as section 03 for now:
- * no full-viewport pin/wipe (that was fighting 04). Just a scrubbed pull-up.
+ * Resilience beat — scrubbed pull-up only.
+ * Brief pin was skipping / jumping on scroll-up (pinSpacing + Lenis).
  */
 export function ResilienceWipe() {
   return (
