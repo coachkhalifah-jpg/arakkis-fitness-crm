@@ -240,12 +240,142 @@
   color: rgba(243, 237, 227, 0.8);
 }
 
+/* Legacy modifier — Challenge section now uses .challenge-editorial */
 .codegrid-about__display--challenge {
-  font-size: clamp(1.85rem, 7.5vw, 3rem);
+  font-size: clamp(3.25rem, 14vw, 6.5rem);
   font-family: var(--font-sans);
   font-weight: 600;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.02em;
+  text-transform: none;
   white-space: normal;
+}
+
+/*
+ * Section 04 — Zajno-inspired editorial thesis (DAH cream/ink, Switzer only).
+ * Giant title + assertive sentence-case body + quiet meta strip.
+ */
+.challenge-editorial {
+  position: relative;
+  width: 100%;
+}
+
+.challenge-editorial__container {
+  width: 100%;
+  margin-inline: auto;
+}
+
+.challenge-editorial__body {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1.75rem, 5vw, 2.75rem);
+}
+
+.challenge-editorial__title {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
+  font-family: var(--font-sans);
+  font-size: clamp(3.25rem, 14vw, 6.5rem);
+  font-weight: 600;
+  line-height: 0.9;
+  letter-spacing: -0.02em;
+  text-transform: none;
+  color: var(--color-cream);
+}
+
+.challenge-editorial__title-line {
+  display: block;
+  width: 100%;
+  font: inherit;
+  letter-spacing: inherit;
+  line-height: inherit;
+}
+
+.challenge-editorial__aside {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1.5rem, 4vw, 2.25rem);
+  max-width: 36rem;
+}
+
+.challenge-editorial__copy {
+  margin: 0;
+  max-width: 32ch;
+  font-family: var(--font-sans);
+  font-size: clamp(1.15rem, 2.8vw, 1.6rem);
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+  text-transform: none;
+  color: rgba(243, 237, 227, 0.82);
+}
+
+.challenge-editorial__meta {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem 1rem;
+  margin: 0;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(243, 237, 227, 0.18);
+}
+
+.challenge-editorial__meta-item {
+  min-width: 0;
+}
+
+.challenge-editorial__meta-item dt {
+  margin: 0;
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  line-height: 1.2;
+  text-transform: uppercase;
+  color: rgba(243, 237, 227, 0.45);
+}
+
+.challenge-editorial__meta-item dd {
+  margin: 0.35rem 0 0;
+  font-size: clamp(0.9rem, 2.2vw, 1.05rem);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.25;
+  color: var(--color-cream);
+}
+
+@media (min-width: 900px) {
+  .challenge-editorial__body {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(16rem, 0.85fr);
+    align-items: end;
+    column-gap: clamp(2rem, 5vw, 4rem);
+  }
+
+  .challenge-editorial__aside {
+    justify-self: end;
+    width: 100%;
+    padding-bottom: 0.35rem;
+  }
+}
+
+@media (max-width: 520px) {
+  .challenge-editorial__meta {
+    grid-template-columns: 1fr;
+    gap: 0.85rem;
+  }
+}
+
+.challenge-editorial__title-line .line-mask,
+.challenge-editorial__copy .line-mask {
+  display: block;
+  overflow: hidden;
+}
+
+.challenge-editorial__title-line .line,
+.challenge-editorial__copy .line {
+  display: block;
+  will-change: transform;
 }
 
 .codegrid-about__display--resilience {
