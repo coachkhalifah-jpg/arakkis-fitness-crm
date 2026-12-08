@@ -1,15 +1,15 @@
-# DAH Boxing Club — Editorial (mobile-first)
+# DAH Boxing Club — Editorial prototype
 
-Isolated Vite + React + Tailwind + GSAP prototype. Does **not** touch production `/`.
+Isolated Vite + React + Tailwind + GSAP prototype. Does **not** touch production Arakkis `/`.
 
 ## Intent
 
-Mobile-first conversion landing from Coach mockups + Revision Brief V2:
+Implementation-ready club landing for design handoff (Revision V3 / Workstream A):
 
-- Editorial identity (**Anton** display + **Switzer** UI), black / cream / orange
-- Opening: oversized type → campaign art reveal (shorter pin + skip)
-- Nav: **Programs** shortcut + full-screen menu (club + explore groups)
-- Configurable content layers: club / coach / programs / FAQs
+- Editorial identity (**Anton** display + **Switzer** UI), cream / ink / orange
+- Configurable **1 / 2 / 3** programs (prototype chrome)
+- Challenge typography **A / B / C** + Resilience culmination
+- Data-driven menu + reusable `CoachCredibility`
 
 ## Run
 
@@ -19,36 +19,40 @@ npm install
 npm run dev
 ```
 
-→ `http://127.0.0.1:5176`
+→ `http://127.0.0.1:5176` (or next free port)
 
 ## Section map
 
 | # | Section |
 |---|---------|
-| — | Hero (identity + campaign art reveal) |
+| — | Hero |
 | 01 | Current programs |
 | 02 | Our purpose |
 | 03 | Our culture |
-| 04 | The challenge |
-| — | Resilience beat |
+| 04 | The challenge → Resilience |
 | 05 | Your coach |
 | 06 | Our seasons |
 | 07 | FAQ |
 | — | Final CTA + footer |
 
-## Content architecture
+## Handoff docs
+
+| Doc | Contents |
+|-----|----------|
+| [`docs/DESIGN_HANDOFF.md`](docs/DESIGN_HANDOFF.md) | Master handoff, DoD, dependencies |
+| [`docs/COMPONENT_INVENTORY.md`](docs/COMPONENT_INVENTORY.md) | Reusable components |
+| [`docs/DESIGN_TOKENS.md`](docs/DESIGN_TOKENS.md) | Type, color, spacing |
+| [`docs/INTERACTIONS_AND_RESPONSIVE.md`](docs/INTERACTIONS_AND_RESPONSIVE.md) | Motion + responsive specs |
+| [`docs/REVISION_V3_DECISIONS.md`](docs/REVISION_V3_DECISIONS.md) | V3 creative decisions |
+
+## Content modules
 
 | Module | Role |
 |--------|------|
-| `src/data/club.ts` | Organization, season label, explore links, narrative copy |
-| `src/data/coach.ts` | Global coach biography / methodology |
-| `src/data/programs.ts` | Commercial fields + registration destinations |
-| `src/data/faqs.ts` | FAQ copy (policy placeholders called out) |
+| `src/data/club.ts` | Org, season, narrative |
+| `src/data/coach.ts` | Coach credibility |
+| `src/data/programs.ts` | Offers + `programsForCount` |
+| `src/data/faqs.ts` | FAQ |
+| `src/data/nav.ts` | Menu IA |
 
-Prototype chrome (bottom-left) toggles **1 program / Multi** for design QA only.
-
-## Notes
-
-- Pricing / venue / Ramadan timing labeled provisional
-- Campaign art: `public/flyer-art.jpg` (path from `club.campaignArtSrc`)
-- Docs: `docs/REVISION_V2_DECISIONS.md`, brief addendum, mockups
+Prototype chrome (bottom-left) is **design QA only** — not for production.

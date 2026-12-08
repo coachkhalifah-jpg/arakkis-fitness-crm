@@ -41,9 +41,16 @@ Toggle in Prototype chrome for side-by-side review before locking a final.
 - SplitText / pin teardown uses `useLayoutEffect` + `ScrollTrigger.kill(true)` so DOM is restored before React unmounts (Challenge A/B/C remount).
 - Layout height changes still call `ScrollTrigger.refresh()` via `useScrollTriggerRefresh`.
 
+## Workstream A handoff additions
+
+- Menu IA moved to `data/nav.ts` (club chapters 01–07 + Explore 08–12); sticky group titles; larger mobile row hit targets; brand line in panel.
+- `CoachCredibility` extracted as a reusable component (optional portrait, variable qualification list).
+- Spec package: `DESIGN_HANDOFF.md`, `COMPONENT_INVENTORY.md`, `DESIGN_TOKENS.md`, `INTERACTIONS_AND_RESPONSIVE.md`.
+
 ## Limitations
 
 - Three-program config lengthens the commercial band before narrative — expected; QA toggle is for evaluating hierarchy, not a production default.
 - Culmination pin uses a modest distance to avoid empty scroll after the word is fully visible; further tuning may be needed on very short viewports.
 - `footworkLab` is provisional demo content for the 3-program QA path.
 - Type A remains the default Challenge treatment until design locks B or C.
+- Explore destinations remain route stubs until Product approves real paths.
