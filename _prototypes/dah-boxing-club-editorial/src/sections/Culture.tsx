@@ -2,6 +2,7 @@ import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText";
+import { club } from "../data/club";
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
 
@@ -10,18 +11,7 @@ gsap.registerPlugin(ScrollTrigger, SplitText);
  * visible at the top of the pinned stage. Display/copy lines scrub in below it;
  * only those rows translate, so the header never leaves the section top.
  */
-const STACK = [
-  { kind: "display", text: "Everyone Starts", emphasize: true },
-  { kind: "display", text: "Somewhere." },
-  { kind: "copy", text: "Regardless of experience" },
-  {
-    kind: "copy",
-    text: "All we ask is that you show up with respect, kindness and humility.",
-  },
-  { kind: "display", text: "Respect." },
-  { kind: "display", text: "Kindness." },
-  { kind: "display", text: "Humility." },
-] as const;
+const STACK = club.culture.stack;
 
 const NAV_OFFSET = "3.5rem";
 

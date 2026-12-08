@@ -1,14 +1,26 @@
 import { useEffect, useId, useRef, useState } from "react";
 import gsap from "gsap";
+import { club } from "../data/club";
 
-const menuLinks = [
-  { n: "01", href: "#top", label: "home" },
-  { n: "02", href: "#programs", label: "programs" },
-  { n: "03", href: "#purpose", label: "purpose" },
-  { n: "04", href: "#culture", label: "culture" },
-  { n: "05", href: "#coach", label: "coach" },
-  { n: "06", href: "#seasons", label: "seasons" },
-  { n: "07", href: "#faq", label: "questions" },
+type MenuLink = { n: string; href: string; label: string };
+
+const clubMenu: MenuLink[] = [
+  { n: "01", href: "#programs", label: "Current programs" },
+  { n: "02", href: "#purpose", label: "About the club" },
+  { n: "03", href: "#coach", label: "Meet your coach" },
+  { n: "04", href: "#faq", label: "Questions" },
+];
+
+const exploreMenu: MenuLink[] = [
+  { n: "05", href: club.explore.coachProfileHref, label: "Coach Khalifah" },
+  { n: "06", href: club.explore.allClubsHref, label: "All boxing clubs" },
+  { n: "07", href: club.explore.upcomingClassesHref, label: "Upcoming classes" },
+  {
+    n: "08",
+    href: club.explore.manageRegistrationHref,
+    label: "Manage registration",
+  },
+  { n: "09", href: club.explore.contactHref, label: "Contact" },
 ];
 
 /** Closest free GSAP stand-in for Zajno --o6 (.19,1,.22,1) */
@@ -24,7 +36,7 @@ export function Nav() {
   const titleRef = useRef<HTMLParagraphElement | null>(null);
   const closeWrapRef = useRef<HTMLButtonElement | null>(null);
   const closeRingRef = useRef<SVGCircleElement | null>(null);
-  const rowsRef = useRef<HTMLUListElement | null>(null);
+  const rowsRef = useRef<HTMLDivElement | null>(null);
   const footerRef = useRef<HTMLDivElement | null>(null);
   const menuBtnRef = useRef<HTMLButtonElement | null>(null);
   const tlRef = useRef<gsap.core.Timeline | null>(null);
@@ -213,7 +225,7 @@ export function Nav() {
               if (openRef.current) closeMenu();
             }}
           >
-            DAH / Boxing Club
+            {club.shortName} / Boxing Club
           </a>
           <div className="flex items-center gap-5">
             <a
@@ -294,45 +306,66 @@ export function Nav() {
               </button>
             </div>
 
-            <ul ref={rowsRef} className="mt-8 flex-1">
-              {menuLinks.map((link, index) => (
-                <li key={link.href} className="relative overflow-hidden">
-                  <span
-                    className="menu-rule absolute inset-x-0 top-0 h-px origin-left bg-ink/15"
-                    aria-hidden
-                  />
-                  {index === menuLinks.length - 1 ? (
-                    <span
-                      className="menu-rule absolute inset-x-0 bottom-0 h-px origin-left bg-ink/15"
-                      aria-hidden
-                    />
-                  ) : null}
-                  <div className="overflow-hidden">
-                    <a
-                      href={link.href}
-                      className="menu-row-text grid grid-cols-[2.5rem_1fr] items-baseline gap-3 py-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange"
-                      onClick={closeMenu}
-                    >
-                      <span className="text-sm font-medium text-ink/45">
-                        {link.n}
-                      </span>
-                      <span className="text-[1.35rem] font-semibold lowercase tracking-tight">
-                        {link.label}
-                      </span>
-                    </a>
-                  </div>
-                </li>
+            <div ref={rowsRef} className="mt-8 flex-1 overflow-y-auto">
+              {(
+                [
+                  { title: club.name, links: clubMenu },
+                  { title: "Explore", links: exploreMenu },
+                ] as const
+              ).map((group) => (
+                <div key={group.title} className="mb-8">
+                  <p className="mb-2 text-[0.65rem] font-semibold uppercase tracking-[0.16em] text-ink/45">
+                    {group.title}
+                  </p>
+                  <ul>
+                    {group.links.map((link, index) => (
+                      <li
+                        key={`${group.title}-${link.href}-${link.n}`}
+                        className="relative overflow-hidden"
+                      >
+                        <span
+                          className="menu-rule absolute inset-x-0 top-0 h-px origin-left bg-ink/15"
+                          aria-hidden
+                        />
+                        {index === group.links.length - 1 ? (
+                          <span
+                            className="menu-rule absolute inset-x-0 bottom-0 h-px origin-left bg-ink/15"
+                            aria-hidden
+                          />
+                        ) : null}
+                        <div className="overflow-hidden">
+                          <a
+                            href={link.href}
+                            className="menu-row-text grid grid-cols-[2.5rem_1fr] items-baseline gap-3 py-3.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange"
+                            onClick={closeMenu}
+                          >
+                            <span className="text-sm font-medium text-ink/45">
+                              {link.n}
+                            </span>
+                            <span className="text-[1.2rem] font-semibold tracking-tight">
+                              {link.label}
+                            </span>
+                          </a>
+                        </div>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               ))}
-            </ul>
+            </div>
 
             <div className="overflow-hidden">
               <div ref={footerRef}>
-                <p className="mt-6 text-sm font-medium text-ink">
+                <p className="mt-2 text-sm font-medium text-ink">
                   <span className="mr-2 inline-block h-2 w-2 rounded-full bg-ink align-middle" />
-                  Falls Church, VA
+                  {club.locationLabel}
                 </p>
-                <p className="mt-4 text-center text-xs text-ink/45">
-                  © DAH Boxing Club
+                <p className="mt-3 flex justify-center gap-4 text-center text-xs text-ink/45">
+                  <a href={club.contactHref}>Contact</a>
+                  <a href={club.legalHref}>Legal</a>
+                </p>
+                <p className="mt-3 text-center text-xs text-ink/45">
+                  © {club.name}
                 </p>
               </div>
             </div>

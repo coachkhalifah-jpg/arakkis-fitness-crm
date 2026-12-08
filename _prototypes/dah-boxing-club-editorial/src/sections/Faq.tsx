@@ -1,28 +1,6 @@
 import { Accordion } from "../components/Accordion";
 import { RevealText, SectionLabel } from "../components/RevealText";
-
-const faqs = [
-  {
-    question: "Do I need boxing experience?",
-    answer:
-      "No. The season is built for beginners and returning athletes. We start with fundamentals and progress together.",
-  },
-  {
-    question: "What is a boxing season?",
-    answer:
-      "A focused training block — typically around 12 weeks — with a clear start, shared rhythm, and a defined completion.",
-  },
-  {
-    question: "Can I join after the season begins?",
-    answer:
-      "Limited mid-season joins may be possible if a spot opens. Prefer starting with the group so you build together.",
-  },
-  {
-    question: "What equipment do I need?",
-    answer:
-      "Comfortable athletic wear and water to start. Hand wraps and gloves guidance will be shared as training progresses.",
-  },
-];
+import { faqs } from "../data/faqs";
 
 export function Faq() {
   return (
@@ -38,7 +16,10 @@ export function Faq() {
           lines={["Your questions."]}
         />
         <div className="mt-8">
-          <Accordion items={faqs} tone="ink" />
+          <Accordion
+            items={faqs.map(({ question, answer }) => ({ question, answer }))}
+            tone="ink"
+          />
         </div>
       </div>
     </section>
