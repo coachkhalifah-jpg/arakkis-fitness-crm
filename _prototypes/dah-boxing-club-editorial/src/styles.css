@@ -123,18 +123,12 @@
   flex-direction: column;
 }
 
-/* Boutique .about-row — centered stack; each row is its own ScrollTrigger */
+/* Lemon .about-row — Concept Driven / Visual Culture / Found in Paris */
 .codegrid-about__row {
   display: flex;
   justify-content: center;
   align-items: center;
   gap: 2.5rem;
-}
-
-/* Tall enough that only ~1 display line enters at a time (walkthrough feel) */
-.codegrid-about__row--stack {
-  min-height: clamp(7rem, 42vh, 18rem);
-  padding-block: 0.5rem;
 }
 
 .codegrid-about__col {
@@ -154,10 +148,10 @@
   margin: 0;
   width: 100%;
   font-family: var(--font-display);
-  /* Walkthrough-scale stack type (Anton; single words need more vw than Humane) */
-  font-size: clamp(4.5rem, 22vw, 12rem);
+  /* Boutique h1 scale (Humane was narrower; Anton capped to fit “Somewhere.”) */
+  font-size: clamp(5rem, 20vw, 16rem);
   font-weight: 400;
-  line-height: 0.88;
+  line-height: 0.9;
   letter-spacing: 0.01em;
   text-transform: uppercase;
   white-space: nowrap;
@@ -166,10 +160,9 @@
 .codegrid-about__copy {
   margin: 0;
   width: 75%;
-  max-width: 28ch;
   font-size: 1rem;
   font-weight: 500;
-  line-height: 1.2;
+  line-height: 1.125;
   text-align: center;
   text-transform: uppercase;
 }
@@ -195,6 +188,7 @@
     gap: 0;
   }
 
+  /* Lemon: .about-row:nth-child(3) { flex-direction: column-reverse } */
   .codegrid-about__row--reverse-mobile {
     flex-direction: column-reverse;
   }
@@ -205,18 +199,12 @@
 
   .codegrid-about__copy {
     width: 100%;
-    max-width: none;
     margin-top: 1.5rem;
-    margin-bottom: 1.5rem;
     text-align: left;
   }
 
   .codegrid-about__display {
-    font-size: clamp(4.25rem, 20vw, 9rem);
-  }
-
-  .codegrid-about__row--stack {
-    min-height: clamp(6.5rem, 48vh, 16rem);
+    font-size: clamp(4.5rem, 18vw, 10rem);
   }
 }
 
