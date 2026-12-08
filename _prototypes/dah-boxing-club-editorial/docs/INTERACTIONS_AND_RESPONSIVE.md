@@ -51,8 +51,8 @@ No multi-column marketing “dashboard” layouts. Prefer one composition per vi
 |----------|------|
 | Body | Natural scroll; scrubbed line reveals |
 | Types | **A** left compact (default) · **B** centered quieter · **C** larger Anton + air |
-| Culmination | After body, short pin on `#resilience`; scrub Resilience in; release; Coach follows |
-| Pin distance | ~0.7 mobile / ~0.85 desktop viewport — avoid empty scroll after reveal |
+| Culmination | Closing line + Resilience share one pinned block (near-zero gap); pin at `top 72%`; scrub Resilience in; release; Coach follows |
+| Pin distance | ~0.35 mobile / ~0.4 desktop viewport — avoid empty scroll after reveal |
 | Reduced motion | No pin; Resilience static |
 
 ## Coach

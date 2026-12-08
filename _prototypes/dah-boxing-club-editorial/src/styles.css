@@ -307,22 +307,59 @@
   text-align: center;
 }
 
+/* Challenge owns Resilience — no stretched section height, minimal gap to the word. */
+.challenge-type-a,
+.challenge-type-b,
+.challenge-type-c {
+  height: auto;
+  padding-bottom: 1.25rem;
+}
+
+/* Closing line + Resilience pinned together — keep the gap minimal. */
 .challenge-culmination {
   position: relative;
   width: 100%;
-  min-height: 100svh;
+  min-height: 0;
   display: flex;
-  align-items: center;
-  justify-content: center;
+  align-items: flex-start;
+  justify-content: flex-start;
   background: var(--color-ink);
   overflow: hidden;
+  padding: 0.15rem var(--spacing-gutter) 2rem;
 }
 
 .challenge-culmination__inner {
   width: 100%;
   display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 0;
+}
+
+.challenge-culmination__closing {
+  margin: 0;
+  max-width: 36ch;
+}
+
+.challenge-culmination__closing--center {
+  margin-inline: auto;
+  text-align: center;
+}
+
+.challenge-type-b .challenge-culmination__inner {
   align-items: center;
-  justify-content: center;
+}
+
+.challenge-culmination .codegrid-about__display--resilience {
+  text-align: left;
+  font-size: clamp(2.75rem, 12vw, 5.5rem);
+  margin: 0;
+  line-height: 0.9;
+}
+
+.challenge-type-b .challenge-culmination .codegrid-about__display--resilience {
+  text-align: center;
 }
 
 .codegrid-about__display .line-mask,

@@ -15,12 +15,14 @@ type Props = {
 
 /**
  * Section 04 — natural scroll through Challenge, then a short pinned
- * culmination that reveals Resilience as the emotional close.
+ * culmination that keeps the closing line + Resilience together.
  *
  * Type A/B/C: typography experiments for review (PrototypeChrome).
  */
 export function Challenge({ type = "a" }: Props) {
   const { headlineLines, body } = club.challenge;
+  const leadBody = body.slice(0, -1);
+  const closingLine = body[body.length - 1] ?? "";
   const culminationRef = useRef<HTMLDivElement | null>(null);
   const resilienceRef = useRef<HTMLHeadingElement | null>(null);
 
@@ -60,19 +62,19 @@ export function Challenge({ type = "a" }: Props) {
       });
       gsap.set(split.lines, { yPercent: 115 });
 
-      // Short pin: reveal only — avoid prolonged empty scroll after complete
+      // Brief pin — closing line + Resilience stay as one composition
       const pinDistance = () =>
-        Math.round(window.innerHeight * (window.innerWidth < 768 ? 0.7 : 0.85));
+        Math.round(window.innerHeight * (window.innerWidth < 768 ? 0.35 : 0.4));
 
       tl = gsap.timeline({
         defaults: { ease: "none" },
         scrollTrigger: {
           trigger: stage,
-          start: "top top",
+          start: "top 72%",
           end: () => `+=${pinDistance()}`,
           pin: true,
           pinSpacing: true,
-          scrub: 0.4,
+          scrub: 0.25,
           anticipatePin: 1,
           invalidateOnRefresh: true,
           id: "challenge-resilience-culmination",
@@ -124,9 +126,14 @@ export function Challenge({ type = "a" }: Props) {
         ? "codegrid-about__row codegrid-about__row--challenge-airy"
         : "codegrid-about__row";
 
+  const closingAlign =
+    type === "b"
+      ? "challenge-culmination__closing challenge-culmination__closing--center"
+      : "challenge-culmination__closing";
+
   return (
     <section id="challenge" className={`codegrid-about bg-ink text-cream challenge-type-${type}`}>
-      <div className="codegrid-about__container px-[var(--spacing-gutter)] pt-[var(--spacing-section)] pb-8">
+      <div className="codegrid-about__container px-[var(--spacing-gutter)] pt-[var(--spacing-section)] pb-0">
         <SectionLabel index="04" title="The challenge" tone="cream" />
 
         <div className={`codegrid-about__rows mt-5 ${type === "c" ? "challenge-rows--airy" : ""}`}>
@@ -146,7 +153,7 @@ export function Challenge({ type = "a" }: Props) {
             </div>
           ))}
 
-          {body.map((paragraph) => (
+          {leadBody.map((paragraph) => (
             <div key={paragraph} className={`${rowAlign} codegrid-about__row--copy`}>
               <div className="codegrid-about__col codegrid-about__col--copy">
                 <CodegridSlide
@@ -165,14 +172,15 @@ export function Challenge({ type = "a" }: Props) {
         </div>
       </div>
 
-      {/* Culmination: pin briefly while Resilience reveals */}
+      {/* Closing line + Resilience share one pinned composition */}
       <div
         ref={culminationRef}
         id="resilience"
         className="challenge-culmination"
         aria-label="Resilience"
       >
-        <div className="challenge-culmination__inner px-[var(--spacing-gutter)]">
+        <div className="challenge-culmination__inner">
+          <p className={`${bodyClass} ${closingAlign}`}>{closingLine}</p>
           <h2
             ref={resilienceRef}
             className="codegrid-about__display codegrid-about__display--resilience"
