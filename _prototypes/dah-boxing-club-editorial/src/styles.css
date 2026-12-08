@@ -123,47 +123,56 @@
   flex-direction: column;
 }
 
-/* Lemon .about-row — Concept Driven / Visual Culture / Found in Paris */
+/* Full-width stacked rows (Coach 4B) — one unit per scrub window */
 .codegrid-about__row {
   display: flex;
-  justify-content: center;
+  justify-content: flex-start;
   align-items: center;
-  gap: 2.5rem;
+  width: 100%;
+}
+
+.codegrid-about__row--stack {
+  min-height: clamp(5.5rem, 36vh, 14rem);
+  padding-block: 0.35rem;
+}
+
+.codegrid-about__row--copy {
+  min-height: clamp(3.5rem, 18vh, 7rem);
+  padding-block: 0.75rem 1.25rem;
 }
 
 .codegrid-about__col {
-  flex: 2;
-  min-width: 0;
   width: 100%;
+  min-width: 0;
 }
 
 .codegrid-about__col--copy {
   display: flex;
-  justify-content: center;
+  justify-content: flex-start;
   align-items: center;
-  flex: 1;
 }
 
 .codegrid-about__display {
   margin: 0;
   width: 100%;
   font-family: var(--font-display);
-  /* Boutique h1 scale (Humane was narrower; Anton capped to fit “Somewhere.”) */
-  font-size: clamp(5rem, 20vw, 16rem);
+  /* Anton: big, but fit longest stack word (“Somewhere.”) on ~390px */
+  font-size: clamp(3.75rem, 15.5vw, 11rem);
   font-weight: 400;
   line-height: 0.9;
-  letter-spacing: 0.01em;
+  letter-spacing: 0.005em;
   text-transform: uppercase;
   white-space: nowrap;
 }
 
 .codegrid-about__copy {
   margin: 0;
-  width: 75%;
-  font-size: 1rem;
+  width: 100%;
+  max-width: 28ch;
+  font-size: clamp(1rem, 3.6vw, 1.15rem);
   font-weight: 500;
-  line-height: 1.125;
-  text-align: center;
+  line-height: 1.2;
+  text-align: left;
   text-transform: uppercase;
 }
 
@@ -176,35 +185,19 @@
 }
 
 .codegrid-about__display .line,
+.codegrid-about__copy .line,
 .codegrid-coach__title .line {
   display: block;
   will-change: transform;
 }
 
 @media (max-width: 1000px) {
-  .codegrid-about__row {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 0;
-  }
-
-  /* Lemon: .about-row:nth-child(3) { flex-direction: column-reverse } */
-  .codegrid-about__row--reverse-mobile {
-    flex-direction: column-reverse;
-  }
-
-  .codegrid-about__col--copy {
-    justify-content: flex-start;
-  }
-
-  .codegrid-about__copy {
-    width: 100%;
-    margin-top: 1.5rem;
-    text-align: left;
-  }
-
   .codegrid-about__display {
-    font-size: clamp(4.5rem, 18vw, 10rem);
+    font-size: clamp(3.5rem, 14.5vw, 8.5rem);
+  }
+
+  .codegrid-about__row--stack {
+    min-height: clamp(5rem, 40vh, 13rem);
   }
 }
 

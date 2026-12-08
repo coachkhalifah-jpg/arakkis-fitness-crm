@@ -13,15 +13,15 @@ type Options = {
   stagger?: number;
   delay?: number;
   /**
-   * Boutique default is play-on-enter (no scrub) — each element rises once
-   * when it hits `start`. Scrub is optional and usually wrong for stack rows.
+   * Boutique animated-copy defaults to play-on-enter.
+   * Culture stack uses scrub when Coach wants scroll-tied reveals.
    */
   scrub?: boolean | number;
 };
 
 /**
  * Boutique Codegrid SplitText slide mask (`animated-copy.js` / LB-SLIDE).
- * Default: play-once on enter at `top 70%` — matches the walkthrough.
+ * Default: play-once on enter. Pass `scrub` for scroll-linked stacks.
  */
 export function useCodegridSlide(
   ref: RefObject<HTMLElement | null>,
