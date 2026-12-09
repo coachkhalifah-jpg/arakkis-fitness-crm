@@ -427,9 +427,9 @@
 
 .codegrid-coach__band {
   display: flex;
-  align-items: flex-end;
+  align-items: flex-start;
   justify-content: flex-start;
-  gap: clamp(0.85rem, 2.5vw, 1.5rem);
+  gap: clamp(1rem, 2.8vw, 1.85rem);
   width: fit-content;
   max-width: 100%;
 }
@@ -442,13 +442,19 @@
   font-size: clamp(3.1rem, 13vw, 6.5rem);
 }
 
+/* One shared scale: two Anton lines ≈ portrait height; tops lock */
+.codegrid-coach__band--with-portrait {
+  --coach-name-size: clamp(3.15rem, 12vw, 6.35rem);
+  --coach-name-leading: 0.88;
+  --coach-name-stack: calc(var(--coach-name-size) * var(--coach-name-leading) * 2);
+}
+
 .codegrid-coach__names {
   display: flex;
   flex: 0 1 auto;
   flex-direction: column;
   align-items: flex-start;
   min-width: 0;
-  padding-bottom: 0.1em;
 }
 
 .codegrid-coach__title {
@@ -465,7 +471,8 @@
 }
 
 .codegrid-coach__band--with-portrait .codegrid-coach__title {
-  font-size: clamp(2.55rem, 9.5vw, 5rem);
+  font-size: var(--coach-name-size);
+  line-height: var(--coach-name-leading);
 }
 
 .codegrid-coach__copy {
@@ -487,13 +494,13 @@
   opacity: 0.55;
 }
 
-/* Tall editorial plate beside the name stack — face-led crop */
+/* Portrait height locks to the two-line name stack (3:4 plate) */
 .codegrid-coach__portrait {
   position: relative;
   flex: 0 0 auto;
-  width: clamp(7.25rem, 22vw, 12.5rem);
+  width: calc(var(--coach-name-stack) * 0.75);
+  height: var(--coach-name-stack);
   margin: 0;
-  aspect-ratio: 3 / 4;
   background: var(--color-cream-deep);
   overflow: hidden;
 }
@@ -504,20 +511,6 @@
   height: 100%;
   object-fit: cover;
   object-position: 50% 12%;
-}
-
-@media (min-width: 768px) {
-  .codegrid-coach__band--with-portrait {
-    gap: clamp(1.25rem, 2vw, 1.85rem);
-  }
-
-  .codegrid-coach__portrait {
-    width: clamp(10rem, 16vw, 14rem);
-  }
-
-  .codegrid-coach__band--with-portrait .codegrid-coach__title {
-    font-size: clamp(3.5rem, 7.5vw, 6rem);
-  }
 }
 
 /* —— Section 06 / Our seasons — compact editorial journey —— */
