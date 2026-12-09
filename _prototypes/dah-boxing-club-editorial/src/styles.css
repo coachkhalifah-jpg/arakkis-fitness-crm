@@ -108,10 +108,16 @@
   will-change: transform;
 }
 
-/* Hero campaign art starts clipped */
+/*
+ * Hero campaign art — opening diagonal slab.
+ * TRIAL nudge (down): clears title / Bismillah black band.
+ * Undo → restore prior: polygon(38% 22%, 62% 22%, 62% 78%, 38% 78%)
+ *   and img object-position: center; scale 2.05 only.
+ */
 .hero-art {
-  clip-path: polygon(38% 22%, 62% 22%, 62% 78%, 38% 78%);
-  -webkit-clip-path: polygon(38% 22%, 62% 22%, 62% 78%, 38% 78%);
+  --hero-art-clip: polygon(38% 36%, 62% 36%, 62% 92%, 38% 92%);
+  clip-path: var(--hero-art-clip);
+  -webkit-clip-path: var(--hero-art-clip);
   transform: rotate(28deg);
   transform-origin: 50% 50%;
 }
@@ -119,6 +125,8 @@
 .hero-art img {
   transform: scale(2.05);
   transform-origin: 50% 50%;
+  /* Bias crop toward face/gloves; less orange halo under “CLUB.” */
+  object-position: 42% 38%;
 }
 
 @media (prefers-reduced-motion: reduce) {
