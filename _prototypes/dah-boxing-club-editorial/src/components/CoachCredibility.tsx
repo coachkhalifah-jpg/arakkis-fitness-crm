@@ -68,7 +68,7 @@ export function CoachCredibility({
 
       <p className="codegrid-coach__meta">{coach.role}</p>
 
-      <div className="codegrid-coach__body mt-4 max-w-[40ch] space-y-5 text-sm leading-relaxed text-ink/80">
+      <div className="codegrid-coach__body max-w-[40ch] space-y-5 text-sm leading-relaxed text-ink/80">
         <div className="space-y-3">
           {coach.biography.map((paragraph) => (
             <p key={paragraph}>{paragraph}</p>

@@ -468,7 +468,7 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 1.5rem;
+  gap: 1.15rem;
   width: 100%;
 }
 
@@ -489,9 +489,10 @@
   font-size: clamp(3.1rem, 13vw, 6.5rem);
 }
 
-/* One shared scale: two Anton lines ≈ portrait height; tops lock */
+/* One shared scale: two Anton lines ≈ portrait height; tops lock.
+   Mobile floor bumped so the plate isn’t tiny next to the name. */
 .codegrid-coach__band--with-portrait {
-  --coach-name-size: clamp(3.15rem, 12vw, 6.35rem);
+  --coach-name-size: clamp(3.55rem, 12.5vw, 6.35rem);
   --coach-name-leading: 0.88;
   --coach-name-stack: calc(var(--coach-name-size) * var(--coach-name-leading) * 2);
 }
@@ -525,7 +526,7 @@
 .codegrid-coach__copy {
   max-width: 28rem;
   margin: 0;
-  padding-bottom: 0.5rem;
+  padding-bottom: 0.15rem;
   font-size: 1rem;
   font-weight: 500;
   line-height: 1.3;
@@ -539,6 +540,11 @@
   letter-spacing: 0.12em;
   text-transform: uppercase;
   opacity: 0.55;
+}
+
+/* Keep role close to the biography block */
+.codegrid-coach__body {
+  margin-top: 0.85rem;
 }
 
 /* Portrait height locks to the two-line name stack (3:4 plate) */

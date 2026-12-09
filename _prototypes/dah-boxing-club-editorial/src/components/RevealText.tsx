@@ -80,7 +80,7 @@ export function SectionLabel({
     <div className={`flex items-baseline justify-between gap-4 ${className}`}>
       <p
         ref={animate ? ref : undefined}
-        className={`text-[0.95rem] font-semibold uppercase tracking-[0.16em] ${color}`}
+        className={`font-sans text-[0.85rem] font-semibold uppercase tracking-[0.12em] sm:tracking-[0.14em] ${color}`}
       >
         {animate ? (
           <span className="reveal-mask">
