@@ -39,10 +39,7 @@ export function CoachCredibility({
       >
         {hasPortrait && coach.portraitSrc ? (
           <figure className="codegrid-coach__portrait">
-            <img
-              src={coach.portraitSrc}
-              alt={coach.portraitAlt ?? coach.displayName}
-            />
+            <img src={coach.portraitSrc} alt={coach.portraitAlt ?? coach.displayName} />
           </figure>
         ) : null}
 
