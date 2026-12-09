@@ -144,7 +144,7 @@ function ProgramModule({ program, multi }: { program: ProgramOffer; multi: boole
         <div className="flex flex-col gap-8">
           <div>
             <h3 className="font-display text-[clamp(2rem,7vw,3.25rem)] font-normal uppercase leading-[0.95] tracking-[0.01em] text-cream">
-              What you&apos;ll learn
+              What we build
             </h3>
             <ul className="mt-4 space-y-2.5">
               {program.whatYoullLearn.map((item) => (
