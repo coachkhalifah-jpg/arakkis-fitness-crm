@@ -6,3 +6,5 @@ node_modules/
 supabase/.temp/
 pnpm-lock.yaml
 src/types/generated/database.ts
+# Isolated design explorations / reference kits — not production app code.
+_prototypes/
