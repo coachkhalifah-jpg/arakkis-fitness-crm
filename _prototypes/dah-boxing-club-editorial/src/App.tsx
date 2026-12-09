@@ -36,9 +36,9 @@ export default function App() {
   return (
     <div className="min-h-svh bg-cream font-sans text-ink antialiased">
       <PrototypeChrome programCount={programCount} onProgramCount={setProgramCount} />
+      <BismillahFontCompare activeId={bismillahFontId} onSelect={onBismillahFont} />
       <Nav />
       <main>
-        <BismillahFontCompare activeId={bismillahFontId} onSelect={onBismillahFont} />
         <Hero />
         {/* Remount only Program on count change — pinned Culture/Challenge
             must not remount while ScrollTrigger owns their DOM parents. */}

@@ -21,7 +21,7 @@ export function BismillahFontCompare({ activeId, onSelect }: Props) {
         <code className="text-[0.8em]">U+FDFD</code> and load from Google Fonts.
       </p>
 
-      <ul className="mt-6 grid gap-4">
+      <ul className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {bismillahFonts.map((font) => {
           const active = font.id === activeId;
           return (
@@ -29,7 +29,7 @@ export function BismillahFontCompare({ activeId, onSelect }: Props) {
               <button
                 type="button"
                 onClick={() => onSelect(font)}
-                className={`flex w-full flex-col items-stretch gap-3 border px-4 py-4 text-left transition-colors ${
+                className={`flex h-full w-full flex-col items-stretch gap-3 border px-4 py-5 text-left transition-colors ${
                   active
                     ? "border-orange bg-orange/10"
                     : "border-ink/15 bg-cream-deep/40 hover:border-ink/35"
@@ -44,7 +44,7 @@ export function BismillahFontCompare({ activeId, onSelect }: Props) {
                   </span>
                 </span>
                 <span
-                  className="block text-[clamp(2rem,10vw,2.75rem)] leading-none text-ink"
+                  className="block min-h-[3.5rem] text-[clamp(2.35rem,11vw,3.25rem)] leading-none text-ink"
                   lang="ar"
                   dir="rtl"
                   style={{ fontFamily: font.cssFamily }}
