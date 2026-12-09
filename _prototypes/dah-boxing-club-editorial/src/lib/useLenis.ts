@@ -6,26 +6,53 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 gsap.registerPlugin(ScrollTrigger);
 
+function isTouchPrimary() {
+  return (
+    window.matchMedia("(hover: none)").matches ||
+    window.matchMedia("(pointer: coarse)").matches ||
+    navigator.maxTouchPoints > 0
+  );
+}
+
 /**
- * Boutique CG-LENIS / LB-LENIS — smooth scroll wired to ScrollTrigger.
- * Matches `_prototypes/dah-boxing-club-boutique/js/lenis-scroll.js`.
+ * Desktop: Lenis smooth wheel + ScrollTrigger.
+ * Touch / iPhone: native scroll only — Lenis syncTouch fights ST pins and
+ * flashes empty pin-spacers (blank cream gaps) mid-scroll.
  */
 export function useLenis() {
   useEffect(() => {
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    ScrollTrigger.config({ ignoreMobileResize: true });
+
     if (reduceMotion) return;
 
-    const isMobile = window.innerWidth <= 1000;
+    // iOS / touch: skip Lenis entirely so Hero / Culture / Resilience pins scrub cleanly
+    if (isTouchPrimary()) {
+      const refresh = () => ScrollTrigger.refresh();
+      requestAnimationFrame(refresh);
+      const t1 = window.setTimeout(refresh, 250);
+      const t2 = window.setTimeout(refresh, 900);
+      window.addEventListener("load", refresh, { once: true });
+      window.addEventListener("orientationchange", refresh);
+      return () => {
+        window.clearTimeout(t1);
+        window.clearTimeout(t2);
+        window.removeEventListener("load", refresh);
+        window.removeEventListener("orientationchange", refresh);
+      };
+    }
 
     const lenis = new Lenis({
-      duration: isMobile ? 0.8 : 1.2,
-      lerp: isMobile ? 0.075 : 0.1,
+      duration: 1.2,
+      lerp: 0.1,
       smoothWheel: true,
-      syncTouch: true,
-      touchMultiplier: isMobile ? 1.5 : 2,
+      syncTouch: false,
+      touchMultiplier: 2,
     });
 
-    lenis.on("scroll", ScrollTrigger.update);
+    const syncScrollTrigger = () => ScrollTrigger.update();
+    lenis.on("scroll", syncScrollTrigger);
+
     const ticker = (time: number) => {
       lenis.raf(time * 1000);
     };

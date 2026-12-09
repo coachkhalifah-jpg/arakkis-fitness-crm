@@ -5,6 +5,8 @@
   --font-display: "Anton", "Switzer", system-ui, sans-serif;
   /* Longer chapter / program titles — editorial contrast to Anton */
   --font-editorial: "Satoshi", "Switzer", system-ui, sans-serif;
+  /* Bismillah U+FDFD — locked to Amiri (OFL) */
+  --font-arabic: "Amiri", "Noto Naskh Arabic", "Noto Sans Arabic", serif;
 
   --color-cream: #f3ede3;
   --color-cream-deep: #e8e0d4;
@@ -16,8 +18,10 @@
   --color-line-light: rgba(243, 237, 227, 0.16);
   --color-menu: #ffffff;
 
-  --spacing-gutter: clamp(1.25rem, 5vw, 1.75rem);
-  --spacing-section: clamp(3.5rem, 12vw, 5.5rem);
+  --spacing-gutter: clamp(1.35rem, 5.5vw, 1.85rem);
+  --spacing-section: clamp(4.25rem, 14vw, 5.75rem);
+  --text-body: clamp(1.05rem, 3.6vw, 1.15rem);
+  --text-meta: clamp(0.72rem, 2.2vw, 0.8rem);
 }
 
 @layer base {
@@ -39,9 +43,21 @@
     }
   }
 
+  html {
+    /* Mobile reads small against desktop editorial mass — lift root slightly */
+    font-size: 106.25%; /* 17px when UA default is 16px */
+  }
+
+  @media (min-width: 768px) {
+    html {
+      font-size: 100%;
+    }
+  }
+
   body {
     margin: 0;
     font-family: var(--font-sans);
+    font-size: var(--text-body);
     background: var(--color-cream);
     color: var(--color-ink);
     -webkit-font-smoothing: antialiased;
@@ -64,6 +80,22 @@
 
 .font-editorial {
   font-family: var(--font-editorial);
+}
+
+.hero-bismillah {
+  font-family: var(--font-arabic);
+  font-size: clamp(1.55rem, 5.5vw, 1.85rem);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0;
+  text-align: left;
+  color: #fff;
+  /* Keep U+FDFD ligature rendering consistent */
+  font-feature-settings:
+    "liga" 1,
+    "calt" 1;
+  font-variant-ligatures: common-ligatures;
+  -webkit-font-smoothing: antialiased;
 }
 
 .reveal-mask {
@@ -239,11 +271,12 @@
   letter-spacing: -0.02em;
 }
 
-/* “Everyone Starts” — slightly larger than short stack lines, right-justified */
+/* “Everyone Starts” — right-justified; sized to keep the final S on-screen */
 .codegrid-about__display--lead {
-  font-size: clamp(3.4rem, 14.5vw, 11rem);
-  letter-spacing: -0.03em;
+  font-size: clamp(2.85rem, 11.8vw, 10rem);
+  letter-spacing: -0.04em;
   text-align: right;
+  overflow: visible;
 }
 
 .codegrid-about__copy {
@@ -312,7 +345,7 @@
 }
 
 .challenge-intimate .codegrid-about__display--challenge {
-  font-size: clamp(1.45rem, 4.2vw, 2.1rem);
+  font-size: clamp(1.85rem, 7.2vw, 2.35rem);
   font-family: var(--font-sans);
   font-weight: 600;
   letter-spacing: -0.025em;
@@ -323,10 +356,10 @@
 }
 
 .challenge-intimate .codegrid-about__copy--challenge {
-  max-width: 32ch;
+  max-width: 34ch;
   margin-inline: auto;
   text-align: center;
-  font-size: clamp(0.88rem, 2.4vw, 1rem);
+  font-size: clamp(1rem, 3.2vw, 1.12rem);
   line-height: 1.4;
   letter-spacing: 0.02em;
   text-transform: uppercase;
@@ -393,6 +426,12 @@
   overflow: hidden;
 }
 
+/* Anton side-bearings — keep final glyphs (e.g. Starts) from masking off */
+.codegrid-about__display .line-mask {
+  padding-inline: 0.08em;
+  margin-inline: -0.08em;
+}
+
 .codegrid-about__display .line,
 .codegrid-about__copy .line,
 .codegrid-coach__title .line {
@@ -400,18 +439,28 @@
   will-change: transform;
 }
 
+/* Phone / tablet: keep display mass — do not shrink below desktop floors */
 @media (max-width: 1000px) {
   .codegrid-about__display {
-    font-size: clamp(3.75rem, 16vw, 9rem);
+    font-size: clamp(4.5rem, 18.5vw, 9rem);
   }
 
   .codegrid-about__display--long {
-    font-size: clamp(2.4rem, 10vw, 6.5rem);
+    font-size: clamp(3.15rem, 13.5vw, 6.5rem);
   }
 
   .codegrid-about__display--lead {
-    /* Beat short-word 16vw where possible; track tighter to keep one line */
-    font-size: clamp(3.1rem, 13.2vw, 9.5rem);
+    /* Prefer fitting “Everyone Starts” over max mass on narrow phones */
+    font-size: clamp(2.75rem, 11.2vw, 8.5rem);
+    letter-spacing: -0.045em;
+  }
+
+  .codegrid-about__copy {
+    font-size: clamp(1.05rem, 3.8vw, 1.15rem);
+  }
+
+  .challenge-intimate .codegrid-about__display--resilience {
+    font-size: clamp(4.25rem, 18vw, 7.5rem);
   }
 }
 
@@ -427,7 +476,7 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 1.5rem;
+  gap: 1.15rem;
   width: 100%;
 }
 
@@ -448,9 +497,10 @@
   font-size: clamp(3.1rem, 13vw, 6.5rem);
 }
 
-/* One shared scale: two Anton lines ≈ portrait height; tops lock */
+/* One shared scale: two Anton lines ≈ portrait height; tops lock.
+   Mobile floor bumped so the plate isn’t tiny next to the name. */
 .codegrid-coach__band--with-portrait {
-  --coach-name-size: clamp(3.15rem, 12vw, 6.35rem);
+  --coach-name-size: clamp(3.55rem, 12.5vw, 6.35rem);
   --coach-name-leading: 0.88;
   --coach-name-stack: calc(var(--coach-name-size) * var(--coach-name-leading) * 2);
 }
@@ -484,7 +534,7 @@
 .codegrid-coach__copy {
   max-width: 28rem;
   margin: 0;
-  padding-bottom: 0.5rem;
+  padding-bottom: 0.15rem;
   font-size: 1rem;
   font-weight: 500;
   line-height: 1.3;
@@ -498,6 +548,11 @@
   letter-spacing: 0.12em;
   text-transform: uppercase;
   opacity: 0.55;
+}
+
+/* Keep role close to the biography block */
+.codegrid-coach__body {
+  margin-top: 0.85rem;
 }
 
 /* Portrait height locks to the two-line name stack (3:4 plate) */
@@ -530,7 +585,7 @@
 .seasons-editorial__headline {
   margin: 1.75rem 0 0;
   font-family: var(--font-editorial);
-  font-size: clamp(2.5rem, 11vw, 3.75rem);
+  font-size: clamp(3.1rem, 13vw, 3.9rem);
   font-weight: 600;
   line-height: 0.92;
   letter-spacing: -0.035em;

@@ -55,6 +55,9 @@ export function Challenge() {
 
       const pinDistance = () =>
         Math.round(window.innerHeight * (window.innerWidth < 768 ? 0.2 : 0.26));
+      const touch =
+        window.matchMedia("(hover: none)").matches ||
+        window.matchMedia("(pointer: coarse)").matches;
 
       tl = gsap.timeline({
         defaults: { ease: "none" },
@@ -64,8 +67,9 @@ export function Challenge() {
           end: () => `+=${pinDistance()}`,
           pin: true,
           pinSpacing: true,
-          scrub: 0.2,
-          anticipatePin: 1,
+          scrub: touch ? true : 0.2,
+          anticipatePin: touch ? 0 : 1,
+          pinType: touch ? "fixed" : "transform",
           invalidateOnRefresh: true,
           id: "challenge-resilience-intimate",
         },

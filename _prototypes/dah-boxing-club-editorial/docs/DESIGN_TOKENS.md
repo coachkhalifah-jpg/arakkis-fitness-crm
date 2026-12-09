@@ -24,6 +24,7 @@ Source of truth in code: `src/styles.css` `@theme` block.
 |------|--------|---------------|-------|
 | Display | **Anton** | `--font-display` / `.font-display` | Hero, culture stacks, coach names, Resilience, short program detail heads |
 | Editorial title | **Satoshi** | `--font-editorial` / `.font-editorial` | Program titles (e.g. The Fight Within), Seasons chapter headline |
+| Arabic | **Amiri** | `--font-arabic` / `.hero-bismillah` | U+FDFD Bismillah — locked; OFL via Google Fonts |
 | UI / body | **Switzer** | `--font-sans` | Nav, facts, copy, menu, FAQ |
 | Avoid | Inter / system as brand voice | — | Fallbacks only; SF Pro not used |
 

@@ -64,6 +64,9 @@ export function Culture() {
       // Compact pin — same ballpark as pre-regression (1vh). Content-based
       // distances inflated ST layout and broke Programs / Challenge reveals.
       const pinDistance = () => Math.round(window.innerHeight);
+      const touch =
+        window.matchMedia("(hover: none)").matches ||
+        window.matchMedia("(pointer: coarse)").matches;
 
       tl = gsap.timeline({
         defaults: { ease: "none" },
@@ -73,8 +76,10 @@ export function Culture() {
           end: () => `+=${pinDistance()}`,
           pin: true,
           pinSpacing: true,
-          scrub: 0.45,
-          anticipatePin: 1,
+          // Lagged scrub + Lenis fought iOS and flashed empty pin-spacers
+          scrub: touch ? true : 0.45,
+          anticipatePin: touch ? 0 : 1,
+          pinType: touch ? "fixed" : "transform",
           invalidateOnRefresh: true,
           id: "culture-pin-scrub-top",
         },

@@ -68,15 +68,15 @@ export const club: ClubContent = {
   accent: "orange",
   campaignArtSrc: "/flyer-art.jpg",
   campaignArtAlt: "",
-  contactEmail: "coach@example.com",
-  contactHref: "mailto:coach@example.com",
+  contactEmail: "coachkhalifah@gmail.com",
+  contactHref: "mailto:coachkhalifah@gmail.com",
   legalHref: "/legal",
   explore: {
     coachProfileHref: "#coach",
     allClubsHref: "/clubs",
     upcomingClassesHref: "/events",
     manageRegistrationHref: "/account",
-    contactHref: "mailto:coach@example.com",
+    contactHref: "mailto:coachkhalifah@gmail.com",
   },
   purpose: {
     lines: ["Learn To Box.", "Move Better.", "Grow Stronger."],

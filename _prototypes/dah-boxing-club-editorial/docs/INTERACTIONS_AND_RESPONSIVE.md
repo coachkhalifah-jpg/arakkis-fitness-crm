@@ -6,11 +6,11 @@ The prototype is **mobile-first**. Key checks:
 
 | Viewport | Intent |
 |----------|--------|
-| ~390×844 | Primary phone |
+| ~390×844 | Primary phone — display/chapter type stays large (no shrink-below-desktop floors) |
 | ~768 | Tablet; still single-column commercial band |
 | ~1280×800 | Desktop review; gutters widen via clamp |
 
-No multi-column marketing “dashboard” layouts. Prefer one composition per viewport.
+Root type is ~106% on small screens, then 100% from `md` up. No multi-column marketing “dashboard” layouts. Prefer one composition per viewport.
 
 ## Navigation
 
