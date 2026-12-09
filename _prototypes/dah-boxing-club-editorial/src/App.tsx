@@ -1,6 +1,8 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { BismillahFontCompare } from "./components/BismillahFontCompare";
 import { PrototypeChrome } from "./components/PrototypeChrome";
 import { Nav } from "./components/Nav";
+import { bismillahFonts, defaultBismillahFontId, type BismillahFont } from "./data/bismillahFonts";
 import { club } from "./data/club";
 import { programsForCount, type ProgramCount } from "./data/programs";
 import { Challenge } from "./sections/Challenge";
@@ -18,14 +20,25 @@ import { useScrollTriggerRefresh } from "./lib/useScrollTriggerRefresh";
 export default function App() {
   useLenis();
   const [programCount, setProgramCount] = useState<ProgramCount>(1);
+  const [bismillahFontId, setBismillahFontId] = useState(defaultBismillahFontId);
   const programs = programsForCount(programCount);
   useScrollTriggerRefresh(`${programCount}`);
+
+  useEffect(() => {
+    const font = bismillahFonts.find((f) => f.id === bismillahFontId) ?? bismillahFonts[0];
+    document.documentElement.style.setProperty("--font-arabic", font.cssFamily);
+  }, [bismillahFontId]);
+
+  const onBismillahFont = (font: BismillahFont) => {
+    setBismillahFontId(font.id);
+  };
 
   return (
     <div className="min-h-svh bg-cream font-sans text-ink antialiased">
       <PrototypeChrome programCount={programCount} onProgramCount={setProgramCount} />
       <Nav />
       <main>
+        <BismillahFontCompare activeId={bismillahFontId} onSelect={onBismillahFont} />
         <Hero />
         {/* Remount only Program on count change — pinned Culture/Challenge
             must not remount while ScrollTrigger owns their DOM parents. */}

@@ -5,8 +5,8 @@
   --font-display: "Anton", "Switzer", system-ui, sans-serif;
   /* Longer chapter / program titles — editorial contrast to Anton */
   --font-editorial: "Satoshi", "Switzer", system-ui, sans-serif;
-  /* Arabic presentation forms (e.g. U+FDFD Bismillah) — stable across devices */
-  --font-arabic: "Noto Naskh Arabic", "Noto Sans Arabic", serif;
+  /* Arabic presentation forms (e.g. U+FDFD Bismillah) — overridable via QA picker */
+  --font-arabic: "Amiri", "Noto Naskh Arabic", "Noto Sans Arabic", serif;
 
   --color-cream: #f3ede3;
   --color-cream-deep: #e8e0d4;
@@ -84,7 +84,7 @@
 
 .hero-bismillah {
   font-family: var(--font-arabic);
-  font-size: 1.35rem;
+  font-size: clamp(1.55rem, 5.5vw, 1.85rem);
   font-weight: 400;
   line-height: 1;
   letter-spacing: 0;
