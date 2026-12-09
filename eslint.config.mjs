@@ -11,6 +11,7 @@ const eslintConfig = [
       "coverage/**",
       "playwright-report/**",
       "test-results/**",
+      "_prototypes/**",
     ],
   },
 ];
