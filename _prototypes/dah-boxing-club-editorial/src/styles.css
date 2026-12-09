@@ -271,11 +271,12 @@
   letter-spacing: -0.02em;
 }
 
-/* “Everyone Starts” — slightly larger than short stack lines, right-justified */
+/* “Everyone Starts” — right-justified; sized to keep the final S on-screen */
 .codegrid-about__display--lead {
-  font-size: clamp(3.4rem, 14.5vw, 11rem);
-  letter-spacing: -0.03em;
+  font-size: clamp(2.85rem, 11.8vw, 10rem);
+  letter-spacing: -0.04em;
   text-align: right;
+  overflow: visible;
 }
 
 .codegrid-about__copy {
@@ -425,6 +426,12 @@
   overflow: hidden;
 }
 
+/* Anton side-bearings — keep final glyphs (e.g. Starts) from masking off */
+.codegrid-about__display .line-mask {
+  padding-inline: 0.08em;
+  margin-inline: -0.08em;
+}
+
 .codegrid-about__display .line,
 .codegrid-about__copy .line,
 .codegrid-coach__title .line {
@@ -443,8 +450,9 @@
   }
 
   .codegrid-about__display--lead {
-    font-size: clamp(3.75rem, 15.5vw, 9.5rem);
-    letter-spacing: -0.035em;
+    /* Prefer fitting “Everyone Starts” over max mass on narrow phones */
+    font-size: clamp(2.75rem, 11.2vw, 8.5rem);
+    letter-spacing: -0.045em;
   }
 
   .codegrid-about__copy {
