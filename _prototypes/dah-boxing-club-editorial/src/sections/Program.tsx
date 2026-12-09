@@ -9,27 +9,27 @@ type Props = {
 
 function commercialFacts(program: ProgramOffer) {
   return [
-    { label: "Season", value: `${program.seasonStart} – ${program.seasonEnd}` },
-    { label: "When", value: program.scheduleSummary },
-    { label: "Where", value: program.location },
-    { label: "Who", value: program.audience },
-    { label: "Experience", value: program.experience },
-    { label: "Capacity", value: `${program.capacityPaid} paid spots` },
     {
-      label: "Investment",
+      label: "Season dates",
+      value: `${program.seasonStart} – ${program.seasonEnd}`,
+    },
+    { label: "Training schedule", value: program.scheduleSummary },
+    { label: "Location", value: program.location },
+    { label: "Who can join", value: program.audience },
+    { label: "Experience level", value: program.experience },
+    {
+      label: "Group size",
+      value: `Limited to ${program.capacityPaid} enrolled participants for individual coaching attention.`,
+    },
+    {
+      label: "Season price",
       value: `${program.pricingInstallments} · ${program.pricingTotal}`,
     },
-    { label: "Trial", value: program.trialOffer },
+    { label: "Complimentary trial", value: program.trialOffer },
   ];
 }
 
-function ProgramModule({
-  program,
-  multi,
-}: {
-  program: ProgramOffer;
-  multi: boolean;
-}) {
+function ProgramModule({ program, multi }: { program: ProgramOffer; multi: boolean }) {
   const [detailsOpen, setDetailsOpen] = useState(false);
   const [scheduleOpen, setScheduleOpen] = useState(false);
   const detailsId = useId();
@@ -47,7 +47,7 @@ function ProgramModule({
 
       <RevealText
         as="h2"
-        className="mt-3 text-[clamp(2.75rem,12vw,4.25rem)] font-semibold uppercase leading-[0.92] tracking-[-0.03em]"
+        className="font-editorial mt-3 text-[clamp(2.75rem,12vw,4.25rem)] font-semibold uppercase leading-[0.92] tracking-[-0.035em]"
         lines={[...program.titleLines]}
         stagger={0.1}
       />
@@ -67,16 +67,12 @@ function ProgramModule({
         ))}
       </dl>
 
-      <p className="mt-4 text-sm font-semibold text-orange">{program.trialOffer}</p>
-
       {program.seasonalNote ? (
         <aside
           className="mt-6 border-l-2 border-orange bg-cream/[0.03] px-4 py-4"
           aria-label={program.seasonalNote.title}
         >
-          <p className="text-sm font-semibold text-orange">
-            {program.seasonalNote.title}
-          </p>
+          <p className="text-sm font-semibold text-orange">{program.seasonalNote.title}</p>
           <p className="mt-1 text-sm text-cream/75">{program.seasonalNote.body}</p>
         </aside>
       ) : null}
@@ -144,22 +140,15 @@ function ProgramModule({
         </button>
       </div>
 
-      <div
-        id={detailsId}
-        hidden={!detailsOpen}
-        className="mt-8 border-t border-line-light pt-8"
-      >
+      <div id={detailsId} hidden={!detailsOpen} className="mt-8 border-t border-line-light pt-8">
         <div className="flex flex-col gap-8">
           <div>
             <h3 className="font-display text-[clamp(2rem,7vw,3.25rem)] font-normal uppercase leading-[0.95] tracking-[0.01em] text-cream">
-              What you will work on
+              What we build
             </h3>
             <ul className="mt-4 space-y-2.5">
-              {program.objectives.map((item) => (
-                <li
-                  key={item}
-                  className="text-[0.9rem] leading-snug text-cream/75"
-                >
+              {program.whatYoullLearn.map((item) => (
+                <li key={item} className="text-[0.9rem] leading-snug text-cream/75">
                   <span className="text-cream/40" aria-hidden>
                     /{" "}
                   </span>
@@ -171,30 +160,27 @@ function ProgramModule({
 
           <div>
             <h3 className="font-display text-[clamp(2rem,7vw,3.25rem)] font-normal uppercase leading-[0.95] tracking-[0.01em] text-cream">
-              Included
+              What&apos;s included
             </h3>
-            <ul className="mt-4 space-y-2.5">
-              {program.included.map((item) => (
-                <li
-                  key={item}
-                  className="text-[0.9rem] leading-snug text-cream/75"
-                >
-                  <span className="text-cream/40" aria-hidden>
-                    /{" "}
-                  </span>
-                  {item}
-                </li>
+            <div className="mt-6 flex flex-col gap-6">
+              {program.seasonIncluded.map((pillar) => (
+                <div key={pillar.title}>
+                  <p className="text-[0.7rem] font-semibold uppercase tracking-[0.16em] text-orange">
+                    {pillar.title}.
+                  </p>
+                  <ul className="mt-3 space-y-2.5">
+                    {pillar.items.map((item) => (
+                      <li key={item} className="text-[0.9rem] leading-snug text-cream/75">
+                        <span className="text-cream/40" aria-hidden>
+                          /{" "}
+                        </span>
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               ))}
-            </ul>
-          </div>
-
-          <div>
-            <h3 className="font-display text-[clamp(2rem,7vw,3.25rem)] font-normal uppercase leading-[0.95] tracking-[0.01em] text-cream">
-              Focus
-            </h3>
-            <p className="mt-4 text-[0.9rem] leading-snug text-cream/75">
-              {program.focus.join(" · ")}
-            </p>
+            </div>
           </div>
 
           <div>
@@ -207,9 +193,7 @@ function ProgramModule({
                   <p className="text-[0.65rem] font-semibold uppercase tracking-[0.14em] text-orange">
                     {String(index + 1).padStart(2, "0")} · {stage.title}
                   </p>
-                  <p className="mt-1 text-sm leading-snug text-cream/75">
-                    {stage.summary}
-                  </p>
+                  <p className="mt-1 text-sm leading-snug text-cream/75">{stage.summary}</p>
                   <div
                     className="mt-3 flex aspect-[16/9] max-w-sm items-center justify-center border border-dashed border-line-light bg-cream/[0.03]"
                     aria-hidden
@@ -223,11 +207,12 @@ function ProgramModule({
             </ol>
           </div>
 
-          <div>
+          {/* How to Begin → explanation → Book free trial */}
+          <div className="border-t border-line-light pt-8">
             <p className="font-sans text-[0.95rem] font-semibold text-cream">
               {program.howToBegin.title}
             </p>
-            <p className="mt-1 max-w-[34ch] font-sans text-sm leading-relaxed text-cream/80">
+            <p className="mt-2 w-full font-sans text-sm leading-relaxed text-cream/80">
               {program.howToBegin.body}
             </p>
             <a
@@ -241,9 +226,7 @@ function ProgramModule({
       </div>
 
       {multi ? null : (
-        <p className="mt-5 text-[0.7rem] text-cream/45">
-          {program.pricingDisclaimer}
-        </p>
+        <p className="mt-5 text-[0.7rem] text-cream/45">{program.pricingDisclaimer}</p>
       )}
     </article>
   );

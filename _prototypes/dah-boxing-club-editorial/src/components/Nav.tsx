@@ -1,27 +1,7 @@
 import { useEffect, useId, useRef, useState } from "react";
 import gsap from "gsap";
 import { club } from "../data/club";
-
-type MenuLink = { n: string; href: string; label: string };
-
-const clubMenu: MenuLink[] = [
-  { n: "01", href: "#programs", label: "Current programs" },
-  { n: "02", href: "#purpose", label: "About the club" },
-  { n: "03", href: "#coach", label: "Meet your coach" },
-  { n: "04", href: "#faq", label: "Questions" },
-];
-
-const exploreMenu: MenuLink[] = [
-  { n: "05", href: club.explore.coachProfileHref, label: "Coach Khalifah" },
-  { n: "06", href: club.explore.allClubsHref, label: "All boxing clubs" },
-  { n: "07", href: club.explore.upcomingClassesHref, label: "Upcoming classes" },
-  {
-    n: "08",
-    href: club.explore.manageRegistrationHref,
-    label: "Manage registration",
-  },
-  { n: "09", href: club.explore.contactHref, label: "Contact" },
-];
+import { navGroups } from "../data/nav";
 
 /** Closest free GSAP stand-in for Zajno --o6 (.19,1,.22,1) */
 const O6 = "expo.out";
@@ -44,8 +24,7 @@ export function Nav() {
   const titleId = useId();
 
   useEffect(() => {
-    const onScroll = () =>
-      setScrolled(window.scrollY > Math.round(window.innerHeight * 1.85));
+    const onScroll = () => setScrolled(window.scrollY > Math.round(window.innerHeight * 1.85));
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -66,10 +45,8 @@ export function Nav() {
     const bg = bgRef.current;
     const title = titleRef.current;
     const closeBtn = closeWrapRef.current;
-    const rowTexts =
-      rowsRef.current?.querySelectorAll<HTMLElement>(".menu-row-text") ?? [];
-    const rules =
-      rowsRef.current?.querySelectorAll<HTMLElement>(".menu-rule") ?? [];
+    const rowTexts = rowsRef.current?.querySelectorAll<HTMLElement>(".menu-row-text") ?? [];
+    const rules = rowsRef.current?.querySelectorAll<HTMLElement>(".menu-rule") ?? [];
     const footer = footerRef.current;
 
     const finish = () => {
@@ -91,11 +68,15 @@ export function Nav() {
     });
     tlRef.current = tl;
 
-    tl.to([title, footer, ...rowTexts], {
-      yPercent: 110,
-      duration: 0.35,
-      stagger: 0.015,
-    }, 0)
+    tl.to(
+      [title, footer, ...rowTexts],
+      {
+        yPercent: 110,
+        duration: 0.35,
+        stagger: 0.015,
+      },
+      0,
+    )
       .to(rules, { xPercent: -110, duration: 0.35, stagger: 0.015 }, 0)
       .to(closeBtn, { opacity: 0, duration: 0.25 }, 0)
       .to(bg, { opacity: 0, duration: 0.4 }, 0.05);
@@ -108,10 +89,8 @@ export function Nav() {
     const title = titleRef.current;
     const closeBtn = closeWrapRef.current;
     const ring = closeRingRef.current;
-    const rowTexts =
-      rowsRef.current?.querySelectorAll<HTMLElement>(".menu-row-text") ?? [];
-    const rules =
-      rowsRef.current?.querySelectorAll<HTMLElement>(".menu-rule") ?? [];
+    const rowTexts = rowsRef.current?.querySelectorAll<HTMLElement>(".menu-row-text") ?? [];
+    const rules = rowsRef.current?.querySelectorAll<HTMLElement>(".menu-rule") ?? [];
     const footer = footerRef.current;
     if (!panel || !bg) return;
 
@@ -147,9 +126,6 @@ export function Nav() {
     });
     tlRef.current = tl;
 
-    // 1) bg fade 300ms
-    // 2) text + rules 1200ms, stagger ~25ms
-    // 3) ✕ fade 300ms; ring draw ~2000ms
     tl.to(bg, { opacity: 1, duration: 0.3 }, 0)
       .to(title, { yPercent: 0, duration: 1.2 }, 0.05)
       .to(rowTexts, { yPercent: 0, duration: 1.2, stagger: 0.025 }, 0.08)
@@ -186,7 +162,7 @@ export function Nav() {
       }
       if (e.key !== "Tab" || !panelRef.current) return;
       const focusables = panelRef.current.querySelectorAll<HTMLElement>(
-        'a[href], button:not([disabled])',
+        "a[href], button:not([disabled])",
       );
       if (!focusables.length) return;
       const first = focusables[0];
@@ -217,20 +193,20 @@ export function Nav() {
             : "border-b border-transparent bg-transparent"
         }`}
       >
-        <div className="mx-auto flex h-14 max-w-lg items-center justify-between px-[var(--spacing-gutter)]">
+        <div className="mx-auto flex h-14 w-full max-w-none items-center justify-between gap-3 px-[var(--spacing-gutter)]">
           <a
             href="#top"
-            className={`text-[0.7rem] font-semibold uppercase tracking-[0.14em] transition-colors ${mark}`}
+            className={`min-w-0 shrink pr-2 text-[0.58rem] font-semibold uppercase leading-snug tracking-[0.08em] transition-colors sm:text-[0.65rem] sm:tracking-[0.12em] md:text-[0.7rem] md:tracking-[0.14em] ${mark}`}
             onClick={() => {
               if (openRef.current) closeMenu();
             }}
           >
-            {club.shortName} / Boxing Club
+            {club.formalName} / Boxing Club
           </a>
-          <div className="flex items-center gap-5">
+          <div className="flex shrink-0 items-center gap-4 sm:gap-5">
             <a
               href="#programs"
-              className={`text-[0.7rem] font-semibold uppercase tracking-[0.14em] transition-colors ${action}`}
+              className={`text-[0.65rem] font-semibold uppercase tracking-[0.12em] transition-colors sm:text-[0.7rem] sm:tracking-[0.14em] ${action}`}
               onClick={() => {
                 if (openRef.current) closeMenu();
               }}
@@ -243,7 +219,7 @@ export function Nav() {
               aria-label={open ? "Close menu" : "Open menu"}
               aria-expanded={open}
               aria-controls={titleId}
-              className={`text-[0.7rem] font-semibold uppercase tracking-[0.14em] transition-colors ${action}`}
+              className={`text-[0.65rem] font-semibold uppercase tracking-[0.12em] transition-colors sm:text-[0.7rem] sm:tracking-[0.14em] ${action}`}
               onClick={() => (open ? closeMenu() : openMenu())}
             >
               Menu
@@ -262,18 +238,17 @@ export function Nav() {
           role="dialog"
           data-open="false"
         >
-          <div
-            ref={bgRef}
-            className="menu-bg absolute inset-0 bg-menu"
-            aria-hidden
-          />
+          <div ref={bgRef} className="menu-bg absolute inset-0 bg-menu" aria-hidden />
 
-          <div className="relative z-10 flex h-full flex-col px-[var(--spacing-gutter)] pt-6 pb-8">
-            <div className="flex items-start justify-between">
-              <div className="overflow-hidden">
+          <div className="relative z-10 flex h-full flex-col px-[var(--spacing-gutter)] pt-6 pb-[max(2rem,env(safe-area-inset-bottom))]">
+            <div className="flex items-start justify-between gap-4">
+              <div className="min-w-0 overflow-hidden">
+                <p className="text-[0.65rem] font-semibold uppercase tracking-[0.14em] text-ink/45">
+                  {club.formalName} / Boxing Club
+                </p>
                 <p
                   ref={titleRef}
-                  className="text-[clamp(2.5rem,12vw,4rem)] font-semibold leading-none tracking-tight"
+                  className="mt-1 text-[clamp(2.5rem,12vw,4rem)] font-semibold leading-none tracking-tight"
                 >
                   Menu
                 </p>
@@ -282,14 +257,10 @@ export function Nav() {
                 ref={closeWrapRef}
                 type="button"
                 aria-label="Close menu"
-                className="relative mt-1 flex h-10 w-10 items-center justify-center rounded-full text-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange"
+                className="relative mt-1 flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange"
                 onClick={closeMenu}
               >
-                <svg
-                  className="absolute inset-0 h-full w-full"
-                  viewBox="0 0 40 40"
-                  aria-hidden
-                >
+                <svg className="absolute inset-0 h-full w-full" viewBox="0 0 40 40" aria-hidden>
                   <circle
                     ref={closeRingRef}
                     cx="20"
@@ -306,21 +277,16 @@ export function Nav() {
               </button>
             </div>
 
-            <div ref={rowsRef} className="mt-8 flex-1 overflow-y-auto">
-              {(
-                [
-                  { title: club.name, links: clubMenu },
-                  { title: "Explore", links: exploreMenu },
-                ] as const
-              ).map((group) => (
-                <div key={group.title} className="mb-8">
-                  <p className="mb-2 text-[0.65rem] font-semibold uppercase tracking-[0.16em] text-ink/45">
+            <div ref={rowsRef} className="mt-6 flex-1 overflow-y-auto overscroll-contain">
+              {navGroups.map((group) => (
+                <div key={group.id} className="mb-8 last:mb-4">
+                  <p className="sticky top-0 z-[1] mb-1 bg-menu/95 py-2 text-[0.65rem] font-semibold uppercase tracking-[0.16em] text-ink/45 backdrop-blur-sm">
                     {group.title}
                   </p>
                   <ul>
                     {group.links.map((link, index) => (
                       <li
-                        key={`${group.title}-${link.href}-${link.n}`}
+                        key={`${group.id}-${link.href}-${link.n}`}
                         className="relative overflow-hidden"
                       >
                         <span
@@ -336,13 +302,11 @@ export function Nav() {
                         <div className="overflow-hidden">
                           <a
                             href={link.href}
-                            className="menu-row-text grid grid-cols-[2.5rem_1fr] items-baseline gap-3 py-3.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange"
+                            className="menu-row-text grid min-h-12 grid-cols-[2.5rem_1fr] items-center gap-3 py-3.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange md:min-h-0 md:items-baseline md:py-3.5"
                             onClick={closeMenu}
                           >
-                            <span className="text-sm font-medium text-ink/45">
-                              {link.n}
-                            </span>
-                            <span className="text-[1.2rem] font-semibold tracking-tight">
+                            <span className="text-sm font-medium text-ink/45">{link.n}</span>
+                            <span className="text-[1.15rem] font-semibold tracking-tight md:text-[1.2rem]">
                               {link.label}
                             </span>
                           </a>
@@ -354,9 +318,9 @@ export function Nav() {
               ))}
             </div>
 
-            <div className="overflow-hidden">
+            <div className="overflow-hidden border-t border-ink/10 pt-4">
               <div ref={footerRef}>
-                <p className="mt-2 text-sm font-medium text-ink">
+                <p className="text-sm font-medium text-ink">
                   <span className="mr-2 inline-block h-2 w-2 rounded-full bg-ink align-middle" />
                   {club.locationLabel}
                 </p>
@@ -364,9 +328,7 @@ export function Nav() {
                   <a href={club.contactHref}>Contact</a>
                   <a href={club.legalHref}>Legal</a>
                 </p>
-                <p className="mt-3 text-center text-xs text-ink/45">
-                  © {club.name}
-                </p>
+                <p className="mt-3 text-center text-xs text-ink/45">© {club.name}</p>
               </div>
             </div>
           </div>

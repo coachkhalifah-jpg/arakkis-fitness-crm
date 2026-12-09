@@ -12,9 +12,7 @@ gsap.registerPlugin(ScrollTrigger);
  */
 export function useLenis() {
   useEffect(() => {
-    const reduceMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduceMotion) return;
 
     const isMobile = window.innerWidth <= 1000;

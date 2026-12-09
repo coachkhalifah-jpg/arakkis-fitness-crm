@@ -1,10 +1,6 @@
 import { RevealText } from "../components/RevealText";
 import { club } from "../data/club";
-import {
-  primaryCtaHref,
-  primaryCtaLabel,
-  type ProgramOffer,
-} from "../data/programs";
+import { primaryCtaHref, primaryCtaLabel, type ProgramOffer } from "../data/programs";
 
 type Props = {
   programs: ProgramOffer[];

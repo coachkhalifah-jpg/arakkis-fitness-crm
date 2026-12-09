@@ -307,8 +307,7 @@ var WrappedGL = (function () {
 
   function WrappedGL(canvas, options) {
     var gl = (this.gl =
-      canvas.getContext("webgl", options) ||
-      canvas.getContext("experimental-webgl", options));
+      canvas.getContext("webgl", options) || canvas.getContext("experimental-webgl", options));
 
     for (var i = 0; i < CONSTANT_NAMES.length; i += 1) {
       this[CONSTANT_NAMES[i]] = gl[CONSTANT_NAMES[i]];
@@ -481,14 +480,7 @@ var WrappedGL = (function () {
           return function (buffer, size, type, normalized, stride, offset) {
             if (buffer !== null) {
               gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
-              gl.vertexAttribPointer(
-                index,
-                size,
-                type,
-                normalized,
-                stride,
-                offset,
-              );
+              gl.vertexAttribPointer(index, size, type, normalized, stride, offset);
 
               gl.enableVertexAttribArray(index); //TODO: cache this
             }
@@ -555,8 +547,7 @@ var WrappedGL = (function () {
     var canvas = document.createElement("canvas");
     var gl = null;
     try {
-      gl =
-        canvas.getContext("webgl") || canvas.getContext("experimental-webgl");
+      gl = canvas.getContext("webgl") || canvas.getContext("experimental-webgl");
     } catch (e) {
       failureCallback(false, []); //no webgl support
       return;
@@ -631,11 +622,7 @@ var WrappedGL = (function () {
             offset,
           ]);
 
-          if (
-            this.changedParameters.hasOwnProperty(
-              "attributeDivisor" + index.toString(),
-            )
-          ) {
+          if (this.changedParameters.hasOwnProperty("attributeDivisor" + index.toString())) {
             //we need to have divisor information for any attribute location that has a bound buffer
             this.setParameter("attributeDivisor" + index.toString(), [0]);
           }
@@ -643,29 +630,15 @@ var WrappedGL = (function () {
           return this;
         };
 
-        DrawState.prototype.vertexAttribDivisorANGLE = function (
-          index,
-          divisor,
-        ) {
+        DrawState.prototype.vertexAttribDivisorANGLE = function (index, divisor) {
           this.setParameter("attributeDivisor" + index.toString(), [divisor]);
           return this;
         };
 
-        this.drawArraysInstancedANGLE = function (
-          drawState,
-          mode,
-          first,
-          count,
-          primcount,
-        ) {
+        this.drawArraysInstancedANGLE = function (drawState, mode, first, count, primcount) {
           this.resolveDrawState(drawState);
 
-          this.instancedExt.drawArraysInstancedANGLE(
-            mode,
-            first,
-            count,
-            primcount,
-          );
+          this.instancedExt.drawArraysInstancedANGLE(mode, first, count, primcount);
         };
 
         this.drawElementsInstancedANGLE = function (
@@ -678,13 +651,7 @@ var WrappedGL = (function () {
         ) {
           this.resolveDrawState(drawState);
 
-          this.instancedExt.drawElementsInstancedANGLE(
-            mode,
-            count,
-            type,
-            indices,
-            primcount,
-          );
+          this.instancedExt.drawElementsInstancedANGLE(mode, count, type, indices, primcount);
         };
 
         return {};
@@ -729,8 +696,7 @@ var WrappedGL = (function () {
             state.changedParameters[parameterName],
           ) //or if it's changed
         ) {
-          this.changedParameters[parameterName] =
-            state.changedParameters[parameterName];
+          this.changedParameters[parameterName] = state.changedParameters[parameterName];
 
           this.parameters[parameterName].setter.apply(
             this.gl,
@@ -757,10 +723,7 @@ var WrappedGL = (function () {
           drawState.uniforms[uniformName].value,
         );
 
-        this.uniformSetters[drawState.uniforms[uniformName].type].apply(
-          gl,
-          args,
-        );
+        this.uniformSetters[drawState.uniforms[uniformName].type].apply(gl, args);
       }
     }
   };
@@ -771,13 +734,7 @@ var WrappedGL = (function () {
     this.gl.drawArrays(mode, first, count);
   };
 
-  WrappedGL.prototype.drawElements = function (
-    drawState,
-    mode,
-    count,
-    type,
-    offset,
-  ) {
+  WrappedGL.prototype.drawElements = function (drawState, mode, count, type, offset) {
     this.resolveDrawState(drawState);
 
     this.gl.drawElements(mode, count, type, offset);
@@ -797,16 +754,7 @@ var WrappedGL = (function () {
     this.resolveState(readState, "usedInRead");
   };
 
-  WrappedGL.prototype.readPixels = function (
-    readState,
-    x,
-    y,
-    width,
-    height,
-    format,
-    type,
-    pixels,
-  ) {
+  WrappedGL.prototype.readPixels = function (readState, x, y, width, height, format, type, pixels) {
     this.resolveReadState(readState);
 
     this.gl.readPixels(x, y, width, height, format, type, pixels);
@@ -856,12 +804,7 @@ var WrappedGL = (function () {
     this.gl.bindFramebuffer(this.gl.FRAMEBUFFER, framebuffer);
     this.changedParameters["framebuffer"] = framebuffer;
 
-    this.gl.framebufferRenderbuffer(
-      target,
-      attachment,
-      renderbuffertarget,
-      renderbuffer,
-    );
+    this.gl.framebufferRenderbuffer(target, attachment, renderbuffertarget, renderbuffer);
   };
 
   WrappedGL.prototype.drawBuffers = function (framebuffer, buffers) {
@@ -879,10 +822,7 @@ var WrappedGL = (function () {
     this.gl.activeTexture(this.gl.TEXTURE0 + this.defaultTextureUnit);
     this.gl.bindTexture(target, texture);
 
-    this.changedParameters["texture" + this.defaultTextureUnit.toString()] = [
-      target,
-      texture,
-    ];
+    this.changedParameters["texture" + this.defaultTextureUnit.toString()] = [target, texture];
   };
 
   //this function is overloaded, it can be either
@@ -997,14 +937,7 @@ var WrappedGL = (function () {
       format,
       type,
       data,
-    ).setTextureFiltering(
-      this.TEXTURE_2D,
-      texture,
-      wrapS,
-      wrapT,
-      minFilter,
-      magFilter,
-    );
+    ).setTextureFiltering(this.TEXTURE_2D, texture, wrapS, wrapT, minFilter, magFilter);
 
     return this;
   };
@@ -1061,12 +994,7 @@ var WrappedGL = (function () {
     fragmentShaderSource,
     attributeLocations,
   ) {
-    return new WrappedProgram(
-      this,
-      vertexShaderSource,
-      fragmentShaderSource,
-      attributeLocations,
-    );
+    return new WrappedProgram(this, vertexShaderSource, fragmentShaderSource, attributeLocations);
   };
 
   //loads text files and calls callback with an object like this:
@@ -1279,11 +1207,7 @@ var WrappedGL = (function () {
 
     //build shaders from source
     var vertexShader = buildShader(gl, gl.VERTEX_SHADER, vertexShaderSource);
-    var fragmentShader = buildShader(
-      gl,
-      gl.FRAGMENT_SHADER,
-      fragmentShaderSource,
-    );
+    var fragmentShader = buildShader(gl, gl.FRAGMENT_SHADER, fragmentShaderSource);
 
     //create program and attach shaders
     var program = (this.program = gl.createProgram());
@@ -1293,28 +1217,18 @@ var WrappedGL = (function () {
     //bind the attribute locations that have been specified in attributeLocations
     if (requestedAttributeLocations !== undefined) {
       for (var attributeName in requestedAttributeLocations) {
-        gl.bindAttribLocation(
-          program,
-          requestedAttributeLocations[attributeName],
-          attributeName,
-        );
+        gl.bindAttribLocation(program, requestedAttributeLocations[attributeName], attributeName);
       }
     }
     gl.linkProgram(program);
 
     //construct this.attributeLocations (maps attribute names to locations)
     this.attributeLocations = {};
-    var numberOfAttributes = gl.getProgramParameter(
-      program,
-      gl.ACTIVE_ATTRIBUTES,
-    );
+    var numberOfAttributes = gl.getProgramParameter(program, gl.ACTIVE_ATTRIBUTES);
     for (var i = 0; i < numberOfAttributes; ++i) {
       var activeAttrib = gl.getActiveAttrib(program, i);
       var attributeName = activeAttrib.name;
-      this.attributeLocations[attributeName] = gl.getAttribLocation(
-        program,
-        attributeName,
-      );
+      this.attributeLocations[attributeName] = gl.getAttribLocation(program, attributeName);
     }
 
     //cache uniform locations
@@ -1456,9 +1370,7 @@ var WrappedGL = (function () {
 
     if (
       this.instancedExt &&
-      this.changedParameters.hasOwnProperty(
-        "attributeDivisor" + index.toString(),
-      )
+      this.changedParameters.hasOwnProperty("attributeDivisor" + index.toString())
     ) {
       //we need to have divisor information for any attribute location that has a bound buffer
       this.setParameter("attributeDivisor" + index.toString(), [0]);
@@ -1498,12 +1410,7 @@ var WrappedGL = (function () {
     return this;
   };
 
-  DrawState.prototype.blendFuncSeparate = function (
-    srcRGB,
-    dstRGB,
-    srcAlpha,
-    dstAlpha,
-  ) {
+  DrawState.prototype.blendFuncSeparate = function (srcRGB, dstRGB, srcAlpha, dstAlpha) {
     this.setParameter("blendFunc", [srcRGB, dstRGB, srcAlpha, dstAlpha]);
     return this;
   };
@@ -1538,12 +1445,7 @@ var WrappedGL = (function () {
     return this;
   };
 
-  DrawState.prototype.uniformTexture = function (
-    uniformName,
-    unit,
-    target,
-    texture,
-  ) {
+  DrawState.prototype.uniformTexture = function (uniformName, unit, target, texture) {
     this.uniform1i(uniformName, unit);
     this.bindTexture(unit, target, texture);
 
@@ -1610,11 +1512,7 @@ var WrappedGL = (function () {
     return this;
   };
 
-  DrawState.prototype.uniformMatrix2fv = function (
-    uniformName,
-    transpose,
-    matrix,
-  ) {
+  DrawState.prototype.uniformMatrix2fv = function (uniformName, transpose, matrix) {
     this.uniforms[uniformName] = {
       type: "matrix2fv",
       value: [transpose, matrix],
@@ -1622,11 +1520,7 @@ var WrappedGL = (function () {
     return this;
   };
 
-  DrawState.prototype.uniformMatrix3fv = function (
-    uniformName,
-    transpose,
-    matrix,
-  ) {
+  DrawState.prototype.uniformMatrix3fv = function (uniformName, transpose, matrix) {
     this.uniforms[uniformName] = {
       type: "matrix3fv",
       value: [transpose, matrix],
@@ -1634,11 +1528,7 @@ var WrappedGL = (function () {
     return this;
   };
 
-  DrawState.prototype.uniformMatrix4fv = function (
-    uniformName,
-    transpose,
-    matrix,
-  ) {
+  DrawState.prototype.uniformMatrix4fv = function (uniformName, transpose, matrix) {
     this.uniforms[uniformName] = {
       type: "matrix4fv",
       value: [transpose, matrix],

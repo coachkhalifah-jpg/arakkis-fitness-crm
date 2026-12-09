@@ -23,16 +23,15 @@ export function RevealText({
   const ref = useRef<HTMLElement | null>(null);
   useScrollReveal(ref, { start, stagger });
 
-  const content =
-    lines?.map((line, i) => (
-      <span key={i} className="reveal-mask">
-        <span className={`reveal-line ${lineClassName}`}>{line}</span>
-      </span>
-    )) ?? (
-      <span className="reveal-mask">
-        <span className={`reveal-line ${lineClassName}`}>{children}</span>
-      </span>
-    );
+  const content = lines?.map((line, i) => (
+    <span key={i} className="reveal-mask">
+      <span className={`reveal-line ${lineClassName}`}>{line}</span>
+    </span>
+  )) ?? (
+    <span className="reveal-mask">
+      <span className={`reveal-line ${lineClassName}`}>{children}</span>
+    </span>
+  );
 
   return (
     <Tag ref={ref as never} className={className}>
@@ -94,9 +93,7 @@ export function SectionLabel({
       {trailing ? (
         <p
           className={`text-[0.85rem] font-semibold uppercase tracking-[0.14em] ${
-            tone === "orange" || tone === "cream"
-              ? "text-cream/70"
-              : "text-muted"
+            tone === "orange" || tone === "cream" ? "text-cream/70" : "text-muted"
           }`}
         >
           {trailing}

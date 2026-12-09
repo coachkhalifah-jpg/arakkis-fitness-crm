@@ -26,11 +26,7 @@ export function Purpose() {
 
           <div className="codegrid-about__row codegrid-about__row--copy">
             <div className="codegrid-about__col codegrid-about__col--copy">
-              <CodegridSlide
-                as="p"
-                className="codegrid-about__copy"
-                start="top 88%"
-              >
+              <CodegridSlide as="p" className="codegrid-about__copy" start="top 88%">
                 {club.purpose.copy}
               </CodegridSlide>
             </div>

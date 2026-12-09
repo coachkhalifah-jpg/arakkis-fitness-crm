@@ -3,6 +3,8 @@
 @theme {
   --font-sans: "Switzer", system-ui, sans-serif;
   --font-display: "Anton", "Switzer", system-ui, sans-serif;
+  /* Longer chapter / program titles — editorial contrast to Anton */
+  --font-editorial: "Satoshi", "Switzer", system-ui, sans-serif;
 
   --color-cream: #f3ede3;
   --color-cream-deep: #e8e0d4;
@@ -58,6 +60,10 @@
 .font-display {
   font-family: var(--font-display);
   font-weight: 400;
+}
+
+.font-editorial {
+  font-family: var(--font-editorial);
 }
 
 .reveal-mask {
@@ -116,7 +122,11 @@
 /* Pinned culture chapter — first line (03 / Our culture) stays put */
 .codegrid-about--culture-pin {
   position: relative;
-  min-height: calc(100svh - 3.5rem);
+  /* Fixed stage height — must not grow with SplitText or pin-spacer explodes
+     and throws off Programs / Challenge ScrollTriggers. */
+  height: calc(100svh - 5.25rem);
+  min-height: calc(100svh - 5.25rem);
+  max-height: calc(100svh - 5.25rem);
   overflow: hidden;
   padding-top: 0;
   padding-bottom: 0;
@@ -125,8 +135,9 @@
 .culture-stage {
   display: flex;
   flex-direction: column;
-  min-height: calc(100svh - 3.5rem);
-  padding-top: 1rem;
+  height: 100%;
+  min-height: 0;
+  padding-top: 1.25rem;
   padding-bottom: 1.5rem;
 }
 
@@ -155,6 +166,16 @@
   flex: 1;
   min-height: 0;
   overflow: hidden;
+  /* Top-anchored stack — build downward under the first line */
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: stretch;
+}
+
+.culture-stack-rows {
+  margin-top: 0;
+  padding-bottom: 0.5rem;
 }
 
 .codegrid-about__container {
@@ -240,18 +261,128 @@
   color: rgba(243, 237, 227, 0.8);
 }
 
-.codegrid-about__display--challenge {
-  font-size: clamp(1.85rem, 7.5vw, 3rem);
+/* —— Section 04 / The Challenge — intimate (Quiet) locked —— */
+.challenge-shell {
+  width: 100%;
+  max-width: 72rem;
+  margin-inline: auto;
+  padding-top: var(--spacing-section);
+  padding-bottom: clamp(2.5rem, 6vw, 3.5rem);
+}
+
+.challenge-intimate {
+  height: auto;
+  padding-bottom: 0;
+}
+
+.challenge-board {
+  margin-top: clamp(1.75rem, 4vw, 2.75rem);
+}
+
+.challenge-board__headline {
+  display: flex;
+  flex-direction: column;
+}
+
+.challenge-board__copy {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.challenge-board__copy > * {
+  margin: 0;
+}
+
+.challenge-board--intimate {
+  max-width: 38rem;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.challenge-board--intimate .challenge-board__headline {
+  align-items: center;
+  gap: 0.15rem;
+}
+
+.challenge-board--intimate .challenge-board__copy {
+  margin-top: 1.75rem;
+  gap: 1.15rem;
+  align-items: center;
+}
+
+.challenge-intimate .codegrid-about__display--challenge {
+  font-size: clamp(1.45rem, 4.2vw, 2.1rem);
   font-family: var(--font-sans);
   font-weight: 600;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.025em;
+  text-align: center;
+  text-transform: none;
   white-space: normal;
+  line-height: 1.15;
+}
+
+.challenge-intimate .codegrid-about__copy--challenge {
+  max-width: 32ch;
+  margin-inline: auto;
+  text-align: center;
+  font-size: clamp(0.88rem, 2.4vw, 1rem);
+  line-height: 1.4;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  opacity: 0.72;
+}
+
+.challenge-intimate .challenge-culmination {
+  margin-top: 2rem;
+  padding: 1.5rem 0 0;
+  justify-content: center;
+}
+
+.challenge-intimate .challenge-culmination__inner {
+  align-items: center;
+}
+
+/* Closing line + Resilience — one composition, near-zero gap */
+.challenge-culmination {
+  position: relative;
+  width: 100%;
+  min-height: 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  background: var(--color-ink);
+  overflow: hidden;
+}
+
+.challenge-culmination__inner {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 0;
+}
+
+.challenge-culmination__closing {
+  margin: 0;
+  max-width: 36ch;
+}
+
+.challenge-culmination__closing--center {
+  margin-inline: auto;
+  text-align: center;
 }
 
 .codegrid-about__display--resilience {
-  font-size: clamp(3.5rem, 16vw, 8rem);
   color: var(--color-orange);
+  margin: 0;
+  line-height: 0.9;
+}
+
+.challenge-intimate .challenge-culmination .codegrid-about__display--resilience {
   text-align: center;
+  font-size: clamp(3.75rem, 16vw, 7.5rem);
 }
 
 .codegrid-about__display .line-mask,
@@ -284,7 +415,7 @@
   }
 }
 
-/* Coach — stacked Anton names + portrait sharing one band */
+/* Coach — editorial name + portrait cluster (not full-bleed space-between) */
 .codegrid-coach {
   position: relative;
   width: 100%;
@@ -302,19 +433,31 @@
 
 .codegrid-coach__band {
   display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 1rem 1.25rem;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: clamp(1rem, 2.8vw, 1.85rem);
+  width: fit-content;
+  max-width: 100%;
+}
+
+.codegrid-coach__band:not(.codegrid-coach__band--with-portrait) {
   width: 100%;
 }
 
-.codegrid-coach__band:not(:has(.codegrid-coach__portrait)) .codegrid-coach__title {
+.codegrid-coach__band:not(.codegrid-coach__band--with-portrait) .codegrid-coach__title {
   font-size: clamp(3.1rem, 13vw, 6.5rem);
+}
+
+/* One shared scale: two Anton lines ≈ portrait height; tops lock */
+.codegrid-coach__band--with-portrait {
+  --coach-name-size: clamp(3.15rem, 12vw, 6.35rem);
+  --coach-name-leading: 0.88;
+  --coach-name-stack: calc(var(--coach-name-size) * var(--coach-name-leading) * 2);
 }
 
 .codegrid-coach__names {
   display: flex;
-  flex: 1 1 auto;
+  flex: 0 1 auto;
   flex-direction: column;
   align-items: flex-start;
   min-width: 0;
@@ -325,13 +468,17 @@
   width: auto;
   max-width: 100%;
   font-family: var(--font-display);
-  /* Sized so Khalifah. + portrait share one mobile line */
-  font-size: clamp(2.6rem, 11.5vw, 5.25rem);
+  font-size: clamp(2.85rem, 12vw, 5.75rem);
   font-weight: 400;
-  line-height: 0.9;
+  line-height: 0.88;
   letter-spacing: 0.01em;
   text-transform: uppercase;
   text-align: left;
+}
+
+.codegrid-coach__band--with-portrait .codegrid-coach__title {
+  font-size: var(--coach-name-size);
+  line-height: var(--coach-name-leading);
 }
 
 .codegrid-coach__copy {
@@ -353,13 +500,116 @@
   opacity: 0.55;
 }
 
+/* Portrait height locks to the two-line name stack (3:4 plate) */
 .codegrid-coach__portrait {
-  display: flex;
+  position: relative;
   flex: 0 0 auto;
-  align-items: center;
-  justify-content: center;
-  width: clamp(6.5rem, 28vw, 10.5rem);
-  aspect-ratio: 3 / 4;
+  width: calc(var(--coach-name-stack) * 0.75);
+  height: var(--coach-name-stack);
+  margin: 0;
   background: var(--color-cream-deep);
-  text-align: center;
+  overflow: hidden;
+}
+
+.codegrid-coach__portrait img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 12%;
+}
+
+/* —— Section 06 / Our seasons — compact editorial journey —— */
+.seasons-editorial__frame {
+  width: 100%;
+  max-width: 36rem;
+  margin-inline: auto;
+  padding-top: clamp(1.5rem, 4vw, 2.5rem);
+}
+
+.seasons-editorial__headline {
+  margin: 1.75rem 0 0;
+  font-family: var(--font-editorial);
+  font-size: clamp(2.5rem, 11vw, 3.75rem);
+  font-weight: 600;
+  line-height: 0.92;
+  letter-spacing: -0.035em;
+  text-transform: uppercase;
+  color: var(--color-ink);
+}
+
+.seasons-progression {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.5rem;
+  width: min(100%, 16rem);
+  height: 2.25rem;
+  margin: 1.75rem 0 0;
+}
+
+.seasons-progression__rail {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0.35rem;
+  height: 1px;
+  background: var(--color-line);
+}
+
+.seasons-progression__mark {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 0.4rem;
+  min-height: 0.55rem;
+  background: var(--color-ink);
+}
+
+.seasons-editorial__body {
+  margin: 1.75rem 0 0;
+  max-width: 40ch;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  font-weight: 400;
+  line-height: 1.55;
+  color: var(--color-muted);
+}
+
+.seasons-editorial__body p {
+  margin: 0;
+}
+
+.seasons-editorial__signature {
+  margin: 3rem 0 0;
+  max-width: 22rem;
+  font-family: var(--font-sans);
+  font-size: clamp(0.95rem, 2.8vw, 1.15rem);
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  color: rgba(10, 10, 10, 0.45);
+}
+
+.seasons-editorial__signature-line {
+  display: block;
+}
+
+@media (min-width: 768px) {
+  .seasons-editorial__frame {
+    max-width: 40rem;
+  }
+
+  .seasons-progression {
+    width: min(100%, 18rem);
+  }
+
+  .seasons-editorial__body {
+    max-width: 42ch;
+  }
 }

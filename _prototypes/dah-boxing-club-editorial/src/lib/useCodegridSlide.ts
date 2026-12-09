@@ -1,4 +1,4 @@
-import { useEffect, type RefObject } from "react";
+import { useLayoutEffect, type RefObject } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText";
@@ -28,10 +28,7 @@ type Options = {
  * Boutique Codegrid SplitText slide mask (`animated-copy.js` / LB-SLIDE).
  * Default: play-once on enter. Pass `scrub` (+ optional `pin`) for pull-up stacks.
  */
-export function useCodegridSlide(
-  ref: RefObject<HTMLElement | null>,
-  options: Options = {},
-) {
+export function useCodegridSlide(ref: RefObject<HTMLElement | null>, options: Options = {}) {
   const {
     split = "lines",
     start = "top 88%",
@@ -43,13 +40,12 @@ export function useCodegridSlide(
     pin = false,
   } = options;
 
-  useEffect(() => {
+  // Layout effect so SplitText/pin DOM is restored before React unmounts.
+  useLayoutEffect(() => {
     const el = ref.current;
     if (!el) return;
 
-    const reduceMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     if (reduceMotion) return;
 
@@ -58,11 +54,18 @@ export function useCodegridSlide(
     let tween: gsap.core.Tween | undefined;
     let cancelled = false;
 
+    const teardown = () => {
+      trigger?.kill(true);
+      tween?.kill();
+      splitInstance?.revert();
+      trigger = undefined;
+      tween = undefined;
+      splitInstance = undefined;
+    };
+
     const run = () => {
       if (cancelled) return;
-      splitInstance?.revert();
-      trigger?.kill();
-      tween?.kill();
+      teardown();
 
       splitInstance = SplitText.create(el, {
         type: split,
@@ -75,11 +78,9 @@ export function useCodegridSlide(
           gsap.set(targets, { yPercent: 100 });
 
           if (scrub) {
-            const pinTarget =
-              (el.closest(".codegrid-about__row") as HTMLElement | null) || el;
+            const pinTarget = (el.closest(".codegrid-about__row") as HTMLElement | null) || el;
             const usePin = Boolean(pin);
-            const pinEnd =
-              typeof pin === "string" ? pin : pin ? "+=64" : end;
+            const pinEnd = typeof pin === "string" ? pin : pin ? "+=64" : end;
 
             // Scroll-tied pull; optional short pin = mini sticky.
             // Keep pin distances in small px values — % pins stacked and skipped 04.
@@ -128,7 +129,6 @@ export function useCodegridSlide(
 
     const boot = () => {
       run();
-      requestAnimationFrame(() => ScrollTrigger.refresh());
     };
 
     const fontsReady = document.fonts?.ready;
@@ -138,14 +138,22 @@ export function useCodegridSlide(
       boot();
     }
 
-    window.addEventListener("resize", boot);
+    // Invalidate geometry only — full rebuild on resize fought Culture's pin
+    // and made Challenge scrub / neighboring slides snap or skip.
+    let resizeTimer = 0;
+    const onResize = () => {
+      window.clearTimeout(resizeTimer);
+      resizeTimer = window.setTimeout(() => {
+        if (!cancelled) ScrollTrigger.refresh();
+      }, 150);
+    };
+    window.addEventListener("resize", onResize);
 
     return () => {
       cancelled = true;
-      window.removeEventListener("resize", boot);
-      trigger?.kill();
-      tween?.kill();
-      splitInstance?.revert();
+      window.clearTimeout(resizeTimer);
+      window.removeEventListener("resize", onResize);
+      teardown();
     };
   }, [ref, split, start, end, duration, stagger, delay, scrub, pin]);
 }

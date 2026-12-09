@@ -10,8 +10,7 @@ const teamMembers = [
     name: "Ren Nakamura",
     img: "/team-cards/team-member-1.jpg",
     alt: "Ren Nakamura",
-    description:
-      "Art director with a sharp eye and sharper instincts. Sees the grid others miss.",
+    description: "Art director with a sharp eye and sharper instincts. Sees the grid others miss.",
   },
   {
     id: "card-2",
@@ -26,16 +25,14 @@ const teamMembers = [
     name: "Cleo Marsh",
     img: "/team-cards/team-member-3.jpg",
     alt: "Cleo Marsh",
-    description:
-      "Visual storyteller obsessed with texture, light, and the space between both.",
+    description: "Visual storyteller obsessed with texture, light, and the space between both.",
   },
   {
     id: "card-4",
     name: "Yori Tanaka",
     img: "/team-cards/team-member-4.jpg",
     alt: "Yori Tanaka",
-    description:
-      "Motion designer who treats every frame like it is the only one that matters.",
+    description: "Motion designer who treats every frame like it is the only one that matters.",
   },
   {
     id: "card-5",
@@ -124,8 +121,7 @@ const transforms = [
 ];
 
 function initTeamCards(mountEl) {
-  const { desktopSection, stickyHeader, desktopCards, mobileSection } =
-    buildTeam();
+  const { desktopSection, stickyHeader, desktopCards, mobileSection } = buildTeam();
 
   // mount sections (css controls visibility)
   mountEl.appendChild(desktopSection);
@@ -158,8 +154,7 @@ function initTeamCards(mountEl) {
       const standardViewportWidth = 1920;
       const standardTravelPixels = Math.abs((-650 / 100) * cardWidth);
       const viewportScale = viewportWidth / standardViewportWidth;
-      const requiredTravelPixels =
-        standardTravelPixels * 1.25 * Math.max(1, viewportScale);
+      const requiredTravelPixels = standardTravelPixels * 1.25 * Math.max(1, viewportScale);
 
       cardStartX = 25;
       cardEndX = -(requiredTravelPixels / cardWidth) * 100;
@@ -187,20 +182,12 @@ function initTeamCards(mountEl) {
             const yPos = transforms[index][0];
             const rotations = transforms[index][1];
 
-            const cardX = gsap.utils.interpolate(
-              cardStartX,
-              cardEndX,
-              cardProgress,
-            );
+            const cardX = gsap.utils.interpolate(cardStartX, cardEndX, cardProgress);
 
             const yProgress = cardProgress * 3;
             const yIndex = Math.min(Math.floor(yProgress), yPos.length - 2);
             const yInterpolation = yProgress - yIndex;
-            const cardY = gsap.utils.interpolate(
-              yPos[yIndex],
-              yPos[yIndex + 1],
-              yInterpolation,
-            );
+            const cardY = gsap.utils.interpolate(yPos[yIndex], yPos[yIndex + 1], yInterpolation);
             const cardRotation = gsap.utils.interpolate(
               rotations[yIndex],
               rotations[yIndex + 1],

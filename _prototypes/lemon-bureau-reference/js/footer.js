@@ -159,10 +159,8 @@ const CFG = {
     if (CFG.particleCountMode === "fixed") {
       desired = Math.max(1, CFG.targetParticles | 0);
     } else {
-      const { gridResolutionX, gridResolutionY, gridResolutionZ } =
-        computeFluidMasterResolutions();
-      const totalGridCells =
-        gridResolutionX * gridResolutionY * gridResolutionZ;
+      const { gridResolutionX, gridResolutionY, gridResolutionZ } = computeFluidMasterResolutions();
+      const totalGridCells = gridResolutionX * gridResolutionY * gridResolutionZ;
       desired = computeDesiredParticleCount(totalGridCells);
     }
 
@@ -177,8 +175,7 @@ const CFG = {
     const GRID_WIDTH = CFG.gridWidth;
     const GRID_HEIGHT = CFG.gridHeight;
     const GRID_DEPTH = CFG.gridDepth;
-    const gridCells =
-      GRID_WIDTH * GRID_HEIGHT * GRID_DEPTH * CFG.gridCellDensity;
+    const gridCells = GRID_WIDTH * GRID_HEIGHT * GRID_DEPTH * CFG.gridCellDensity;
 
     // assuming x:y:z ratio of 2:1:1 (fluid-master)
     const gridResolutionY = Math.ceil(Math.pow(gridCells / 2, 1.0 / 3.0));
@@ -197,9 +194,7 @@ const CFG = {
 
   function aabbVolume(min, max) {
     return (
-      Math.max(0, max[0] - min[0]) *
-      Math.max(0, max[1] - min[1]) *
-      Math.max(0, max[2] - min[2])
+      Math.max(0, max[0] - min[0]) * Math.max(0, max[1] - min[1]) * Math.max(0, max[2] - min[2])
     );
   }
 
@@ -214,11 +209,7 @@ const CFG = {
   function computeDesiredParticleCount(totalGridCells) {
     const totalVolume = CFG.gridWidth * CFG.gridHeight * CFG.gridDepth;
     const fillVolume = aabbVolume(CFG.spawnAabbMin, CFG.spawnAabbMax);
-    const fractionFilled = clamp(
-      fillVolume / Math.max(1e-6, totalVolume),
-      0,
-      1,
-    );
+    const fractionFilled = clamp(fillVolume / Math.max(1e-6, totalVolume), 0, 1);
     return Math.floor(fractionFilled * totalGridCells * CFG.particlesPerCell);
   }
 
@@ -313,11 +304,7 @@ const CFG = {
         GRID_DEPTH,
       } = computeFluidMasterResolutions();
       const gridSize = [GRID_WIDTH, GRID_HEIGHT, GRID_DEPTH];
-      const gridResolution = [
-        gridResolutionX,
-        gridResolutionY,
-        gridResolutionZ,
-      ];
+      const gridResolution = [gridResolutionX, gridResolutionY, gridResolutionZ];
 
       const particlePositions = buildInitialParticlePositions();
       simulator.reset(
@@ -363,12 +350,7 @@ const CFG = {
     const strength = clamp(CFG.separationStrength, 0, 1);
     const iters = Math.max(1, CFG.separationIters | 0);
 
-    if (
-      !sepIndices ||
-      sepCellSize !== minDist ||
-      !sepCounts ||
-      !sepOffsets
-    ) {
+    if (!sepIndices || sepCellSize !== minDist || !sepCounts || !sepOffsets) {
       initSeparationBuffers();
     }
 
@@ -480,18 +462,10 @@ const CFG = {
                 const pushY = dy * overlap * 0.5 * strength;
 
                 positionPixels[i4] = clamp(ix + pushX, clampMinX, clampMaxX);
-                positionPixels[i4 + 1] = clamp(
-                  iy + pushY,
-                  clampMinY,
-                  clampMaxY,
-                );
+                positionPixels[i4 + 1] = clamp(iy + pushY, clampMinY, clampMaxY);
 
                 positionPixels[j4] = clamp(jx - pushX, clampMinX, clampMaxX);
-                positionPixels[j4 + 1] = clamp(
-                  jy - pushY,
-                  clampMinY,
-                  clampMaxY,
-                );
+                positionPixels[j4 + 1] = clamp(jy - pushY, clampMinY, clampMaxY);
               }
             }
           }
@@ -501,21 +475,14 @@ const CFG = {
   }
 
   function uploadCorrectedPositionsToGPU() {
-    if (
-      !uploadPositionsData ||
-      uploadPositionsData.length !== positionPixels.length
-    ) {
+    if (!uploadPositionsData || uploadPositionsData.length !== positionPixels.length) {
       uploadPositionsData = new Float32Array(positionPixels.length);
     }
     uploadPositionsData.set(positionPixels);
 
     // Clamp padding particles too (avoid NaNs / out-of-bounds).
     for (let i = N; i < particlesWidth * particlesHeight; i++) {
-      uploadPositionsData[i * 4] = clamp(
-        uploadPositionsData[i * 4],
-        0.01,
-        CFG.gridWidth - 0.01,
-      );
+      uploadPositionsData[i * 4] = clamp(uploadPositionsData[i * 4], 0.01, CFG.gridWidth - 0.01);
       uploadPositionsData[i * 4 + 1] = clamp(
         uploadPositionsData[i * 4 + 1],
         0.01,
@@ -554,8 +521,7 @@ const CFG = {
       const vy = (y - lastPosY[i]) / Math.max(1e-6, dt);
       const speed = Math.sqrt(vx * vx + vy * vy);
 
-      rotVArr[i] +=
-        Math.min(0.08, speed * 0.00008) * (Math.random() < 0.5 ? 1 : -1);
+      rotVArr[i] += Math.min(0.08, speed * 0.00008) * (Math.random() < 0.5 ? 1 : -1);
       rotVArr[i] *= 0.985;
       rotArr[i] += rotVArr[i] * dt * 60;
 
@@ -599,12 +565,7 @@ const CFG = {
       if (s === 0) {
         ctx.fill(trianglePath);
       } else if (s === 1) {
-        ctx.fillRect(
-          -halfParticleSize,
-          -halfParticleSize,
-          particleSize,
-          particleSize,
-        );
+        ctx.fillRect(-halfParticleSize, -halfParticleSize, particleSize, particleSize);
       } else {
         ctx.fill(circlePath);
       }
@@ -660,12 +621,8 @@ const CFG = {
       let vxW = 0;
       let vyW = 0;
       if (applyMouse) {
-        vxW =
-          (((dmx * CFG.mouseVelGain) / Math.max(1, CW)) * CFG.gridWidth) /
-          Math.max(1e-6, dt);
-        vyW =
-          (((-dmy * CFG.mouseVelGain) / Math.max(1, CH)) * CFG.gridHeight) /
-          Math.max(1e-6, dt);
+        vxW = (((dmx * CFG.mouseVelGain) / Math.max(1, CW)) * CFG.gridWidth) / Math.max(1e-6, dt);
+        vyW = (((-dmy * CFG.mouseVelGain) / Math.max(1, CH)) * CFG.gridHeight) / Math.max(1e-6, dt);
 
         // Smooth + clamp
         const s = clamp(CFG.mouseSmoothing, 0, 0.98);
@@ -693,12 +650,7 @@ const CFG = {
       mouseRayOrigin[1] = simMy;
       mouseRayOrigin[2] = -1000;
 
-      simulator.simulate(
-        dt,
-        mouseVelocity,
-        mouseRayOrigin,
-        mouseRayDirection,
-      );
+      simulator.simulate(dt, mouseVelocity, mouseRayOrigin, mouseRayDirection);
       readBackPositions();
       enforceSeparation();
       uploadCorrectedPositionsToGPU();

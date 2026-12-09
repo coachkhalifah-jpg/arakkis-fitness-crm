@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useLayoutEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText";
@@ -7,42 +7,46 @@ import { club } from "../data/club";
 gsap.registerPlugin(ScrollTrigger, SplitText);
 
 /**
- * Section 03 — “03 / Our culture” is the first line of the chapter: always
- * visible at the top of the pinned stage. Display/copy lines scrub in below it;
- * only those rows translate, so the header never leaves the section top.
+ * Section 03 — top-docked pin under the nav.
+ * Keep pin distance compact (≈1 viewport) so Programs / Challenge
+ * ScrollTriggers stay stable. Stack builds downward under the header.
  */
 const STACK = club.culture.stack;
 
-const NAV_OFFSET = "3.5rem";
+/** Nav h-14 + air — px only (rem in ST start can mis-pin). */
+const navOffsetPx = () => Math.round(3.5 * 16 + 28);
 
 export function Culture() {
   const sectionRef = useRef<HTMLElement | null>(null);
   const rowsRef = useRef<HTMLDivElement | null>(null);
+  const windowRef = useRef<HTMLDivElement | null>(null);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const section = sectionRef.current;
     const rows = rowsRef.current;
+    const stackWindow = windowRef.current;
     if (!section || !rows) return;
 
-    const reduceMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduceMotion) return;
 
     let cancelled = false;
     let tl: gsap.core.Timeline | undefined;
     const splits: InstanceType<typeof SplitText>[] = [];
 
-    const build = () => {
-      if (cancelled) return;
-      tl?.scrollTrigger?.kill();
+    const teardown = () => {
+      tl?.scrollTrigger?.kill(true);
       tl?.kill();
+      tl = undefined;
       splits.splice(0).forEach((s) => s.revert());
       gsap.set(rows, { clearProps: "transform" });
+    };
 
-      const units = Array.from(
-        rows.querySelectorAll<HTMLElement>("[data-culture-unit]"),
-      );
+    const build = () => {
+      if (cancelled) return;
+      teardown();
+
+      const units = Array.from(rows.querySelectorAll<HTMLElement>("[data-culture-unit]"));
       const lineTargets: Element[] = [];
 
       units.forEach((unit) => {
@@ -53,24 +57,26 @@ export function Culture() {
           linesClass: "line",
         });
         splits.push(split);
-        gsap.set(split.lines, { yPercent: 115 });
+        gsap.set(split.lines, { yPercent: 110 });
         lineTargets.push(...split.lines);
       });
 
+      // Compact pin — same ballpark as pre-regression (1vh). Content-based
+      // distances inflated ST layout and broke Programs / Challenge reveals.
       const pinDistance = () => Math.round(window.innerHeight);
 
       tl = gsap.timeline({
         defaults: { ease: "none" },
         scrollTrigger: {
           trigger: section,
-          start: `top ${NAV_OFFSET}`,
+          start: () => `top ${navOffsetPx()}px`,
           end: () => `+=${pinDistance()}`,
           pin: true,
           pinSpacing: true,
           scrub: 0.45,
           anticipatePin: 1,
           invalidateOnRefresh: true,
-          id: "culture-pin-scrub",
+          id: "culture-pin-scrub-top",
         },
       });
 
@@ -87,8 +93,10 @@ export function Culture() {
         );
       });
 
-      const overflow = () =>
-        Math.max(0, rows.scrollHeight - window.innerHeight * 0.62);
+      const overflow = () => {
+        const windowH = stackWindow?.clientHeight || Math.round(window.innerHeight * 0.62);
+        return Math.max(0, rows.scrollHeight - windowH);
+      };
       tl.to(
         rows,
         {
@@ -97,13 +105,14 @@ export function Culture() {
         },
         0.72,
       );
-
-      ScrollTrigger.refresh();
     };
 
     const boot = () => {
       build();
-      requestAnimationFrame(() => ScrollTrigger.refresh());
+      // Single deferred refresh — avoid refresh storms that snap other tweens
+      requestAnimationFrame(() => {
+        if (!cancelled) ScrollTrigger.refresh();
+      });
     };
 
     const fontsReady = document.fonts?.ready;
@@ -113,15 +122,21 @@ export function Culture() {
       boot();
     }
 
-    window.addEventListener("resize", boot);
+    // Refresh only — do not rebuild SplitText / kill neighboring triggers
+    let resizeTimer = 0;
+    const onResize = () => {
+      window.clearTimeout(resizeTimer);
+      resizeTimer = window.setTimeout(() => {
+        if (!cancelled) ScrollTrigger.refresh();
+      }, 150);
+    };
+    window.addEventListener("resize", onResize);
 
     return () => {
       cancelled = true;
-      window.removeEventListener("resize", boot);
-      tl?.scrollTrigger?.kill();
-      tl?.kill();
-      splits.forEach((s) => s.revert());
-      gsap.set(rows, { clearProps: "transform" });
+      window.clearTimeout(resizeTimer);
+      window.removeEventListener("resize", onResize);
+      teardown();
     };
   }, []);
 
@@ -133,7 +148,6 @@ export function Culture() {
       aria-label="Our culture"
     >
       <div className="culture-stage px-[var(--spacing-gutter)]">
-        {/* First line of the chapter — not scrubbed, not translated */}
         <p className="culture-first-line" aria-hidden={false}>
           <span className="culture-first-line__index">03</span>
           <span className="culture-first-line__rule" aria-hidden>
@@ -142,15 +156,14 @@ export function Culture() {
           <span className="culture-first-line__title">Our culture</span>
         </p>
 
-        <div className="culture-stack-window">
+        <div ref={windowRef} className="culture-stack-window">
           <div
             ref={rowsRef}
-            className="codegrid-about__rows will-change-transform"
+            className="codegrid-about__rows culture-stack-rows will-change-transform"
           >
             {STACK.map((item) => {
               const emphasize = "emphasize" in item && item.emphasize;
-              const isLongDisplay =
-                item.kind === "display" && item.text.length > 10 && !emphasize;
+              const isLongDisplay = item.kind === "display" && item.text.length > 10 && !emphasize;
 
               return (
                 <div

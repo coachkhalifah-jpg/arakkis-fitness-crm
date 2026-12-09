@@ -8,7 +8,7 @@ export type CoachContent = {
   nameLines: [string, string];
   role: string;
   tagline: string;
-  biography: string;
+  biography: string[];
   qualifications: string[];
   methodology: string;
   beginnerReassurance: string;
@@ -22,15 +22,16 @@ export const coach: CoachContent = {
   nameLines: ["Coach", "Khalifah."],
   role: "Boxing coach & personal trainer",
   tagline: "Meeting you where you are. Challenging you to go further.",
-  biography:
-    "Coach Khalifah leads community boxing seasons with a focus on fundamentals, discipline, and respectful training culture. Sessions are coached so beginners and returning athletes can progress together.",
-  qualifications: [
-    "Community boxing program lead",
-    "Personal training background",
-    "Seasonal curriculum design for mixed experience levels",
+  biography: [
+    "Good coaching is more than telling you what to do. It's helping you understand how to do it, why it matters and how to get better at it.",
+    "With years of experience in personal training and group coaching, my approach is built around clear instruction, purposeful practice and progressive challenges.",
+    "I'll meet you where you are and challenge you to go further.",
   ],
+  qualifications: [],
   methodology:
     "Technique first, then applied drills, then conditioning — intensity scales to the room so everyone can train hard without being left behind.",
   beginnerReassurance:
-    "You do not need to arrive fit, experienced, or fearless. Showing up with respect is enough to begin.",
+    "You do not need to arrive fit, experienced, or fearless. Showing up with intent is enough to begin.",
+  portraitSrc: "/coach-portrait.jpg",
+  portraitAlt: "Coach Khalifah, boxing coach and personal trainer",
 };

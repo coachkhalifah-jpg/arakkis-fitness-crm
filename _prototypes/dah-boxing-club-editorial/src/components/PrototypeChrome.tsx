@@ -1,41 +1,36 @@
-type Variant = "single" | "multi";
+import type { ProgramCount } from "../data/programs";
 
 type Props = {
-  variant: Variant;
-  onVariant: (v: Variant) => void;
+  programCount: ProgramCount;
+  onProgramCount: (n: ProgramCount) => void;
 };
 
 /** Local design QA only — not part of the club page chrome. */
-export function PrototypeChrome({ variant, onVariant }: Props) {
+export function PrototypeChrome({ programCount, onProgramCount }: Props) {
   return (
     <div className="pointer-events-none fixed bottom-3 left-3 z-[80] max-w-[calc(100vw-1.5rem)]">
-      <div className="pointer-events-auto border border-ink/15 bg-cream/95 px-3 py-2 shadow-sm backdrop-blur-sm">
-        <p className="text-[0.6rem] font-semibold uppercase tracking-[0.16em] text-muted">
-          Prototype · programs
-        </p>
-        <div className="mt-1.5 flex gap-1">
-          <button
-            type="button"
-            className={`px-2.5 py-1 text-[0.7rem] font-semibold uppercase tracking-[0.1em] ${
-              variant === "single"
-                ? "bg-orange text-ink"
-                : "bg-transparent text-ink/55"
-            }`}
-            onClick={() => onVariant("single")}
-          >
-            1 program
-          </button>
-          <button
-            type="button"
-            className={`px-2.5 py-1 text-[0.7rem] font-semibold uppercase tracking-[0.1em] ${
-              variant === "multi"
-                ? "bg-orange text-ink"
-                : "bg-transparent text-ink/55"
-            }`}
-            onClick={() => onVariant("multi")}
-          >
-            Multi
-          </button>
+      <div
+        data-prototype-chrome
+        className="pointer-events-auto space-y-2 border border-ink/15 bg-cream/95 px-3 py-2 shadow-sm backdrop-blur-sm"
+      >
+        <div>
+          <p className="text-[0.6rem] font-semibold uppercase tracking-[0.16em] text-muted">
+            Prototype · programs
+          </p>
+          <div className="mt-1.5 flex gap-1">
+            {([1, 2, 3] as const).map((n) => (
+              <button
+                key={n}
+                type="button"
+                className={`px-2.5 py-1 text-[0.7rem] font-semibold uppercase tracking-[0.1em] ${
+                  programCount === n ? "bg-orange text-ink" : "bg-transparent text-ink/55"
+                }`}
+                onClick={() => onProgramCount(n)}
+              >
+                {n}
+              </button>
+            ))}
+          </div>
         </div>
       </div>
     </div>
