@@ -1,25 +1,30 @@
-# DAH Boxing Club — Editorial prototype
+# DAH Boxing Club — Editorial marketing app
 
-Isolated Vite + React + Tailwind + GSAP prototype. Does **not** touch production Arakkis `/`.
+Isolated Vite + React + Tailwind + GSAP marketing SPA for **coachkhalifah.com**. Does **not** change tip Arakkis `src/`.
+
+Soft-launch primary URL: `/clubs/dah` (temporary `/` and `/clubs` redirect here).
 
 ## Intent
 
-Implementation-ready club landing for design handoff (Revision V3 / Workstream A):
+Production soft-launch club landing from Editorial V3 DoR:
 
 - Editorial identity (**Anton** display + **Switzer** UI), cream / ink / orange
-- Configurable **1 / 2 / 3** programs (prototype chrome)
-- Challenge typography **A / B / C** + Resilience culmination
-- Data-driven menu + reusable `CoachCredibility`
+- One program at soft launch (**The Fight Within, Winter 2027**); multi-program data retained
+- Absolute CTAs into **arakkis.com**; honesty-gated registration until slug + legal clear
+- PrototypeChrome off in production (`VITE_PROTOTYPE_CHROME` for local QA only)
 
 ## Run
 
 ```bash
 cd _prototypes/dah-boxing-club-editorial
+cp .env.example .env.local   # optional local overrides
 npm install
 npm run dev
 ```
 
-→ `http://127.0.0.1:5176` (or next free port)
+→ `http://127.0.0.1:5176/clubs/dah`
+
+Deploy / DNS / soft→public procedure: Project store `docs/dah-soft-launch-deploy.md`.
 
 ## Section map
 
