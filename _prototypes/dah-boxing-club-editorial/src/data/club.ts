@@ -40,6 +40,8 @@ export type ClubContent = {
   challenge: {
     headlineLines: string[];
     body: string[];
+    /** Travels with the Resilience pin reveal */
+    culminationLead: string;
   };
   seasons: {
     /** Primary section promise — developmental journey, not calendar filler */
@@ -103,9 +105,11 @@ export const club: ClubContent = {
       "Nor should it be.",
       "But you don't have to be strong, fit or experienced to begin.",
       "We'll meet you where you are and challenge you to go a little further each week.",
-      "Keep showing up. Keep putting in the work.",
+      "Keep showing up.",
+      "Keep putting in the work.",
       "You'll develop more than strength and endurance.",
     ],
+    culminationLead: "You will develop",
   },
   seasons: {
     headlineLines: ["Something to", "work towards."],

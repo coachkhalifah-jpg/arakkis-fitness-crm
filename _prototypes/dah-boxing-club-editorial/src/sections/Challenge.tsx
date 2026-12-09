@@ -13,9 +13,7 @@ gsap.registerPlugin(ScrollTrigger, SplitText);
  * Centered, restrained headline; largest type reserved for Resilience.
  */
 export function Challenge() {
-  const { headlineLines, body } = club.challenge;
-  const leadBody = body.slice(0, -1);
-  const closingLine = body[body.length - 1] ?? "";
+  const { headlineLines, body, culminationLead } = club.challenge;
   const culminationRef = useRef<HTMLDivElement | null>(null);
   const resilienceRef = useRef<HTMLHeadingElement | null>(null);
 
@@ -137,7 +135,7 @@ export function Challenge() {
           </div>
 
           <div className="challenge-board__copy">
-            {leadBody.map((paragraph) => (
+            {body.map((paragraph) => (
               <CodegridSlide
                 key={paragraph}
                 as="p"
@@ -161,7 +159,7 @@ export function Challenge() {
               <p
                 className={`${bodyClass} challenge-culmination__closing challenge-culmination__closing--center`}
               >
-                {closingLine}
+                {culminationLead}
               </p>
               <h2
                 ref={resilienceRef}
