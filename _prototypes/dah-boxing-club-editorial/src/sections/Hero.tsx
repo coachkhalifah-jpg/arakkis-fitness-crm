@@ -45,10 +45,9 @@ export function Hero() {
 
     gsap.set(lines, { yPercent: 115 });
     gsap.set(introCopy, { opacity: 0, y: 10 });
-    // TRIAL nudge down — undo clip to 22%/78% (see styles.css .hero-art)
     gsap.set(imgWrap, {
       rotation: 28,
-      clipPath: "polygon(38% 36%, 62% 36%, 62% 92%, 38% 92%)",
+      clipPath: "polygon(38% 22%, 62% 22%, 62% 78%, 38% 78%)",
     });
     gsap.set(img, { scale: 2.05 });
 
@@ -108,8 +107,7 @@ export function Hero() {
           });
         }
 
-        // TRIAL: slab lowered (tt/tb 22→36, bb 78→92). Undo → 22 / 78.
-        const start = { tl: 38, tt: 36, tr: 62, tb: 36, br: 62, bb: 92, bl: 38, bbt: 92 };
+        const start = { tl: 38, tt: 22, tr: 62, tb: 22, br: 62, bb: 78, bl: 38, bbt: 78 };
         const end = { tl: 0, tt: 0, tr: 100, tb: 0, br: 100, bb: 100, bl: 0, bbt: 100 };
         const lerp = (a: number, b: number) => a + (b - a) * p;
 
@@ -181,7 +179,7 @@ export function Hero() {
             </span>
           </span>
           <span className="hero-title-b mt-1 block w-full overflow-hidden">
-            <span className="hero-line block font-[family-name:var(--font-display)] text-[clamp(4.75rem,24vw,8rem)] font-normal uppercase leading-[0.84] tracking-[0.01em] text-orange">
+            <span className="hero-line block font-[family-name:var(--font-display)] text-[clamp(4.75rem,24vw,8rem)] font-normal uppercase leading-[0.84] tracking-[0.01em] text-cream">
               Club.
             </span>
           </span>
