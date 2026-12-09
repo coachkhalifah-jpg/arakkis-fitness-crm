@@ -36,4 +36,6 @@ export const coach: CoachContent = {
     "Technique first, then applied drills, then conditioning — intensity scales to the room so everyone can train hard without being left behind.",
   beginnerReassurance:
     "You do not need to arrive fit, experienced, or fearless. Showing up with respect is enough to begin.",
+  portraitSrc: "/coach-portrait.jpg",
+  portraitAlt: "Coach Khalifah, boxing coach and personal trainer",
 };
