@@ -1,6 +1,8 @@
 /**
- * Program-specific commercial information + live registration destinations.
- * Pricing, dates, and policies are provisional until approved.
+ * Program-specific commercial information + registration destinations.
+ * Soft-launch resolves live absolute register URLs via `config/launch.ts` + env
+ * (`VITE_DAH_REGISTER_SLUG`, `VITE_PUBLIC_REGISTRATION_ENABLED`). Freeze
+ * `registerHref` values below are content stubs only — never ship as production CTAs.
  */
 
 export type TrainingStage = {
@@ -224,8 +226,9 @@ export const fightWithin: ProgramOffer = {
   ],
   seasonIncluded: seasonIncludedDefault,
   trainingMethod: trainingMethodDefault,
-  registerHref: "/register/the-fight-within-trial",
-  ctaLabel: "Book your free trial",
+  // Stub only — production href comes from env-gated launch resolver.
+  registerHref: "",
+  ctaLabel: "Check availability",
   pricingDisclaimer: "*Illustrative price and venue pending approval.",
 };
 
@@ -287,8 +290,8 @@ export const openFloor: ProgramOffer = {
     ...seasonIncludedDefault.slice(1),
   ],
   trainingMethod: trainingMethodDefault,
-  registerHref: "/register/open-floor-conditioning-trial",
-  ctaLabel: "Book your free trial",
+  registerHref: "",
+  ctaLabel: "Check availability",
   pricingDisclaimer: "*Illustrative price and venue pending approval.",
 };
 
@@ -350,8 +353,8 @@ export const footworkLab: ProgramOffer = {
     ...seasonIncludedDefault.slice(1),
   ],
   trainingMethod: trainingMethodDefault,
-  registerHref: "/register/footwork-lab-trial",
-  ctaLabel: "Book your free trial",
+  registerHref: "",
+  ctaLabel: "Check availability",
   pricingDisclaimer: "*Illustrative price and venue pending approval.",
 };
 

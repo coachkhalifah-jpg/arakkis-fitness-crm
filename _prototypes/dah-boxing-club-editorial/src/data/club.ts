@@ -1,7 +1,10 @@
 /**
  * Configurable club page content — organization / season / destinations.
- * Prototype values are provisional until Product/Legal approve.
+ * Soft-launch destinations come from env builders; contact stays gated until approved.
  */
+
+import { contactHref } from "../config/env";
+import { marketingPaths, tipEventsUrl, tipLegalUrl, tipManageBookingsUrl } from "../config/urls";
 
 export type Accent = "orange";
 
@@ -56,6 +59,8 @@ export type ClubContent = {
   };
 };
 
+const approvedContact = contactHref();
+
 export const club: ClubContent = {
   slug: "dah",
   shortName: "DAH",
@@ -68,15 +73,15 @@ export const club: ClubContent = {
   accent: "orange",
   campaignArtSrc: "/flyer-art.jpg",
   campaignArtAlt: "",
-  contactEmail: "coach@example.com",
-  contactHref: "mailto:coach@example.com",
-  legalHref: "/legal",
+  contactEmail: "",
+  contactHref: approvedContact,
+  legalHref: tipLegalUrl("participation-agreement"),
   explore: {
     coachProfileHref: "#coach",
-    allClubsHref: "/clubs",
-    upcomingClassesHref: "/events",
-    manageRegistrationHref: "/account",
-    contactHref: "mailto:coach@example.com",
+    allClubsHref: marketingPaths.clubsIndex,
+    upcomingClassesHref: tipEventsUrl(),
+    manageRegistrationHref: tipManageBookingsUrl(),
+    contactHref: approvedContact,
   },
   purpose: {
     lines: ["Learn To Box.", "Move Better.", "Grow Stronger."],
