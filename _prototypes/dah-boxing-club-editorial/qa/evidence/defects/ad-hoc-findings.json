@@ -1,0 +1,26 @@
+[
+  {
+    "name": "chromium",
+    "contactHref": "mailto:coach@example.com",
+    "overflow": {
+      "scrollWidth": 320,
+      "clientWidth": 320
+    },
+    "cultureOverflow": {
+      "scrollWidth": 320,
+      "clientWidth": 320
+    }
+  },
+  {
+    "name": "mobile",
+    "contactHref": "mailto:coach@example.com",
+    "overflow": {
+      "scrollWidth": 320,
+      "clientWidth": 320
+    },
+    "cultureOverflow": {
+      "scrollWidth": 320,
+      "clientWidth": 320
+    }
+  }
+]

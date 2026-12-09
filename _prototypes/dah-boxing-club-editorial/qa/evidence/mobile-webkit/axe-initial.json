@@ -1,0 +1,97 @@
+{
+  "url": "http://127.0.0.1:5176/",
+  "project": "mobile-webkit",
+  "serious": [
+    {
+      "id": "color-contrast",
+      "impact": "serious",
+      "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+      "nodes": [
+        {
+          "target": [
+            ".border-b.py-4.border-line-light:nth-child(1) > dt"
+          ],
+          "html": "<dt class=\"text-[0.65rem] font-semibold uppercase tracking-[0.16em] text-cream/45\">Season dates</dt>",
+          "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.01 (foreground color: #73706c, background color: #0a0a0a, font size: 7.8pt (10.4px), font weight: normal). Expected contrast ratio of 4.5:1"
+        },
+        {
+          "target": [
+            ".border-b.py-4.border-line-light:nth-child(2) > dt"
+          ],
+          "html": "<dt class=\"text-[0.65rem] font-semibold uppercase tracking-[0.16em] text-cream/45\">Training schedule</dt>",
+          "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.01 (foreground color: #73706c, background color: #0a0a0a, font size: 7.8pt (10.4px), font weight: normal). Expected contrast ratio of 4.5:1"
+        },
+        {
+          "target": [
+            ".border-b.py-4.border-line-light:nth-child(3) > dt"
+          ],
+          "html": "<dt class=\"text-[0.65rem] font-semibold uppercase tracking-[0.16em] text-cream/45\">Location</dt>",
+          "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.01 (foreground color: #73706c, background color: #0a0a0a, font size: 7.8pt (10.4px), font weight: normal). Expected contrast ratio of 4.5:1"
+        },
+        {
+          "target": [
+            ".border-b.py-4.border-line-light:nth-child(4) > dt"
+          ],
+          "html": "<dt class=\"text-[0.65rem] font-semibold uppercase tracking-[0.16em] text-cream/45\">Who can join</dt>",
+          "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.01 (foreground color: #73706c, background color: #0a0a0a, font size: 7.8pt (10.4px), font weight: normal). Expected contrast ratio of 4.5:1"
+        },
+        {
+          "target": [
+            ".border-b.py-4.border-line-light:nth-child(5) > dt"
+          ],
+          "html": "<dt class=\"text-[0.65rem] font-semibold uppercase tracking-[0.16em] text-cream/45\">Experience level</dt>",
+          "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.01 (foreground color: #73706c, background color: #0a0a0a, font size: 7.8pt (10.4px), font weight: normal). Expected contrast ratio of 4.5:1"
+        },
+        {
+          "target": [
+            ".border-b.py-4.border-line-light:nth-child(6) > dt"
+          ],
+          "html": "<dt class=\"text-[0.65rem] font-semibold uppercase tracking-[0.16em] text-cream/45\">Group size</dt>",
+          "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.01 (foreground color: #73706c, background color: #0a0a0a, font size: 7.8pt (10.4px), font weight: normal). Expected contrast ratio of 4.5:1"
+        },
+        {
+          "target": [
+            ".border-b.py-4.border-line-light:nth-child(7) > dt"
+          ],
+          "html": "<dt class=\"text-[0.65rem] font-semibold uppercase tracking-[0.16em] text-cream/45\">Season price</dt>",
+          "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.01 (foreground color: #73706c, background color: #0a0a0a, font size: 7.8pt (10.4px), font weight: normal). Expected contrast ratio of 4.5:1"
+        },
+        {
+          "target": [
+            ".border-b.py-4.border-line-light:nth-child(8) > dt"
+          ],
+          "html": "<dt class=\"text-[0.65rem] font-semibold uppercase tracking-[0.16em] text-cream/45\">Complimentary trial</dt>",
+          "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.01 (foreground color: #73706c, background color: #0a0a0a, font size: 7.8pt (10.4px), font weight: normal). Expected contrast ratio of 4.5:1"
+        },
+        {
+          "target": [
+            ".mt-5.text-\\[0\\.7rem\\].text-cream\\/45"
+          ],
+          "html": "<p class=\"mt-5 text-[0.7rem] text-cream/45\">*Illustrative price and venue pending approval.</p>",
+          "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.01 (foreground color: #73706c, background color: #0a0a0a, font size: 8.4pt (11.2px), font weight: normal). Expected contrast ratio of 4.5:1"
+        },
+        {
+          "target": [
+            ".culture-first-line__index"
+          ],
+          "html": "<span class=\"culture-first-line__index\">03</span>",
+          "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 2.99 (foreground color: #782806, background color: #ff4d00, font size: 10.2pt (13.6px), font weight: normal). Expected contrast ratio of 4.5:1"
+        },
+        {
+          "target": [
+            ".culture-first-line__title"
+          ],
+          "html": "<span class=\"culture-first-line__title\">Our culture</span>",
+          "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 2.99 (foreground color: #782806, background color: #ff4d00, font size: 10.2pt (13.6px), font weight: normal). Expected contrast ratio of 4.5:1"
+        },
+        {
+          "target": [
+            ".codegrid-coach__meta"
+          ],
+          "html": "<p class=\"codegrid-coach__meta\">Boxing coach &amp; personal trainer</p>",
+          "failureSummary": "Fix any of the following:\n  Element has insufficient color contrast of 4.23 (foreground color: #73706c, background color: #f3ede3, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1"
+        }
+      ]
+    }
+  ]
+}

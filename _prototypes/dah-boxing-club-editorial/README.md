@@ -56,3 +56,16 @@ npm run dev
 | `src/data/nav.ts` | Menu IA |
 
 Prototype chrome (bottom-left) is **design QA only** — not for production.
+
+## QA (Playwright)
+
+Freeze baseline: PR #96 (`cursor/dah-editorial-revision-v3-f642`). Reports live under [`qa/`](qa/).
+
+```bash
+cd _prototypes/dah-boxing-club-editorial
+npm install
+npx playwright install
+npm run test:e2e
+```
+
+Uses production `vite build` + `preview`. Results are **emulated** browsers/devices unless otherwise noted.
