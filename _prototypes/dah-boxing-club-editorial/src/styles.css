@@ -277,9 +277,9 @@
   align-items: flex-start;
   gap: 0;
   font-family: var(--font-sans);
-  font-size: clamp(3.25rem, 14vw, 6.5rem);
+  font-size: clamp(2.35rem, 8.5vw, 4.25rem);
   font-weight: 600;
-  line-height: 0.9;
+  line-height: 0.95;
   letter-spacing: -0.02em;
   text-transform: none;
   color: var(--color-cream);
@@ -296,25 +296,25 @@
 
 @media (max-width: 420px) {
   .challenge-editorial__title {
-    font-size: clamp(2.85rem, 12.2vw, 3.75rem);
+    font-size: clamp(2.1rem, 9.5vw, 2.85rem);
   }
 }
 
 .challenge-editorial__aside {
   display: flex;
   flex-direction: column;
-  gap: clamp(1.5rem, 4vw, 2.25rem);
-  max-width: 36rem;
+  gap: clamp(1.25rem, 3.5vw, 1.85rem);
+  max-width: 32rem;
 }
 
 .challenge-editorial__copy {
   margin: 0;
-  max-width: 32ch;
+  max-width: 36ch;
   font-family: var(--font-sans);
-  font-size: clamp(1.15rem, 2.8vw, 1.6rem);
+  font-size: clamp(1rem, 2vw, 1.25rem);
   font-weight: 500;
-  line-height: 1.3;
-  letter-spacing: -0.02em;
+  line-height: 1.4;
+  letter-spacing: -0.015em;
   text-transform: none;
   color: rgba(243, 237, 227, 0.82);
 }
