@@ -35,6 +35,16 @@ npm run dev
 | 07 | FAQ |
 | — | Final CTA + footer |
 
+## Design-of-record & reuse (UX-05 / UX-06)
+
+| Doc | Contents |
+|-----|----------|
+| [`docs/DESIGN_SYSTEM.md`](docs/DESIGN_SYSTEM.md) | Philosophy, tokens, inventory, motion, rhythm, QA constraints |
+| [`docs/CLUB_TEMPLATE_GUIDE.md`](docs/CLUB_TEMPLATE_GUIDE.md) | Launch a new club page (content + assets + QA + publish) |
+| [`src/data/README.md`](src/data/README.md) | Content-pack edit surface |
+
+**New club path:** copy this folder → edit `src/data/*` + `public/` → QA → publish. Do not redesign DAH.
+
 ## Handoff docs
 
 | Doc | Contents |
@@ -55,4 +65,4 @@ npm run dev
 | `src/data/faqs.ts` | FAQ |
 | `src/data/nav.ts` | Menu IA |
 
-Prototype chrome (bottom-left) is **design QA only** — not for production.
+Prototype chrome (bottom-left) is **design QA only** — remove or gate before marketing ship.

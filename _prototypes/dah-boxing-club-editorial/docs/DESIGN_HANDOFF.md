@@ -4,7 +4,7 @@
 **Branch:** `cursor/dah-editorial-revision-v3-f642`  
 **Scope:** `_prototypes/dah-boxing-club-editorial` only — no production Arakkis app, schema, registration, or payment changes.
 
-This package delivers an **implementation-ready** editorial landing prototype: responsive layouts, reusable components, tokens, and interaction specs. Copy and commercial values are **representative placeholders**.
+This package is the **approved design-of-record** after soft-launch QA. See [`DESIGN_SYSTEM.md`](./DESIGN_SYSTEM.md) and [`CLUB_TEMPLATE_GUIDE.md`](./CLUB_TEMPLATE_GUIDE.md) for extraction / reuse. Responsive layouts, reusable components, tokens, and interaction specs ship in-repo; commercial strings remain Product-owned.
 
 ---
 
@@ -22,6 +22,8 @@ This package delivers an **implementation-ready** editorial landing prototype: r
 | Type / color / spacing | [`DESIGN_TOKENS.md`](./DESIGN_TOKENS.md) |
 | Interactions + responsive | [`INTERACTIONS_AND_RESPONSIVE.md`](./INTERACTIONS_AND_RESPONSIVE.md) |
 | V3 creative decisions | [`REVISION_V3_DECISIONS.md`](./REVISION_V3_DECISIONS.md) |
+| Design system (DoR) | [`DESIGN_SYSTEM.md`](./DESIGN_SYSTEM.md) |
+| New club launch guide | [`CLUB_TEMPLATE_GUIDE.md`](./CLUB_TEMPLATE_GUIDE.md) |
 
 ---
 
@@ -116,3 +118,4 @@ QA chrome is **not** a production control — remove or gate behind a design fla
 2. Re-implement against Arakkis design-system / Next routes when product schedules it — **do not** merge this Vite app into production `/` without an explicit Eng decision.  
 3. Map `registerHref` and Explore links to real routes once Product approves.  
 4. Preserve server authorization, legal gate, and audit rules when wiring CTAs.  
+5. New club pages: follow [`CLUB_TEMPLATE_GUIDE.md`](./CLUB_TEMPLATE_GUIDE.md) (copy app → swap `src/data/*` + `public/`). Defer shared-shell refactor until a second club is in progress.  
