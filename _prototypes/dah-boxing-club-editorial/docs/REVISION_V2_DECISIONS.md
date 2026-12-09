@@ -20,7 +20,7 @@ Scope: `_prototypes/dah-boxing-club-editorial` only — no Arakkis registration,
 
 - Venue name/address, Ramadan clock time, payment mechanics, make-up policy — marked provisional / placeholder.
 - Explore destinations (`/clubs`, `/events`, `/account`, `/legal`) are configurable stubs; production routing TBD.
-- Contact uses `mailto:coach@example.com` until a real address is approved.
+- Contact uses `mailto:coachkhalifah@gmail.com` (Final CTA, footer, menu, FAQ contact block).
 - Authentic coach portrait and training media not required for launch; wire via `coach.portraitSrc` / stage media when available.
 - Pricing and capacity remain illustrative pending Product approval.
 

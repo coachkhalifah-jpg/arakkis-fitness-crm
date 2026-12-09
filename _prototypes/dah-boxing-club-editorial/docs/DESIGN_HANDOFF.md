@@ -98,7 +98,7 @@ QA chrome is **not** a production control — remove or gate behind a design fla
 - Legal Participation acknowledgment (blocks production registration)  
 - Authentic media (campaign art path exists; training stage media optional)  
 - Payment / make-up policy copy  
-- Approved contact email (placeholder `coach@example.com`)  
+- Contact email: `coachkhalifah@gmail.com`
 
 ---
 

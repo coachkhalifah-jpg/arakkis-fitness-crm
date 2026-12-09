@@ -159,8 +159,9 @@ export function Hero() {
 
       <div className="pointer-events-none absolute inset-0 z-10 flex flex-col justify-center px-[var(--spacing-gutter)] pt-10">
         <div className="mb-4">
-          <p className="hero-bismillah text-left text-[1.35rem] leading-none text-white" lang="ar">
-            ﷽
+          {/* U+FDFD ARABIC LIGATURE BISMILLAH AR-RAHMAN AR-RAHEEM */}
+          <p className="hero-bismillah" lang="ar" dir="rtl">
+            {"\uFDFD"}
           </p>
           <p className="hero-eyebrow mt-2 text-[0.85rem] font-medium text-cream/80">
             You&apos;ve made it.

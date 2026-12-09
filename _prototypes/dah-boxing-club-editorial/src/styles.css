@@ -5,6 +5,8 @@
   --font-display: "Anton", "Switzer", system-ui, sans-serif;
   /* Longer chapter / program titles — editorial contrast to Anton */
   --font-editorial: "Satoshi", "Switzer", system-ui, sans-serif;
+  /* Arabic presentation forms (e.g. U+FDFD Bismillah) — stable across devices */
+  --font-arabic: "Noto Naskh Arabic", "Noto Sans Arabic", serif;
 
   --color-cream: #f3ede3;
   --color-cream-deep: #e8e0d4;
@@ -64,6 +66,22 @@
 
 .font-editorial {
   font-family: var(--font-editorial);
+}
+
+.hero-bismillah {
+  font-family: var(--font-arabic);
+  font-size: 1.35rem;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0;
+  text-align: left;
+  color: #fff;
+  /* Keep U+FDFD ligature rendering consistent */
+  font-feature-settings:
+    "liga" 1,
+    "calt" 1;
+  font-variant-ligatures: common-ligatures;
+  -webkit-font-smoothing: antialiased;
 }
 
 .reveal-mask {
