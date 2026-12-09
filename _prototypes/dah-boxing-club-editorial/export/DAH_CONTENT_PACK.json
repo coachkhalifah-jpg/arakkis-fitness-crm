@@ -40,11 +40,7 @@
       "contactHref": "mailto:coachkhalifah@gmail.com"
     },
     "purpose": {
-      "lines": [
-        "Learn To Box.",
-        "Move Better.",
-        "Grow Stronger."
-      ],
+      "lines": ["Learn To Box.", "Move Better.", "Grow Stronger."],
       "copy": "We work together to develop our skills, build discipline and hold each other accountable."
     },
     "culture": {
@@ -81,10 +77,7 @@
       ]
     },
     "challenge": {
-      "headlineLines": [
-        "It won't always",
-        "be easy."
-      ],
+      "headlineLines": ["It won't always", "be easy."],
       "body": [
         "Nor should it be.",
         "But you don't have to be strong, fit or experienced to begin.",
@@ -96,35 +89,21 @@
       "culminationLead": "You will develop"
     },
     "seasons": {
-      "headlineLines": [
-        "Something to",
-        "work towards."
-      ],
+      "headlineLines": ["Something to", "work towards."],
       "body": [
         "There's a difference between working out and training.",
         "Training means having a purpose. A direction. Something you're working towards.",
         "That's why we train in seasons. Each one presents a new opportunity to learn, refine our skills and discover what we're capable of."
       ],
-      "signatureLines": [
-        "Different seasons.",
-        "Different challenges.",
-        "One community."
-      ]
+      "signatureLines": ["Different seasons.", "Different challenges.", "One community."]
     },
     "finalCta": {
-      "lines": [
-        "Come here.",
-        "Get stronger.",
-        "Together."
-      ]
+      "lines": ["Come here.", "Get stronger.", "Together."]
     }
   },
   "coach": {
     "displayName": "Coach Khalifah",
-    "nameLines": [
-      "Coach",
-      "Khalifah."
-    ],
+    "nameLines": ["Coach", "Khalifah."],
     "role": "Boxing coach & personal trainer",
     "tagline": "Meeting you where you are. Challenging you to go further.",
     "biography": [
@@ -145,10 +124,7 @@
         "indexLabel": "01",
         "meta": "Adult boxing",
         "name": "The Fight Within",
-        "titleLines": [
-          "The fight",
-          "within."
-        ],
+        "titleLines": ["The fight", "within."],
         "lede": "Learn boxing fundamentals, refine your technique and improve your physical conditioning over 12 weeks.",
         "seasonLabel": "Winter 2027",
         "seasonStart": "Jan 14, 2027",
@@ -181,11 +157,7 @@
           "totalPriceLabel": "$207",
           "installmentAmountLabel": "$69",
           "installmentCount": 3,
-          "installmentDates": [
-            "January 14",
-            "February 11",
-            "March 11"
-          ],
+          "installmentDates": ["January 14", "February 11", "March 11"],
           "trialSessionCount": 2,
           "ramadanTraining": {
             "scheduleLabel": "4:00–5:00 AM"
@@ -228,10 +200,7 @@
           },
           {
             "title": "Progress",
-            "items": [
-              "Weekly accountability messages",
-              "End-of-season progress summary"
-            ]
+            "items": ["Weekly accountability messages", "End-of-season progress summary"]
           }
         ],
         "trainingMethod": [
@@ -267,10 +236,7 @@
         "indexLabel": "02",
         "meta": "Conditioning",
         "name": "Open Floor Conditioning",
-        "titleLines": [
-          "Open floor",
-          "conditioning."
-        ],
+        "titleLines": ["Open floor", "conditioning."],
         "lede": "A shorter conditioning track that can run alongside the flagship season — work capacity, footwork, and stay connected between peaks.",
         "seasonLabel": "Winter 2027",
         "seasonStart": "Jan 10, 2027",
@@ -299,10 +265,7 @@
           "totalPriceLabel": "$158",
           "installmentAmountLabel": "$79",
           "installmentCount": 2,
-          "installmentDates": [
-            "January 17",
-            "February 14"
-          ],
+          "installmentDates": ["January 17", "February 14"],
           "trialSessionCount": 1
         },
         "pricingInstallments": "2 × $79",
@@ -337,10 +300,7 @@
           },
           {
             "title": "Progress",
-            "items": [
-              "Weekly accountability messages",
-              "End-of-season progress summary"
-            ]
+            "items": ["Weekly accountability messages", "End-of-season progress summary"]
           }
         ],
         "trainingMethod": [
@@ -374,10 +334,7 @@
         "indexLabel": "03",
         "meta": "Movement",
         "name": "Footwork Lab",
-        "titleLines": [
-          "Footwork",
-          "lab."
-        ],
+        "titleLines": ["Footwork", "lab."],
         "lede": "A focused movement block for athletes who want cleaner footwork, balance, and ring awareness alongside the main season.",
         "seasonLabel": "Winter 2027",
         "seasonStart": "Feb 3, 2027",
@@ -406,10 +363,7 @@
           "totalPriceLabel": "$118",
           "installmentAmountLabel": "$59",
           "installmentCount": 2,
-          "installmentDates": [
-            "February 10",
-            "March 10"
-          ],
+          "installmentDates": ["February 10", "March 10"],
           "trialSessionCount": 1
         },
         "pricingInstallments": "2 × $59",
@@ -444,10 +398,7 @@
           },
           {
             "title": "Progress",
-            "items": [
-              "Weekly accountability messages",
-              "End-of-season progress summary"
-            ]
+            "items": ["Weekly accountability messages", "End-of-season progress summary"]
           }
         ],
         "trainingMethod": [
@@ -728,11 +679,7 @@
       "groupSizeTemplate": "Limited to {capacityPaid} enrolled participants for individual coaching attention.",
       "scheduleToggle": "Full-season schedule",
       "detailsToggle": "Program details",
-      "detailHeadings": [
-        "What we build",
-        "What's included",
-        "How we train"
-      ],
+      "detailHeadings": ["What we build", "What's included", "How we train"],
       "mediaPlaceholder": "Media optional",
       "multiDisclaimer": "*Illustrative prices and venues pending approval."
     },
