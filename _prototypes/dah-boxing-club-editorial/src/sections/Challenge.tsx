@@ -4,22 +4,15 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText";
 import { CodegridSlide } from "../components/CodegridSlide";
 import { SectionLabel } from "../components/RevealText";
-import type { ChallengeType } from "../components/PrototypeChrome";
 import { club } from "../data/club";
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
 
-type Props = {
-  type?: ChallengeType;
-};
-
 /**
- * Section 04 — natural scroll through Challenge, then a short pinned
- * culmination that keeps the closing line + Resilience together.
- *
- * Type A/B/C: typography experiments for review (PrototypeChrome).
+ * Section 04 — Intimate / quiet Challenge + Resilience sequence.
+ * Centered, restrained headline; largest type reserved for Resilience.
  */
-export function Challenge({ type = "a" }: Props) {
+export function Challenge() {
   const { headlineLines, body } = club.challenge;
   const leadBody = body.slice(0, -1);
   const closingLine = body[body.length - 1] ?? "";
@@ -62,32 +55,32 @@ export function Challenge({ type = "a" }: Props) {
       });
       gsap.set(split.lines, { yPercent: 115 });
 
-      // Brief pin — closing line + Resilience stay as one composition
       const pinDistance = () =>
-        Math.round(window.innerHeight * (window.innerWidth < 768 ? 0.35 : 0.4));
+        Math.round(window.innerHeight * (window.innerWidth < 768 ? 0.2 : 0.26));
 
       tl = gsap.timeline({
         defaults: { ease: "none" },
         scrollTrigger: {
           trigger: stage,
-          start: "top 72%",
+          start: "top 78%",
           end: () => `+=${pinDistance()}`,
           pin: true,
           pinSpacing: true,
-          scrub: 0.25,
+          scrub: 0.2,
           anticipatePin: 1,
           invalidateOnRefresh: true,
-          id: "challenge-resilience-culmination",
+          id: "challenge-resilience-intimate",
         },
       });
 
-      tl.to(split.lines, { yPercent: 0, duration: 1, stagger: 0.04 }, 0);
-      ScrollTrigger.refresh();
+      tl.to(split.lines, { yPercent: 0, duration: 1, stagger: 0.03 }, 0);
     };
 
     const boot = () => {
       build();
-      requestAnimationFrame(() => ScrollTrigger.refresh());
+      requestAnimationFrame(() => {
+        if (!cancelled) ScrollTrigger.refresh();
+      });
     };
 
     const fontsReady = document.fonts?.ready;
@@ -97,99 +90,87 @@ export function Challenge({ type = "a" }: Props) {
       boot();
     }
 
-    window.addEventListener("resize", boot);
+    let resizeTimer = 0;
+    const onResize = () => {
+      window.clearTimeout(resizeTimer);
+      resizeTimer = window.setTimeout(() => {
+        if (!cancelled) boot();
+      }, 160);
+    };
+    window.addEventListener("resize", onResize);
+
     return () => {
       cancelled = true;
-      window.removeEventListener("resize", boot);
+      window.clearTimeout(resizeTimer);
+      window.removeEventListener("resize", onResize);
       teardown();
     };
-  }, [type]);
+  }, []);
 
-  const headlineClass =
-    type === "b"
-      ? "codegrid-about__display codegrid-about__display--challenge-b"
-      : type === "c"
-        ? "codegrid-about__display codegrid-about__display--challenge-c"
-        : "codegrid-about__display codegrid-about__display--challenge";
-
+  const headlineClass = "codegrid-about__display codegrid-about__display--challenge";
   const bodyClass =
-    type === "b"
-      ? "codegrid-about__copy codegrid-about__copy--cream codegrid-about__copy--challenge-b"
-      : type === "c"
-        ? "codegrid-about__copy codegrid-about__copy--cream codegrid-about__copy--challenge-c"
-        : "codegrid-about__copy codegrid-about__copy--cream";
-
-  const rowAlign =
-    type === "b"
-      ? "codegrid-about__row codegrid-about__row--challenge-center"
-      : type === "c"
-        ? "codegrid-about__row codegrid-about__row--challenge-airy"
-        : "codegrid-about__row";
-
-  const closingAlign =
-    type === "b"
-      ? "challenge-culmination__closing challenge-culmination__closing--center"
-      : "challenge-culmination__closing";
+    "codegrid-about__copy codegrid-about__copy--cream codegrid-about__copy--challenge";
 
   return (
-    <section id="challenge" className={`codegrid-about bg-ink text-cream challenge-type-${type}`}>
-      <div className="codegrid-about__container px-[var(--spacing-gutter)] pt-[var(--spacing-section)] pb-0">
+    <section
+      id="challenge"
+      className="codegrid-about challenge-intimate bg-ink text-cream"
+      aria-label="The challenge"
+    >
+      <div className="challenge-shell px-[var(--spacing-gutter)]">
         <SectionLabel index="04" title="The challenge" tone="cream" />
 
-        <div className={`codegrid-about__rows mt-5 ${type === "c" ? "challenge-rows--airy" : ""}`}>
-          {headlineLines.map((line) => (
-            <div key={line} className={rowAlign}>
-              <div className="codegrid-about__col">
-                <CodegridSlide
-                  as="h2"
-                  className={headlineClass}
-                  scrub={0.5}
-                  start="top 95%"
-                  end="top 55%"
-                >
-                  {line}
-                </CodegridSlide>
-              </div>
-            </div>
-          ))}
+        <div className="challenge-board challenge-board--intimate">
+          <div className="challenge-board__headline">
+            {headlineLines.map((line) => (
+              <CodegridSlide
+                key={line}
+                as="h2"
+                className={headlineClass}
+                start="top 90%"
+                duration={0.7}
+                stagger={0.06}
+              >
+                {line}
+              </CodegridSlide>
+            ))}
+          </div>
 
-          {leadBody.map((paragraph) => (
-            <div key={paragraph} className={`${rowAlign} codegrid-about__row--copy`}>
-              <div className="codegrid-about__col codegrid-about__col--copy">
-                <CodegridSlide
-                  as="p"
-                  className={bodyClass}
-                  scrub={0.5}
-                  start="top 95%"
-                  end="top 65%"
-                  stagger={0.05}
-                >
-                  {paragraph}
-                </CodegridSlide>
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
+          <div className="challenge-board__copy">
+            {leadBody.map((paragraph) => (
+              <CodegridSlide
+                key={paragraph}
+                as="p"
+                className={bodyClass}
+                start="top 92%"
+                duration={0.65}
+                stagger={0.04}
+              >
+                {paragraph}
+              </CodegridSlide>
+            ))}
+          </div>
 
-      {/* Closing line → You will build → Resilience (one pinned composition) */}
-      <div
-        ref={culminationRef}
-        id="resilience"
-        className="challenge-culmination"
-        aria-label="Resilience"
-      >
-        <div className="challenge-culmination__inner">
-          <p className={`${bodyClass} ${closingAlign}`}>{closingLine}</p>
-          <p className={`${bodyClass} ${closingAlign} challenge-culmination__lead-in`}>
-            You will build
-          </p>
-          <h2
-            ref={resilienceRef}
-            className="codegrid-about__display codegrid-about__display--resilience"
+          <div
+            ref={culminationRef}
+            id="resilience"
+            className="challenge-culmination"
+            aria-label="Resilience"
           >
-            Resilience.
-          </h2>
+            <div className="challenge-culmination__inner">
+              <p
+                className={`${bodyClass} challenge-culmination__closing challenge-culmination__closing--center`}
+              >
+                {closingLine}
+              </p>
+              <h2
+                ref={resilienceRef}
+                className="codegrid-about__display codegrid-about__display--resilience"
+              >
+                Resilience.
+              </h2>
+            </div>
+          </div>
         </div>
       </div>
     </section>

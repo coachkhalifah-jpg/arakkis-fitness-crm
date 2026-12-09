@@ -14,6 +14,29 @@ export type ScheduleEntry = {
   detail: string;
 };
 
+export type SeasonIncludedPillar = {
+  title: "Learn" | "Practice" | "Progress";
+  items: string[];
+};
+
+/**
+ * Source of truth for pricing, trials, and seasonal schedule variants.
+ * Display strings (facts, FAQ, how-to-begin) derive from this — do not hardcode separately.
+ */
+export type ProgramCommercial = {
+  seasonWeeks: number;
+  totalPriceLabel: string;
+  installmentAmountLabel: string;
+  installmentCount: number;
+  /** Human-readable installment due dates in order */
+  installmentDates: string[];
+  trialSessionCount: number;
+  /** When present, Ramadan FAQ + seasonal note apply for this program */
+  ramadanTraining?: {
+    scheduleLabel: string;
+  };
+};
+
 export type ProgramOffer = {
   id: string;
   indexLabel: string;
@@ -30,9 +53,11 @@ export type ProgramOffer = {
   scheduleSummary: string;
   scheduleFull: ScheduleEntry[];
   capacityPaid: number;
+  /** Derived from `commercial` — kept for existing program surfaces */
   pricingInstallments: string;
   pricingTotal: string;
   trialOffer: string;
+  commercial: ProgramCommercial;
   /** CMS seasonal callout — surface title + body only */
   seasonalNote?: {
     title: string;
@@ -42,14 +67,65 @@ export type ProgramOffer = {
     title: string;
     body: string;
   };
-  objectives: string[];
-  included: string[];
-  focus: string[];
+  /** Combined outcomes (former objectives + focus) */
+  whatYoullLearn: string[];
+  /** The season / what’s included — Learn · Practice · Progress */
+  seasonIncluded: SeasonIncludedPillar[];
   trainingMethod: TrainingStage[];
   registerHref: string;
   ctaLabel: string;
   pricingDisclaimer: string;
 };
+
+export function trialOfferLabel(count: number): string {
+  if (count <= 0) return "Complimentary trial";
+  if (count === 1) return "One complimentary class";
+  if (count === 2) return "Two complimentary classes";
+  return `${count} complimentary classes`;
+}
+
+export function trialSessionsPhrase(count: number): string {
+  if (count === 1) return "one complimentary training session";
+  if (count === 2) return "two complimentary training sessions";
+  return `${count} complimentary training sessions`;
+}
+
+export function formatInstallmentsLabel(commercial: ProgramCommercial): string {
+  return `${commercial.installmentCount} × ${commercial.installmentAmountLabel}`;
+}
+
+export function formatInstallmentDates(dates: string[]): string {
+  if (dates.length === 0) return "";
+  if (dates.length === 1) return dates[0];
+  if (dates.length === 2) return `${dates[0]} and ${dates[1]}`;
+  return `${dates.slice(0, -1).join(", ")} and ${dates[dates.length - 1]}`;
+}
+
+function deriveOfferFields(
+  commercial: ProgramCommercial,
+): Pick<
+  ProgramOffer,
+  "pricingInstallments" | "pricingTotal" | "trialOffer" | "howToBegin" | "seasonalNote"
+> {
+  const trial = trialOfferLabel(commercial.trialSessionCount);
+  const howToBegin = {
+    title: "How to begin",
+    body: `Experience ${trialSessionsPhrase(commercial.trialSessionCount)} before committing.`,
+  };
+  const seasonalNote = commercial.ramadanTraining
+    ? {
+        title: "Training through Ramadan",
+        body: `Adjusted pre-suhoor schedule (${commercial.ramadanTraining.scheduleLabel}).`,
+      }
+    : undefined;
+  return {
+    pricingInstallments: formatInstallmentsLabel(commercial),
+    pricingTotal: commercial.totalPriceLabel,
+    trialOffer: trial,
+    howToBegin,
+    seasonalNote,
+  };
+}
 
 export const trainingMethodDefault: TrainingStage[] = [
   {
@@ -74,6 +150,39 @@ export const trainingMethodDefault: TrainingStage[] = [
   },
 ];
 
+const seasonIncludedDefault: SeasonIncludedPillar[] = [
+  {
+    title: "Learn",
+    items: [
+      "12 coached training sessions",
+      "Progressive boxing curriculum",
+      "Individual coaching feedback",
+    ],
+  },
+  {
+    title: "Practice",
+    items: ["Take-home workouts", "Boxing technique videos", "General nutrition education"],
+  },
+  {
+    title: "Progress",
+    items: ["Weekly accountability messages", "End-of-season progress summary"],
+  },
+];
+
+const fightWithinCommercial: ProgramCommercial = {
+  seasonWeeks: 12,
+  totalPriceLabel: "$207",
+  installmentAmountLabel: "$69",
+  installmentCount: 3,
+  installmentDates: ["January 14", "February 11", "March 11"],
+  trialSessionCount: 2,
+  ramadanTraining: {
+    scheduleLabel: "4:00–5:00 AM",
+  },
+};
+
+const fightWithinDerived = deriveOfferFields(fightWithinCommercial);
+
 export const fightWithin: ProgramOffer = {
   id: "the-fight-within",
   indexLabel: "01",
@@ -90,36 +199,30 @@ export const fightWithin: ProgramOffer = {
   scheduleSummary: "Thu · 6:20–7:20 PM",
   scheduleFull: [
     { label: "Regular sessions", detail: "Thursdays, 6:20–7:20 PM" },
-    { label: "Season window", detail: "Jan 8 – Apr 1, 2027 (12 weeks)" },
+    {
+      label: "Season window",
+      detail: `Jan 8 – Apr 1, 2027 (${fightWithinCommercial.seasonWeeks} weeks)`,
+    },
     {
       label: "Ramadan adjustment",
-      detail: "Proposed pre-suhoor training (time pending confirmation)",
+      detail: `Pre-suhoor training ${fightWithinCommercial.ramadanTraining!.scheduleLabel}`,
     },
     {
       label: "Make-up / holidays",
-      detail: "Policy placeholder — confirm with coach before enrollment",
+      detail: "Confirm holiday and make-up handling with your coach before enrollment",
     },
   ],
   capacityPaid: 10,
-  pricingInstallments: "3 × $69",
-  pricingTotal: "$207",
-  trialOffer: "Two complimentary classes",
-  seasonalNote: {
-    title: "Training through Ramadan",
-    body: "Adjusted pre-suhoor schedule (provisional).",
-  },
-  howToBegin: {
-    title: "How to begin",
-    body: "Experience two complimentary classes before committing.",
-  },
-  objectives: [
+  commercial: fightWithinCommercial,
+  ...fightWithinDerived,
+  whatYoullLearn: [
     "Boxing fundamentals with progressive coaching",
-    "Movement, conditioning, defensive awareness",
+    "Defense, footwork, and movement",
+    "Physical conditioning and defensive awareness",
     "Weekly accountability and discipline",
     "Respectful community environment",
   ],
-  included: ["Coached training", "Take-home workouts", "Accountability"],
-  focus: ["Fundamentals", "Defense", "Footwork", "Conditioning"],
+  seasonIncluded: seasonIncludedDefault,
   trainingMethod: trainingMethodDefault,
   registerHref: "/register/the-fight-within-trial",
   ctaLabel: "Book your free trial",
@@ -127,6 +230,17 @@ export const fightWithin: ProgramOffer = {
 };
 
 /** Second program for multi-program prototype toggle only */
+const openFloorCommercial: ProgramCommercial = {
+  seasonWeeks: 8,
+  totalPriceLabel: "$158",
+  installmentAmountLabel: "$79",
+  installmentCount: 2,
+  installmentDates: ["January 17", "February 14"],
+  trialSessionCount: 1,
+};
+
+const openFloorDerived = deriveOfferFields(openFloorCommercial);
+
 export const openFloor: ProgramOffer = {
   id: "open-floor-conditioning",
   indexLabel: "02",
@@ -143,27 +257,35 @@ export const openFloor: ProgramOffer = {
   scheduleSummary: "Sat · 9:00–10:00 AM",
   scheduleFull: [
     { label: "Regular sessions", detail: "Saturdays, 9:00–10:00 AM" },
-    { label: "Season window", detail: "Jan 10 – Mar 6, 2027 (8 weeks)" },
+    {
+      label: "Season window",
+      detail: `Jan 10 – Mar 6, 2027 (${openFloorCommercial.seasonWeeks} weeks)`,
+    },
     {
       label: "Holidays",
-      detail: "Policy placeholder — confirm with coach before enrollment",
+      detail: "Confirm holiday handling with your coach before enrollment",
     },
   ],
   capacityPaid: 12,
-  pricingInstallments: "2 × $79",
-  pricingTotal: "$158",
-  trialOffer: "One complimentary class",
-  howToBegin: {
-    title: "How to begin",
-    body: "Experience one complimentary class before committing.",
-  },
-  objectives: [
+  commercial: openFloorCommercial,
+  ...openFloorDerived,
+  whatYoullLearn: [
     "Raise work capacity and movement quality",
+    "Conditioning, footwork, and mobility",
     "Reinforce footwork under fatigue",
     "Stay connected to the club between seasons",
   ],
-  included: ["Coached conditioning", "Footwork circuits", "Accountability"],
-  focus: ["Conditioning", "Footwork", "Mobility"],
+  seasonIncluded: [
+    {
+      title: "Learn",
+      items: [
+        "8 coached training sessions",
+        "Progressive conditioning curriculum",
+        "Individual coaching feedback",
+      ],
+    },
+    ...seasonIncludedDefault.slice(1),
+  ],
   trainingMethod: trainingMethodDefault,
   registerHref: "/register/open-floor-conditioning-trial",
   ctaLabel: "Book your free trial",
@@ -171,6 +293,17 @@ export const openFloor: ProgramOffer = {
 };
 
 /** Third program for 3-program prototype QA only */
+const footworkLabCommercial: ProgramCommercial = {
+  seasonWeeks: 8,
+  totalPriceLabel: "$118",
+  installmentAmountLabel: "$59",
+  installmentCount: 2,
+  installmentDates: ["February 10", "March 10"],
+  trialSessionCount: 1,
+};
+
+const footworkLabDerived = deriveOfferFields(footworkLabCommercial);
+
 export const footworkLab: ProgramOffer = {
   id: "footwork-lab",
   indexLabel: "03",
@@ -187,27 +320,35 @@ export const footworkLab: ProgramOffer = {
   scheduleSummary: "Wed · 7:30–8:30 PM",
   scheduleFull: [
     { label: "Regular sessions", detail: "Wednesdays, 7:30–8:30 PM" },
-    { label: "Season window", detail: "Feb 3 – Mar 24, 2027 (8 weeks)" },
+    {
+      label: "Season window",
+      detail: `Feb 3 – Mar 24, 2027 (${footworkLabCommercial.seasonWeeks} weeks)`,
+    },
     {
       label: "Holidays",
-      detail: "Policy placeholder — confirm with coach before enrollment",
+      detail: "Confirm holiday handling with your coach before enrollment",
     },
   ],
   capacityPaid: 8,
-  pricingInstallments: "2 × $59",
-  pricingTotal: "$118",
-  trialOffer: "One complimentary class",
-  howToBegin: {
-    title: "How to begin",
-    body: "Experience one complimentary class before committing.",
-  },
-  objectives: [
+  commercial: footworkLabCommercial,
+  ...footworkLabDerived,
+  whatYoullLearn: [
     "Improve balance, angles, and exit footwork",
+    "Footwork, balance, and ring angles",
     "Build ring awareness under fatigue",
     "Carry cleaner movement into seasonal sparring prep",
   ],
-  included: ["Coached footwork circuits", "Shadowboxing progressions", "Accountability"],
-  focus: ["Footwork", "Balance", "Angles"],
+  seasonIncluded: [
+    {
+      title: "Learn",
+      items: [
+        "8 coached training sessions",
+        "Progressive footwork curriculum",
+        "Individual coaching feedback",
+      ],
+    },
+    ...seasonIncludedDefault.slice(1),
+  ],
   trainingMethod: trainingMethodDefault,
   registerHref: "/register/footwork-lab-trial",
   ctaLabel: "Book your free trial",

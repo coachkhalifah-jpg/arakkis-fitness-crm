@@ -7,11 +7,10 @@ gsap.registerPlugin(ScrollTrigger);
 
 /**
  * Black oversized type → scroll-reveal campaign art.
- * Pin distance ~50% of prior; explore CTA + skip control for bypass.
+ * Pin distance ~50% of prior; explore CTA in-hero.
  */
 export function Hero() {
   const rootRef = useRef<HTMLElement | null>(null);
-  const triggerRef = useRef<ScrollTrigger | null>(null);
 
   useEffect(() => {
     const root = rootRef.current;
@@ -26,13 +25,15 @@ export function Hero() {
     const imgWrap = root.querySelector<HTMLElement>(".hero-art");
     const img = root.querySelector<HTMLElement>(".hero-art img");
     const footer = root.querySelector<HTMLElement>(".hero-meta");
+    const bismillah = root.querySelector<HTMLElement>(".hero-bismillah");
     const eyebrow = root.querySelector<HTMLElement>(".hero-eyebrow");
     const invite = root.querySelector<HTMLElement>(".hero-invite");
     const lines = [lineA, lineB].filter(Boolean) as HTMLElement[];
+    const introCopy = [bismillah, eyebrow, footer, invite].filter(Boolean) as HTMLElement[];
 
     if (reduceMotion) {
       gsap.set(lines, { yPercent: 0 });
-      gsap.set([eyebrow, footer, invite], { opacity: 1, y: 0 });
+      gsap.set(introCopy, { opacity: 1, y: 0 });
       gsap.set(imgWrap, {
         clipPath: "polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)",
         rotation: 0,
@@ -43,7 +44,7 @@ export function Hero() {
     }
 
     gsap.set(lines, { yPercent: 115 });
-    gsap.set([eyebrow, footer, invite], { opacity: 0, y: 10 });
+    gsap.set(introCopy, { opacity: 0, y: 10 });
     gsap.set(imgWrap, {
       rotation: 28,
       clipPath: "polygon(38% 22%, 62% 22%, 62% 78%, 38% 78%)",
@@ -52,7 +53,8 @@ export function Hero() {
 
     const intro = gsap.timeline({ defaults: { ease: "power3.out" } });
     intro
-      .to(eyebrow, { opacity: 1, y: 0, duration: 0.55 }, 0.05)
+      .to(bismillah, { opacity: 1, y: 0, duration: 0.55 }, 0)
+      .to(eyebrow, { opacity: 1, y: 0, duration: 0.55 }, 0.08)
       .to(lines, { yPercent: 0, duration: 1, stagger: 0.1 }, 0.12)
       .to(invite, { opacity: 1, y: 0, duration: 0.65 }, 0.4)
       .to(footer, { opacity: 0.85, y: 0, duration: 0.65 }, 0.45);
@@ -121,8 +123,6 @@ export function Hero() {
         }
       },
     });
-    triggerRef.current = trigger;
-
     const refresh = () => requestAnimationFrame(() => ScrollTrigger.refresh());
     refresh();
     window.addEventListener("load", refresh, { once: true });
@@ -139,25 +139,8 @@ export function Hero() {
     return () => {
       intro.kill();
       trigger.kill();
-      triggerRef.current = null;
     };
   }, []);
-
-  const skipOpening = () => {
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const programs = document.getElementById("programs");
-    if (reduce) {
-      programs?.scrollIntoView({ behavior: "smooth" });
-      return;
-    }
-    const st = triggerRef.current;
-    if (st) {
-      const end = st.end;
-      window.scrollTo({ top: end + 8, behavior: "smooth" });
-      return;
-    }
-    programs?.scrollIntoView({ behavior: "smooth" });
-  };
 
   return (
     <section
@@ -175,9 +158,14 @@ export function Hero() {
       </div>
 
       <div className="pointer-events-none absolute inset-0 z-10 flex flex-col justify-center px-[var(--spacing-gutter)] pt-10">
-        <p className="hero-eyebrow mb-4 text-[0.85rem] font-medium text-cream/80">
-          You&apos;ve made it.
-        </p>
+        <div className="mb-4">
+          <p className="hero-bismillah text-left text-[1.35rem] leading-none text-white" lang="ar">
+            ﷽
+          </p>
+          <p className="hero-eyebrow mt-2 text-[0.85rem] font-medium text-cream/80">
+            You&apos;ve made it.
+          </p>
+        </div>
         <h1 className="flex w-full flex-col">
           <span className="hero-title-a block w-full overflow-hidden">
             <span className="hero-line block font-[family-name:var(--font-display)] text-[clamp(4.25rem,22vw,8rem)] font-normal uppercase leading-[0.84] tracking-[0.01em] text-cream">
@@ -191,20 +179,13 @@ export function Hero() {
           </span>
         </h1>
 
-        <div className="hero-invite pointer-events-auto mt-8 flex flex-wrap items-center gap-4">
+        <div className="hero-invite pointer-events-auto mt-8">
           <a
             href="#programs"
             className="inline-flex h-11 items-center bg-orange px-4 text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-ink"
           >
             Explore current programs
           </a>
-          <button
-            type="button"
-            onClick={skipOpening}
-            className="text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-cream/75 underline decoration-cream/35 underline-offset-[0.35em]"
-          >
-            Skip to programs
-          </button>
         </div>
       </div>
 

@@ -9,17 +9,23 @@ type Props = {
 
 function commercialFacts(program: ProgramOffer) {
   return [
-    { label: "Season", value: `${program.seasonStart} – ${program.seasonEnd}` },
-    { label: "When", value: program.scheduleSummary },
-    { label: "Where", value: program.location },
-    { label: "Who", value: program.audience },
-    { label: "Experience", value: program.experience },
-    { label: "Capacity", value: `${program.capacityPaid} paid spots` },
     {
-      label: "Investment",
+      label: "Season dates",
+      value: `${program.seasonStart} – ${program.seasonEnd}`,
+    },
+    { label: "Training schedule", value: program.scheduleSummary },
+    { label: "Location", value: program.location },
+    { label: "Who can join", value: program.audience },
+    { label: "Experience level", value: program.experience },
+    {
+      label: "Group size",
+      value: `Limited to ${program.capacityPaid} enrolled participants for individual coaching attention.`,
+    },
+    {
+      label: "Season price",
       value: `${program.pricingInstallments} · ${program.pricingTotal}`,
     },
-    { label: "Trial", value: program.trialOffer },
+    { label: "Complimentary trial", value: program.trialOffer },
   ];
 }
 
@@ -138,10 +144,10 @@ function ProgramModule({ program, multi }: { program: ProgramOffer; multi: boole
         <div className="flex flex-col gap-8">
           <div>
             <h3 className="font-display text-[clamp(2rem,7vw,3.25rem)] font-normal uppercase leading-[0.95] tracking-[0.01em] text-cream">
-              What you will work on
+              What you&apos;ll learn
             </h3>
             <ul className="mt-4 space-y-2.5">
-              {program.objectives.map((item) => (
+              {program.whatYoullLearn.map((item) => (
                 <li key={item} className="text-[0.9rem] leading-snug text-cream/75">
                   <span className="text-cream/40" aria-hidden>
                     /{" "}
@@ -154,27 +160,27 @@ function ProgramModule({ program, multi }: { program: ProgramOffer; multi: boole
 
           <div>
             <h3 className="font-display text-[clamp(2rem,7vw,3.25rem)] font-normal uppercase leading-[0.95] tracking-[0.01em] text-cream">
-              Included
+              What&apos;s included
             </h3>
-            <ul className="mt-4 space-y-2.5">
-              {program.included.map((item) => (
-                <li key={item} className="text-[0.9rem] leading-snug text-cream/75">
-                  <span className="text-cream/40" aria-hidden>
-                    /{" "}
-                  </span>
-                  {item}
-                </li>
+            <div className="mt-6 flex flex-col gap-6">
+              {program.seasonIncluded.map((pillar) => (
+                <div key={pillar.title}>
+                  <p className="text-[0.7rem] font-semibold uppercase tracking-[0.16em] text-orange">
+                    {pillar.title}.
+                  </p>
+                  <ul className="mt-3 space-y-2.5">
+                    {pillar.items.map((item) => (
+                      <li key={item} className="text-[0.9rem] leading-snug text-cream/75">
+                        <span className="text-cream/40" aria-hidden>
+                          /{" "}
+                        </span>
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               ))}
-            </ul>
-          </div>
-
-          <div>
-            <h3 className="font-display text-[clamp(2rem,7vw,3.25rem)] font-normal uppercase leading-[0.95] tracking-[0.01em] text-cream">
-              Focus
-            </h3>
-            <p className="mt-4 text-[0.9rem] leading-snug text-cream/75">
-              {program.focus.join(" · ")}
-            </p>
+            </div>
           </div>
 
           <div>

@@ -39,18 +39,17 @@ export function useScrollReveal(
 
     gsap.set(lines, { yPercent });
 
+    let played = false;
     const play = () => {
-      if (!tween) {
-        tween = gsap.to(lines, {
-          yPercent: 0,
-          duration,
-          ease: "power3.out",
-          stagger,
-          overwrite: true,
-        });
-      } else {
-        tween.play(0);
-      }
+      if (played) return;
+      played = true;
+      tween = gsap.to(lines, {
+        yPercent: 0,
+        duration,
+        ease: "power3.out",
+        stagger,
+        overwrite: true,
+      });
     };
 
     trigger = ScrollTrigger.create({
@@ -59,21 +58,16 @@ export function useScrollReveal(
       once: true,
       invalidateOnRefresh: true,
       onEnter: play,
-      // After pin-spacer refresh, if already past start, still play
+      // After pin-spacer refresh, play once if we already passed start
       onRefresh: (self) => {
-        if (self.progress > 0 || self.isActive) play();
+        if (!played && (self.progress > 0 || self.isActive)) play();
       },
     });
 
-    const refresh = () => ScrollTrigger.refresh();
-    const raf = requestAnimationFrame(refresh);
-    const t = window.setTimeout(refresh, 160);
-    window.addEventListener("load", refresh, { once: true });
-    document.fonts?.ready?.then(refresh).catch(() => {});
+    // Don't call ScrollTrigger.refresh() per instance — Culture / App
+    // already refresh after layout shifts. Extra refreshes snap scrub tweens.
 
     return () => {
-      cancelAnimationFrame(raf);
-      window.clearTimeout(t);
       trigger?.kill();
       tween?.kill();
       gsap.set(lines, { clearProps: "transform" });

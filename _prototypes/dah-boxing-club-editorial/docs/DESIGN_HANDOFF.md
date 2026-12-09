@@ -29,15 +29,15 @@ This package delivers an **implementation-ready** editorial landing prototype: r
 
 | Order | Section | Anchor | Notes |
 |------:|---------|--------|-------|
-| — | Hero | `#top` | Brand-first; Explore / Skip to programs |
+| — | Hero | `#top` | Brand-first; Explore current programs |
 | 01 | Current programs | `#programs` | 1–3 modules; commercial facts always visible |
 | 02 | Our purpose | `#purpose` | Permanent club narrative begins |
 | 03 | Our culture | `#culture` | Pinned scrub stack |
 | 04 | The challenge | `#challenge` | Typography A/B/C |
 | — | Resilience | `#resilience` | Culmination pin inside Challenge |
 | 05 | Your coach | `#coach` | `CoachCredibility` |
-| 06 | Our seasons | `#seasons` | |
-| 07 | FAQ | `#faq` | |
+| 06 | Our seasons | `#seasons` | Compact journey editorial — purpose vs workouts; signature retained |
+| 07 | FAQ | `#faq` | Objection-handling accordion + contact block; commercial answers from program config |
 | — | Final CTA + footer | — | CTA from program list |
 
 **Approved — do not redesign without a new brief:** Explore current programs, full-season schedule dropdown, How we train, Program details expand.

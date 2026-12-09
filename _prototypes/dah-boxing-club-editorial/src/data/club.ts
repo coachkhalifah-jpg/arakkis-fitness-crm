@@ -8,6 +8,8 @@ export type Accent = "orange";
 export type ClubContent = {
   slug: string;
   shortName: string;
+  /** Formal mark for compact chrome (nav / menu eyebrow). */
+  formalName: string;
   name: string;
   organization: string;
   tagline: string;
@@ -40,8 +42,12 @@ export type ClubContent = {
     body: string[];
   };
   seasons: {
+    /** Primary section promise — developmental journey, not calendar filler */
     headlineLines: string[];
+    /** Editorial body — season vs workouts; org-agnostic */
     body: string[];
+    /** Quiet brand signature retained under the editorial stack */
+    signatureLines: string[];
   };
   finalCta: {
     lines: string[];
@@ -51,8 +57,9 @@ export type ClubContent = {
 export const club: ClubContent = {
   slug: "dah",
   shortName: "DAH",
+  formalName: "Dar Al-Hijrah",
   name: "DAH Boxing Club",
-  organization: "Community Boxing Clubs",
+  organization: "Dar Al-Hijrah",
   tagline: "Community boxing & fitness",
   locationLabel: "Falls Church, VA",
   seasonLabel: "Winter 2027",
@@ -77,10 +84,13 @@ export const club: ClubContent = {
     stack: [
       { kind: "display", text: "Everyone Starts", emphasize: true },
       { kind: "display", text: "Somewhere." },
-      { kind: "copy", text: "Regardless of experience" },
       {
         kind: "copy",
-        text: "All we ask is that you show up with respect, kindness and humility.",
+        text: "Where you begin matters less than your willingness to learn.",
+      },
+      {
+        kind: "copy",
+        text: "We ask three things of everyone who trains with us.",
       },
       { kind: "display", text: "Respect." },
       { kind: "display", text: "Kindness." },
@@ -88,20 +98,23 @@ export const club: ClubContent = {
     ],
   },
   challenge: {
-    headlineLines: ["It won't always", "be easy.", "Nor should it be."],
+    headlineLines: ["It won't always", "be easy."],
     body: [
+      "Nor should it be.",
       "But you don't have to be strong, fit or experienced to begin.",
       "We'll meet you where you are and challenge you to go a little further each week.",
       "Keep showing up. Keep putting in the work.",
-      "You'll build more than strength and endurance.",
+      "You'll develop more than strength and endurance.",
     ],
   },
   seasons: {
-    headlineLines: ["Different seasons.", "Different challenges.", "One community."],
+    headlineLines: ["Something to", "work towards."],
     body: [
-      "Each season gives us a new opportunity to learn, develop and challenge ourselves together.",
-      "Our programs are designed around the needs, goals and routines of our community, with a clear beginning, a purpose and something to work towards.",
+      "There's a difference between working out and training.",
+      "Training means having a purpose. A direction. Something you're working towards.",
+      "That's why we train in seasons. Each one presents a new opportunity to learn, refine our skills and discover what we're capable of.",
     ],
+    signatureLines: ["Different seasons.", "Different challenges.", "One community."],
   },
   finalCta: {
     lines: ["Come here.", "Get stronger.", "Together."],

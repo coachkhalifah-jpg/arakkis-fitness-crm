@@ -193,20 +193,20 @@ export function Nav() {
             : "border-b border-transparent bg-transparent"
         }`}
       >
-        <div className="mx-auto flex h-14 max-w-lg items-center justify-between px-[var(--spacing-gutter)] md:max-w-none md:px-[var(--spacing-gutter)]">
+        <div className="mx-auto flex h-14 w-full max-w-none items-center justify-between gap-3 px-[var(--spacing-gutter)]">
           <a
             href="#top"
-            className={`text-[0.7rem] font-semibold uppercase tracking-[0.14em] transition-colors ${mark}`}
+            className={`min-w-0 shrink pr-2 text-[0.58rem] font-semibold uppercase leading-snug tracking-[0.08em] transition-colors sm:text-[0.65rem] sm:tracking-[0.12em] md:text-[0.7rem] md:tracking-[0.14em] ${mark}`}
             onClick={() => {
               if (openRef.current) closeMenu();
             }}
           >
-            {club.shortName} / Boxing Club
+            {club.formalName} / Boxing Club
           </a>
-          <div className="flex items-center gap-5">
+          <div className="flex shrink-0 items-center gap-4 sm:gap-5">
             <a
               href="#programs"
-              className={`text-[0.7rem] font-semibold uppercase tracking-[0.14em] transition-colors ${action}`}
+              className={`text-[0.65rem] font-semibold uppercase tracking-[0.12em] transition-colors sm:text-[0.7rem] sm:tracking-[0.14em] ${action}`}
               onClick={() => {
                 if (openRef.current) closeMenu();
               }}
@@ -219,7 +219,7 @@ export function Nav() {
               aria-label={open ? "Close menu" : "Open menu"}
               aria-expanded={open}
               aria-controls={titleId}
-              className={`text-[0.7rem] font-semibold uppercase tracking-[0.14em] transition-colors ${action}`}
+              className={`text-[0.65rem] font-semibold uppercase tracking-[0.12em] transition-colors sm:text-[0.7rem] sm:tracking-[0.14em] ${action}`}
               onClick={() => (open ? closeMenu() : openMenu())}
             >
               Menu
@@ -243,8 +243,8 @@ export function Nav() {
           <div className="relative z-10 flex h-full flex-col px-[var(--spacing-gutter)] pt-6 pb-[max(2rem,env(safe-area-inset-bottom))]">
             <div className="flex items-start justify-between gap-4">
               <div className="min-w-0 overflow-hidden">
-                <p className="text-[0.65rem] font-semibold uppercase tracking-[0.16em] text-ink/45">
-                  {club.shortName} / Boxing Club
+                <p className="text-[0.65rem] font-semibold uppercase tracking-[0.14em] text-ink/45">
+                  {club.formalName} / Boxing Club
                 </p>
                 <p
                   ref={titleRef}

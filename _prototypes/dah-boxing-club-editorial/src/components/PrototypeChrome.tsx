@@ -1,21 +1,12 @@
 import type { ProgramCount } from "../data/programs";
 
-export type ChallengeType = "a" | "b" | "c";
-
 type Props = {
   programCount: ProgramCount;
   onProgramCount: (n: ProgramCount) => void;
-  challengeType: ChallengeType;
-  onChallengeType: (t: ChallengeType) => void;
 };
 
 /** Local design QA only — not part of the club page chrome. */
-export function PrototypeChrome({
-  programCount,
-  onProgramCount,
-  challengeType,
-  onChallengeType,
-}: Props) {
+export function PrototypeChrome({ programCount, onProgramCount }: Props) {
   return (
     <div className="pointer-events-none fixed bottom-3 left-3 z-[80] max-w-[calc(100vw-1.5rem)]">
       <div
@@ -37,32 +28,6 @@ export function PrototypeChrome({
                 onClick={() => onProgramCount(n)}
               >
                 {n}
-              </button>
-            ))}
-          </div>
-        </div>
-
-        <div>
-          <p className="text-[0.6rem] font-semibold uppercase tracking-[0.16em] text-muted">
-            Challenge type
-          </p>
-          <div className="mt-1.5 flex gap-1">
-            {(
-              [
-                ["a", "A"],
-                ["b", "B"],
-                ["c", "C"],
-              ] as const
-            ).map(([id, label]) => (
-              <button
-                key={id}
-                type="button"
-                className={`px-2.5 py-1 text-[0.7rem] font-semibold uppercase tracking-[0.1em] ${
-                  challengeType === id ? "bg-orange text-ink" : "bg-transparent text-ink/55"
-                }`}
-                onClick={() => onChallengeType(id)}
-              >
-                {label}
               </button>
             ))}
           </div>

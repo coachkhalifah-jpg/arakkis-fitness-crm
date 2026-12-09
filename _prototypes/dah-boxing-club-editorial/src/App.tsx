@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { PrototypeChrome, type ChallengeType } from "./components/PrototypeChrome";
+import { PrototypeChrome } from "./components/PrototypeChrome";
 import { Nav } from "./components/Nav";
 import { club } from "./data/club";
 import { programsForCount, type ProgramCount } from "./data/programs";
@@ -18,18 +18,12 @@ import { useScrollTriggerRefresh } from "./lib/useScrollTriggerRefresh";
 export default function App() {
   useLenis();
   const [programCount, setProgramCount] = useState<ProgramCount>(1);
-  const [challengeType, setChallengeType] = useState<ChallengeType>("a");
   const programs = programsForCount(programCount);
-  useScrollTriggerRefresh(`${programCount}-${challengeType}`);
+  useScrollTriggerRefresh(`${programCount}`);
 
   return (
     <div className="min-h-svh bg-cream font-sans text-ink antialiased">
-      <PrototypeChrome
-        programCount={programCount}
-        onProgramCount={setProgramCount}
-        challengeType={challengeType}
-        onChallengeType={setChallengeType}
-      />
+      <PrototypeChrome programCount={programCount} onProgramCount={setProgramCount} />
       <Nav />
       <main>
         <Hero />
@@ -38,10 +32,10 @@ export default function App() {
         <Program key={`programs-${programCount}`} programs={programs} />
         <Purpose />
         <Culture />
-        <Challenge key={`challenge-${challengeType}`} type={challengeType} />
+        <Challenge />
         <Coach />
         <Seasons />
-        <Faq />
+        <Faq programs={programs} />
         <FinalCta programs={programs} />
       </main>
       <footer className="flex flex-wrap items-center justify-between gap-3 bg-ink px-[var(--spacing-gutter)] py-6 text-[0.65rem] uppercase tracking-[0.14em] text-cream/45">

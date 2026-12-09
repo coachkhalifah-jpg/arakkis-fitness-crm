@@ -129,7 +129,6 @@ export function useCodegridSlide(ref: RefObject<HTMLElement | null>, options: Op
 
     const boot = () => {
       run();
-      requestAnimationFrame(() => ScrollTrigger.refresh());
     };
 
     const fontsReady = document.fonts?.ready;
@@ -139,11 +138,21 @@ export function useCodegridSlide(ref: RefObject<HTMLElement | null>, options: Op
       boot();
     }
 
-    window.addEventListener("resize", boot);
+    // Invalidate geometry only — full rebuild on resize fought Culture's pin
+    // and made Challenge scrub / neighboring slides snap or skip.
+    let resizeTimer = 0;
+    const onResize = () => {
+      window.clearTimeout(resizeTimer);
+      resizeTimer = window.setTimeout(() => {
+        if (!cancelled) ScrollTrigger.refresh();
+      }, 150);
+    };
+    window.addEventListener("resize", onResize);
 
     return () => {
       cancelled = true;
-      window.removeEventListener("resize", boot);
+      window.clearTimeout(resizeTimer);
+      window.removeEventListener("resize", onResize);
       teardown();
     };
   }, [ref, split, start, end, duration, stagger, delay, scrub, pin]);

@@ -75,7 +75,11 @@ export function CoachCredibility({
           <p className="text-[0.65rem] font-semibold uppercase tracking-[0.14em] text-muted">
             Biography
           </p>
-          <p className="mt-2">{coach.biography}</p>
+          <div className="mt-2 space-y-3">
+            {coach.biography.map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
+          </div>
         </div>
 
         {coach.qualifications.length > 0 ? (

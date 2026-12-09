@@ -25,7 +25,7 @@ Prototype path: `_prototypes/dah-boxing-club-editorial/src`
 |---------------------|------|-------------|
 | `Program` section + `ProgramModule` | `sections/Program.tsx` | One module per offer; facts grid, schedule, details, CTAs. Scales 1–N. |
 | Schedule disclosure | inside `ProgramModule` | Independent of Program details. |
-| Program details | inside `ProgramModule` | Objectives, Included, Focus, How we train, How to Begin → trial CTA. |
+| Season / what’s included | inside `ProgramModule` | What you’ll learn, Learn·Practice·Progress, How we train, How to Begin → trial CTA. |
 | `FinalCta` | `sections/FinalCta.tsx` | Uses `primaryCtaHref` / `primaryCtaLabel` from programs list. |
 
 ## Narrative sections
@@ -38,8 +38,9 @@ Prototype path: `_prototypes/dah-boxing-club-editorial/src`
 | `Challenge` | `sections/Challenge.tsx` | Types A/B/C + Resilience culmination. |
 | `Coach` | `sections/Coach.tsx` | Thin section wrapper. |
 | **`CoachCredibility`** | `components/CoachCredibility.tsx` | **Reusable:** name band ± portrait, tagline, bio, qualifications, methodology, beginners. |
-| `Seasons` | `sections/Seasons.tsx` | Headline + body. |
-| `Faq` | `sections/Faq.tsx` | Accordion list from `data/faqs.ts`. |
+| `Challenge` | `sections/Challenge.tsx` | Intimate / Quiet locked — centered; Resilience peak; short mask pin. |
+| `Seasons` | `sections/Seasons.tsx` | Journey promise (“Something to work towards.”), editorial body, progression motif, brand signature. |
+| `Faq` | `sections/Faq.tsx` | Objection-handling accordion from `faqsForPrograms` + contact block (no placeholder email). |
 
 ## Data contracts (preferred over hardcoding)
 
@@ -49,7 +50,7 @@ Prototype path: `_prototypes/dah-boxing-club-editorial/src`
 | `CoachContent` | `data/coach.ts` |
 | `ProgramOffer`, `programsForCount` | `data/programs.ts` |
 | `NavGroup`, `navGroups` | `data/nav.ts` |
-| FAQ entries | `data/faqs.ts` |
+| FAQ entries | `data/faqs.ts` | Shared policies + program/seasonal answers derived from `ProgramCommercial` |
 
 ## Motion helpers (not visual components)
 
