@@ -1,0 +1,18 @@
+{
+  "name": "dah-boxing-club-boutique-prototype",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "DAH Boxing Club boutique landing adapted from Coach's Codegrid lemon-bureau template.",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 5175",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 5175",
+    "host": "vite --host"
+  },
+  "dependencies": {
+    "gsap": "^3.15.0",
+    "lenis": "1.3.15",
+    "vite": "^8.0.8"
+  }
+}
