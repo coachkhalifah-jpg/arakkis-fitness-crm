@@ -1,30 +1,31 @@
-# Club template guide — launch a new boxing club page
+# Club template guide — add a boxing club to the marketing site
 
-**Audience:** AI agents and developers  
-**Design-of-record:** DAH editorial (`docs/DESIGN_SYSTEM.md`)  
-**Pareto path:** copy this Vite app → swap data + assets → ship. Do not rebuild.
+**Audience:** AI agents, developers, Sheets register operators  
+**Design-of-record:** [`DESIGN_SYSTEM.md`](./DESIGN_SYSTEM.md)  
+**Domains:** Marketing = `coachkhalifah.com`; booking tip = `arakkis.com` (absolute CTAs only).  
+**Stack:** Keep Vite + React + Tailwind + GSAP + Lenis. **No** Next.js migration, **no** CMS for launch.  
+**Pareto:** One marketing SPA → content pack + `/clubs/<slug>` route. Do not redesign DAH.
+
+**Freeze:** [`../export/DAH_CONTENT_PACK.json`](../export/DAH_CONTENT_PACK.json).  
+**Reconcile table:** [`PUBLISHING_RECONCILIATION.md`](./PUBLISHING_RECONCILIATION.md).  
+**Hosting / DNS / production deploy:** Deployment agent documentation + [PR #100](https://github.com/coachkhalifah-jpg/arakkis-fitness-crm/pull/100) only — do not invent or duplicate here.
 
 ---
 
-## 1. Fastest way to create another club page
+## 1. Recommended reuse strategy (production)
 
-```bash
-# From repo root
-cp -R _prototypes/dah-boxing-club-editorial _prototypes/<slug>-boxing-club-editorial
-cd _prototypes/<slug>-boxing-club-editorial
-# Edit data + public assets (below)
-npm install && npm run dev
-```
+Future boxing clubs belong on the **same** marketing website:
 
-Then:
+| Step | Action |
+|------|--------|
+| 1 | Keep one Vite marketing app (`_prototypes/dah-boxing-club-editorial` → production SPA). |
+| 2 | Add a content pack: `src/data/*` (or Sheets → codegen) + `public/` assets for the slug. |
+| 3 | Expose the page at `/clubs/<slug>` (DAH ships at `/clubs/dah`). Soft-launch SPA router is on the deployment branch / PR #100. |
+| 4 | Wire tip CTAs with absolute `arakkis.com` URLs; gate hard registration until legal + live slug. |
+| 5 | Update the Google Sheets Website Content & Publishing Register to match the freeze. |
 
-1. Replace content in `src/data/*.ts` (see §3).  
-2. Replace `public/` artwork and portrait.  
-3. Update `index.html` `<title>` / meta description.  
-4. Remove or hide `PrototypeChrome` in `App.tsx` before publish.  
-5. Run QA checklist (§7) and publish (§8).
-
-**Do not** fork motion/layout CSS unless the brief requires it. Prefer content changes only.
+**Do not** create a separate production application per club.  
+`cp -R` of this folder is acceptable only for **local design experiments** — not for production hosting.
 
 ---
 
@@ -34,34 +35,29 @@ Then:
 
 | Field | Where | Notes |
 |-------|-------|-------|
-| Club slug / short / formal / full names | `data/club.ts` | e.g. `dah`, `DAH`, `Dar Al-Hijrah`, `DAH Boxing Club` |
-| Organization, tagline, location, season label | `club.ts` | Season label appears in programs chrome |
-| Contact email + `mailto:` href | `club.ts` (`contactEmail`, `contactHref`, `explore.contactHref`) | **Never** ship `example.com` |
-| Legal href | `club.ts` | Real policy URL when available |
-| Explore destinations | `club.ts` → `explore` + `data/nav.ts` | Coach, clubs, events, account |
-| Purpose lines + copy | `club.ts` → `purpose` | Display stack |
-| Culture stack | `club.ts` → `culture.stack` | Mix `display` / `copy`; one `emphasize` lead |
-| Challenge headlines, body, culmination lead | `club.ts` → `challenge` | Quiet treatment expected |
-| Seasons headlines, body, signature | `club.ts` → `seasons` | |
-| Final CTA lines | `club.ts` → `finalCta` | |
-| ≥1 program offer | `data/programs.ts` | See §3 |
-| Coach name, role, tagline, bio | `data/coach.ts` | No invented testimonials |
-| Campaign hero art | `public/flyer-art.jpg` (or update `campaignArtSrc`) | Full-bleed capable |
-| Page title | `index.html` | |
+| Club slug | `club.ts` + route `/clubs/<slug>` | e.g. `dah` |
+| Short / formal / full names | `club.ts` | Nav / hero |
+| Organization, tagline, location, season label | `club.ts` | |
+| Contact | Sheets + env / `club.ts` | **Never** `example.com`; soft-launch may omit until approved |
+| Legal | Absolute tip legal URL when wired | Soft-launch: tip `/legal/…` per deployment agent |
+| Explore destinations | `nav.ts` + tip absolute helpers | Tip events / manage-bookings; marketing `/clubs` |
+| Purpose / culture / challenge / seasons / final CTA | `club.ts` | Quiet Challenge treatment |
+| ≥1 program | `programs.ts` | Soft launch: **1** (Fight Within) |
+| Coach | `coach.ts` | No invented testimonials |
+| Campaign art | `public/` + `campaignArtSrc` | Full-bleed |
+| Document title | `index.html` / route meta | |
 
 ### Strongly recommended
 
 | Asset | Path |
 |-------|------|
-| Coach portrait (authentic) | `public/coach-portrait.jpg` + `coach.portraitSrc` |
-| Campaign alt text | `club.campaignArtAlt` |
-| Verified contact already in FAQ block | `faqContactBlock({ contactHref })` auto-enables when not placeholder |
+| Coach portrait | `public/coach-portrait.jpg` |
+| Campaign alt | `club.campaignArtAlt` (empty in current freeze — fill in Sheets) |
 
-### Optional
+### Optional / QA-only
 
-- Extra programs (2–3) for hierarchy stress — default ship **1** unless Product says otherwise.  
-- Ramadan schedule block via `ProgramCommercial.ramadanTraining`.  
-- Seasonal note on program module.
+- Extra programs (2–3) in data for hierarchy stress — **not** soft-launch ship.  
+- Ramadan block via `ProgramCommercial.ramadanTraining`.
 
 ---
 
@@ -69,29 +65,21 @@ Then:
 
 ### Programs — `src/data/programs.ts`
 
-Each `ProgramOffer` includes:
+Edit commercial source fields; derived display strings (`pricingInstallments`, `trialOffer`, `howToBegin`, `seasonalNote`) come from `commercial`.
 
-- Identity: `id`, `indexLabel`, `meta`, `name`, `titleLines`, `lede`
-- Season window: `seasonStart`, `seasonEnd`, `seasonLabel`, `scheduleSummary`, `scheduleFull[]`
-- Audience / experience / location / capacity
-- `commercial: ProgramCommercial` — weeks, price labels, installments, trial, Ramadan
-- Details: `whatYoullLearn`, `seasonIncluded`, `trainingMethod`, `howToBegin`
-- CTA: `registerHref`, `ctaLabel`, `pricingDisclaimer`
+**DAH freeze ship program:** The Fight Within — Winter 2027, Jan 14–Apr 1, 2027.  
+**Unverified in freeze:** price `$207` / installments, venue TBD\*, `registerHref` placeholder. Flag in Sheets until Product confirms.
 
-Helpers: `programsForCount(1|2|3)`, `derivedFromCommercial()`, FAQ answers pull from commercial.
-
-**Seasonal narrative** (not calendar UI) lives in `club.seasons` — keep org-agnostic journey copy unless Product wants club-specific language.
+Open Floor / Footwork Lab = prototype alternates only.
 
 ### FAQ — `src/data/faqs.ts`
 
-- Shared objection list + program-derived payment/trial/Ramadan answers.  
-- Contact footer: `faqContactBlock` — suppresses placeholder emails.  
-- Mark legal-sensitive answers (`legalReviewRequired`) when needed.
+Shared policies + derived payment / trial / Ramadan.  
+`withdraw` → `legalReviewRequired: true` — legal must approve before marketing reliance.
 
 ### Nav — `src/data/nav.ts`
 
-- Club chapter hashes `#programs` … `#faq`  
-- Explore stubs — replace with real Arakkis / club routes before public launch.
+In-page hashes stay club-local. Explore group must use **absolute tip origins** in production (see PR #100), not relative `/events` stubs from the tip freeze alone.
 
 ---
 
@@ -99,13 +87,11 @@ Helpers: `programsForCount(1|2|3)`, `derivedFromCommercial()`, FAQ answers pull 
 
 | Change | How |
 |--------|-----|
-| Logo / wordmark in nav | Today: text mark from `formalName` in `Nav.tsx`. Swap to SVG only with a brief. |
-| Accent color | Token `--color-orange` in `styles.css`. Keep single-accent system. |
-| Cream / ink | `--color-cream`, `--color-ink` — change only with design approval. |
-| Fonts | Locked stack: Anton / Satoshi / Switzer / Amiri. New clubs should keep this unless briefed. |
-| Hero campaign art | Replace file at `campaignArtSrc`; keep high-contrast subject; orange-on-orange type is why **Club.** is cream. |
-| Bismillah | Keep Amiri + `\uFDFD` unless religious/branding decision says otherwise. |
-| Coach portrait | Authentic photo only; omit `portraitSrc` to collapse plate. |
+| Wordmark | Text from `formalName` unless briefed for SVG |
+| Accent / cream / ink | Tokens in `styles.css` — design approval required to change |
+| Fonts | Anton / Satoshi / Switzer / Amiri locked |
+| Hero art | Replace asset; keep cream **Club.** for contrast |
+| Bismillah | Amiri + `U+FDFD` unless brand decision says otherwise |
 
 ---
 
@@ -113,91 +99,67 @@ Helpers: `programsForCount(1|2|3)`, `derivedFromCommercial()`, FAQ answers pull 
 
 | Need | Reuse |
 |------|-------|
-| Full club landing | Entire section tree in `App.tsx` |
-| Coach block on Coach Khalifah homepage | `components/CoachCredibility.tsx` + `data/coach.ts` + coach CSS in `styles.css` |
-| FAQ accordion | `Accordion` + `faqsForPrograms` |
-| Section kickers / reveals | `SectionLabel`, `RevealText`, `CodegridSlide` |
-| Motion | Existing hooks — do not add a second scroll library |
+| Club landing | Section tree + data pack + `/clubs/<slug>` |
+| Coach homepage block | `CoachCredibility` + coach data + coach CSS |
+| FAQ | `Accordion` + `faqsForPrograms` |
+| Motion | Existing GSAP/Lenis hooks only |
 
-Import paths stay relative within the prototype; for Arakkis app reuse, copy component + tokens into the product design-system stream when Product schedules that work (not this prototype).
-
----
-
-## 6. Registration & navigation links
-
-| Link | Configure in |
-|------|----------------|
-| Book free trial / register | `programs[].registerHref`, `ctaLabel` |
-| Final CTA primary | Derived from programs list (`FinalCta`) |
-| Header Programs | Hard hash `#programs` in `Nav.tsx` |
-| Menu club chapters | `data/nav.ts` |
-| Menu explore | `club.explore.*` + `nav.ts` |
-| Contact | `club.contactHref` (footer, menu, FAQ, Final CTA) |
-| Legal | `club.legalHref` |
-
-Wire `registerHref` to real Arakkis registration only when legal gate / Participation acknowledgment allows production signup.
+Do not copy components into Arakkis tip unless Product schedules a separate Eng decision.
 
 ---
 
-## 7. Minimum responsive & functional QA
+## 6. Registration & navigation
+
+| Link | Production rule |
+|------|-----------------|
+| Register / trial | Absolute tip URL **only** when live `public_slug` verified **and** Participation legally APPROVED (`VITE_PUBLIC_REGISTRATION_ENABLED` on soft-launch branch). Soft CTA otherwise. |
+| Legal | Tip legal document URL |
+| Events / manage booking | Tip absolute paths |
+| Contact | Approved mailto/https only |
+| Programs header | `#programs` |
+
+**Mandatory:** Production registration remains blocked until the Participation acknowledgment is legally approved. Marketing deploy ≠ registration open.
+
+---
+
+## 7. PrototypeChrome (mandatory production rule)
+
+- `PrototypeChrome` is **design QA only**.  
+- Production / soft-launch marketing builds: **remove or leave gated off** (soft-launch branch: `VITE_PROTOTYPE_CHROME` must not be `true`).  
+- Never ship the bottom-left 1/2/3 program or Challenge A/B/C toggles to `coachkhalifah.com`.
+
+---
+
+## 8. Minimum QA (marketing)
 
 Phone (~390) + desktop (~1280):
 
-- [ ] Hero: brand readable; Bismillah complete; cream **Club.**; Explore works  
-- [ ] No horizontal overflow  
-- [ ] Programs: facts visible; schedule + details expand; trial CTA  
-- [ ] Culture: pin scrub OK; “Everyone Starts” final **S** fully visible  
-- [ ] Challenge Quiet + Resilience; no long empty scroll; no blank cream flashes on iPhone  
-- [ ] Coach: portrait∥name; role close to bio  
-- [ ] Seasons / FAQ (12) / Final CTA / footer contact  
-- [ ] Menu: open/close, focus, Esc; explore links correct  
-- [ ] `prefers-reduced-motion`: no broken layout  
-- [ ] PrototypeChrome **gone** on ship build  
-- [ ] No `example.com` / placeholder mailto  
+- [ ] Hero brand + Bismillah + cream **Club.**  
+- [ ] No horizontal overflow; Quiet Challenge + Resilience OK on iPhone (no blank cream flashes)  
+- [ ] Culture “Everyone Starts” final **S** visible  
+- [ ] One ship program; commercial facts visible; soft or hard CTA honest  
+- [ ] PrototypeChrome **absent**  
+- [ ] No `example.com` / invented register slug  
+- [ ] Tip absolute links resolve to intended tip origin  
+- [ ] `prefers-reduced-motion` layout intact  
 
 ---
 
-## 8. Publishing checklist
+## 9. Publishing checklist
 
-1. Content + assets reviewed by Coach / Product.  
-2. Legal-sensitive FAQ approved or flagged.  
-3. Contact email verified.  
-4. Chrome removed; `npm run build` succeeds.  
-5. Commit on a `cursor/*-f642` branch; PR into default when ready.  
-6. Grok Build: `publish-app` from `_prototypes/<slug>-boxing-club-editorial` (or merge so Auto-Publish updates live).  
-7. Soft launch: private OK; set **public** only when QR/share requires it.  
-8. Smoke live URL on iPhone Safari + desktop.
+### Content (this kit + Sheets)
 
----
+1. Sheets register updated from content pack freeze (or vice versa — one source of truth per field).  
+2. Legal-sensitive FAQ flagged / approved.  
+3. Unverified commercial fields marked provisional.  
+4. PrototypeChrome off; `npm run build` succeeds.
 
-## 9. Reusable configuration model (Pareto)
+### Production deploy (deployment agent — do not invent)
 
-### Current (preferred — zero architecture)
+5. Follow deployment agent soft-launch / production runbooks (hosting, DNS, SPA rewrites, env vars).  
+6. Smoke `https://coachkhalifah.com/clubs/dah` (or interim host URL from that kit) on iPhone Safari + desktop.  
+7. Keep tip registration gated until legal APPROVED + live slug.
 
-Club configuration **is** the five modules:
+### Historical only (not production)
 
-```
-src/data/club.ts
-src/data/coach.ts
-src/data/programs.ts
-src/data/faqs.ts
-src/data/nav.ts
-public/*
-```
-
-Agents should treat these as the only edit surface for a new club.
-
-### Optional small refactor (not implemented — propose only)
-
-If many clubs ship soon, a **content pack** folder avoids copying the whole Vite app:
-
-```
-_prototypes/club-landing-editorial/     # shared shell (one copy)
-_prototypes/clubs/<slug>/
-  content/   # the five data modules
-  public/    # art + portrait
-```
-
-Shell imports `clubs/<slug>/content`. **Only do this** when a second club is in progress — premature abstraction costs more than `cp -R` today.
-
-**Do not** add CMS, monorepo packages, or a second design system for this prototype track.
+- Grok Build `publish-app` / Auto-Publish to `*.apps.grok.bot` — prototype preview path used during design QA.

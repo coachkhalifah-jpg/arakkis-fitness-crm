@@ -1,9 +1,18 @@
 # DAH Boxing Club — Design system (design-of-record)
 
-**Status:** Approved after final QA (soft-launch ready).  
+**Status:** Frozen design-of-record. Quiet/Intimate Challenge **approved**.  
 **Source app:** `_prototypes/dah-boxing-club-editorial`  
-**Live reference:** `https://dah-boxing-club.apps.grok.bot`  
-**Do not redesign this page** without a new Product brief. Extract and reuse.
+**Marketing site:** `coachkhalifah.com` (separate from Arakkis tip at `arakkis.com`)  
+**Production route:** `/clubs/dah`  
+**Stack (preserve):** Vite + React + Tailwind + GSAP + Lenis — **do not** migrate into Arakkis or Next.js.  
+**Content ops:** External Google Sheets Website Content & Publishing Register (no CMS required for launch).  
+**Do not redesign** without a new Product brief.
+
+**Freeze / export:** [`../export/DAH_CONTENT_PACK.json`](../export/DAH_CONTENT_PACK.json) (commit `1b6f8c7`, Prettier `b254ca7`).  
+**Publishing reconciliation:** [`PUBLISHING_RECONCILIATION.md`](./PUBLISHING_RECONCILIATION.md).  
+**Hosting / DNS / deploy:** Deployment agent docs only — see that kit and [PR #100](https://github.com/coachkhalifah-jpg/arakkis-fitness-crm/pull/100). Do not invent infrastructure here.
+
+**Historical preview:** `https://dah-boxing-club.apps.grok.bot` (Grok Build) — prototype soft-launch validation, **not** the production publishing path.
 
 Companion docs: [`DESIGN_TOKENS.md`](./DESIGN_TOKENS.md), [`COMPONENT_INVENTORY.md`](./COMPONENT_INVENTORY.md), [`INTERACTIONS_AND_RESPONSIVE.md`](./INTERACTIONS_AND_RESPONSIVE.md), [`CLUB_TEMPLATE_GUIDE.md`](./CLUB_TEMPLATE_GUIDE.md).
 
@@ -21,7 +30,7 @@ Companion docs: [`DESIGN_TOKENS.md`](./DESIGN_TOKENS.md), [`COMPONENT_INVENTORY.
 | Mobile-first mass | Display type stays large on phones; do not shrink Culture/Purpose floors below desktop intent. |
 | No dashboard chrome | Avoid card grids, pill clusters, stat strips, multi-layer shadows, purple gradients. |
 
-**Locked brand moments (DAH):** Amiri Bismillah (`U+FDFD`); cream **Club.** on hero; Quiet/Intimate Challenge; coach portrait optical lock with Anton name stack.
+**Locked brand moments (DAH):** Amiri Bismillah (`U+FDFD`); cream **Club.** on hero; **Quiet/Intimate Challenge** (approved); coach portrait optical lock with Anton name stack.
 
 ---
 
@@ -78,7 +87,7 @@ All paths under `_prototypes/dah-boxing-club-editorial/src/`.
 |-------|------|-------|
 | App shell | `App.tsx` | Lenis + section order; footer Contact/Legal |
 | Nav + menu | `components/Nav.tsx` | Fixed header; full-screen menu from `data/nav.ts` |
-| PrototypeChrome | `components/PrototypeChrome.tsx` | **QA only — do not ship** |
+| PrototypeChrome | `components/PrototypeChrome.tsx` | **Local QA only — must be removed or env-gated off in production** |
 
 ### Primitives
 
@@ -143,7 +152,7 @@ Rules:
 | `ScrollTrigger.config({ ignoreMobileResize: true })` | `useLenis` | iOS URL-bar thrash |
 | Hero pin scrub | `Hero.tsx` | Diagonal clip expand; `pinType: fixed` on touch |
 | Culture pin scrub | `Culture.tsx` | ~1× `innerHeight`; lead/mask padding for Anton side-bearings |
-| Challenge Quiet | `Challenge.tsx` | Centered Switzer head; Resilience Anton pin (short) |
+| Challenge Quiet | `Challenge.tsx` | Centered Switzer head; Resilience Anton pin (short) — **approved treatment** |
 | Reveal / slide | `RevealText`, `CodegridSlide` | Play-once or scrub; `kill(true)` before unmount |
 | Refresh | `useScrollTriggerRefresh` | After programs expand / layout shift |
 | Reduced motion | All motion hooks | Skip Lenis/pins/scrubs; show end state |
@@ -163,7 +172,7 @@ Rules:
 | 04 | Challenge → Resilience | Ink | Quiet centered; orange Resilience peak |
 | 05 | Coach | Cream | Portrait∥name; tight role→bio |
 | 06 | Seasons | Cream | Satoshi chapter + signature |
-| 07 | FAQ | Ink | 12 Qs + verified contact |
+| 07 | FAQ | Ink | 12 Qs + contact block |
 | — | Final CTA | Orange | Switzer chapter lines + primary CTA |
 | — | Footer | Ink | Contact / Legal |
 
@@ -176,7 +185,7 @@ Kickers: `NN / Title` via `SectionLabel` (Switzer, uppercase, tracking ~0.12–0
 ### Reuse as-is (structure / components)
 
 - All section components, Nav, Accordion, CoachCredibility, Reveal/Codegrid primitives
-- Tokens in `styles.css`, motion hooks, Vite/Tailwind shell
+- Tokens in `styles.css`, motion hooks, Vite/Tailwind/GSAP/Lenis shell
 - FAQ engine (`faqsForPrograms`, `faqContactBlock`) driven by `ProgramCommercial`
 
 ### Club-specific (content / assets)
@@ -191,35 +200,40 @@ Kickers: `NN / Title` via `SectionLabel` (Switzer, uppercase, tracking ~0.12–0
 | Campaign art | `public/flyer-art.jpg` (and related) |
 | Page title / meta | `index.html` |
 
-Coach Khalifah **homepage** can import `CoachCredibility` + tokens/motion without cloning the full landing.
+**Future clubs** belong on the **same** marketing SPA at `/clubs/<slug>` — content pack + route, not a separate production app. See [`CLUB_TEMPLATE_GUIDE.md`](./CLUB_TEMPLATE_GUIDE.md).
 
-**Config model:** treat `src/data/*` + `public/` as the club content pack (see [`src/data/README.md`](../src/data/README.md)). Launch steps: [`CLUB_TEMPLATE_GUIDE.md`](./CLUB_TEMPLATE_GUIDE.md). Optional later: one shared shell + `clubs/<slug>/` packs — only when a second club is actively in progress.
+Coach Khalifah **homepage** can reuse `CoachCredibility` + tokens/motion without cloning the full landing.
+
+**Content pack:** `src/data/*` + `public/` (see [`src/data/README.md`](../src/data/README.md)). Sheets register is the nontechnical mirror of this freeze.
 
 ---
 
-## 8. QA findings & constraints (soft launch)
+## 8. QA findings & production constraints
 
-From post-publish UAT (`6d0b7e0`):
+From post-publish UAT on tip `6d0b7e0` / soft-launch validation:
 
 | Item | Status |
 |------|--------|
-| Soft launch checklist (8 checks) | **PASS** |
+| Soft-launch visual checklist | **PASS** |
 | iPhone Lenis + pin spacers | Fixed — Lenis off on touch |
 | Culture “Starts” clip | Fixed — lead scale + mask padding |
-| Contact | `mailto:coachkhalifah@gmail.com` (no `example.com`) |
-| PrototypeChrome | Still present — **remove or gate before public marketing ship** |
+| Quiet/Intimate Challenge | **Approved** |
+| PrototypeChrome | **Must be off** in production marketing builds |
 | Final CTA punches | Switzer (not Anton) — non-blocking advisory |
-| Explore menu stubs | `/clubs`, `/events`, `/account` — confirm real routes |
-| Withdrawal FAQ | Flagged legal review in copy |
-| Production registration | Blocked until Participation acknowledgment legally approved (Arakkis CRM) |
+| Explore / tip absolute URLs | Follow deployment agent + PR #100 honesty wiring |
+| Withdrawal FAQ | Legal review required |
+| Production registration | **Blocked** until Participation acknowledgment legally approved |
+| Commercial price / venue / register slug | Provisional / unverified — see content pack flags |
 
-**Security note (Grok Build):** third-party font CDNs receive visitor IP — known non-blocking publish note.
+**Font CDN note:** third-party font CDNs receive visitor IP — known non-blocking publish note (applies to any host that loads those stylesheets).
 
 ---
 
 ## 9. What not to do
 
 - Do not restyle DAH without a brief.
-- Do not add CMS, new CSS framework, or purple/glow AI-default looks.
-- Do not invent testimonials, credentials, or results in coach content.
-- Do not ship PrototypeChrome or placeholder emails.
+- Do not migrate this app into Arakkis (`arakkis.com`) or Next.js.
+- Do not add a CMS or unnecessary architecture for launch.
+- Do not invent testimonials, credentials, register slugs, or live tip URLs.
+- Do not ship PrototypeChrome or placeholder emails (`example.com`).
+- Do not treat Grok Build preview as production deployment instructions.

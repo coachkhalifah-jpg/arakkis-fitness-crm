@@ -1,6 +1,8 @@
 # Club content pack (edit surface)
 
-These five modules plus `public/` are the **only** files a new club should need to change.
+These five modules plus `public/` are the code freeze for club pages on the **coachkhalifah.com** marketing SPA (`/clubs/<slug>`).
+
+Nontechnical updates: Google Sheets Website Content & Publishing Register — keep Sheets and these files aligned; do not invent register slugs or live tip URLs.
 
 | File | Responsibility |
 |------|----------------|
@@ -10,9 +12,11 @@ These five modules plus `public/` are the **only** files a new club should need 
 | [`faqs.ts`](./faqs.ts) | Shared FAQ + commercial-derived answers + `faqContactBlock` |
 | [`nav.ts`](./nav.ts) | Menu chapter hashes + explore destinations |
 
-Assets: `public/flyer-art.jpg`, `public/coach-portrait.jpg` (paths referenced from `club` / `coach`).
+Assets: `public/flyer-art.jpg`, `public/coach-portrait.jpg`.
 
-Full launch steps: [`docs/CLUB_TEMPLATE_GUIDE.md`](../../docs/CLUB_TEMPLATE_GUIDE.md).  
-Design-of-record: [`docs/DESIGN_SYSTEM.md`](../../docs/DESIGN_SYSTEM.md).
+Frozen export: [`../../export/DAH_CONTENT_PACK.json`](../../export/DAH_CONTENT_PACK.json).  
+Launch / reuse: [`../../docs/CLUB_TEMPLATE_GUIDE.md`](../../docs/CLUB_TEMPLATE_GUIDE.md).  
+DoR: [`../../docs/DESIGN_SYSTEM.md`](../../docs/DESIGN_SYSTEM.md).
 
-**Do not** invent testimonials or credentials. **Do not** ship placeholder `mailto:` / `example.com`.
+**Do not** invent testimonials or credentials. **Do not** ship placeholder `mailto:` / `example.com`.  
+**Do not** enable PrototypeChrome in production.
