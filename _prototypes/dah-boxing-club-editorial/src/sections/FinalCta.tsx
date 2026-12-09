@@ -12,7 +12,7 @@ export function FinalCta({ programs }: Props) {
       <div className="mx-auto max-w-lg">
         <RevealText
           as="h2"
-          className="text-[clamp(2.85rem,12.5vw,4.5rem)] font-semibold uppercase leading-[0.9] tracking-[-0.03em]"
+          className="text-[clamp(3.25rem,14vw,4.6rem)] font-semibold uppercase leading-[0.9] tracking-[-0.03em]"
           lines={[...club.finalCta.lines]}
           stagger={0.12}
         />

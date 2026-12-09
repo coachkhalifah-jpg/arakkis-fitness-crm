@@ -163,18 +163,18 @@ export function Hero() {
           <p className="hero-bismillah" lang="ar" dir="rtl">
             {"\uFDFD"}
           </p>
-          <p className="hero-eyebrow mt-2 text-[0.85rem] font-medium text-cream/80">
+          <p className="hero-eyebrow mt-2 text-[0.95rem] font-medium text-cream/80">
             You&apos;ve made it.
           </p>
         </div>
         <h1 className="flex w-full flex-col">
           <span className="hero-title-a block w-full overflow-hidden">
-            <span className="hero-line block font-[family-name:var(--font-display)] text-[clamp(4.25rem,22vw,8rem)] font-normal uppercase leading-[0.84] tracking-[0.01em] text-cream">
+            <span className="hero-line block font-[family-name:var(--font-display)] text-[clamp(4.75rem,24vw,8rem)] font-normal uppercase leading-[0.84] tracking-[0.01em] text-cream">
               {club.shortName} Boxing
             </span>
           </span>
           <span className="hero-title-b mt-1 block w-full overflow-hidden">
-            <span className="hero-line block font-[family-name:var(--font-display)] text-[clamp(4.25rem,22vw,8rem)] font-normal uppercase leading-[0.84] tracking-[0.01em] text-orange">
+            <span className="hero-line block font-[family-name:var(--font-display)] text-[clamp(4.75rem,24vw,8rem)] font-normal uppercase leading-[0.84] tracking-[0.01em] text-orange">
               Club.
             </span>
           </span>
@@ -183,7 +183,7 @@ export function Hero() {
         <div className="hero-invite pointer-events-auto mt-8">
           <a
             href="#programs"
-            className="inline-flex h-11 items-center bg-orange px-4 text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-ink"
+            className="inline-flex h-12 items-center bg-orange px-5 text-[0.78rem] font-semibold uppercase tracking-[0.14em] text-ink"
           >
             Explore current programs
           </a>

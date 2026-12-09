@@ -21,7 +21,7 @@ export function Faq({ programs }: Props) {
         <SectionLabel index="07" title="Before you begin" tone="cream" />
         <RevealText
           as="h2"
-          className="mt-5 text-[clamp(2.75rem,12vw,4.25rem)] font-semibold uppercase leading-[0.92] tracking-[-0.03em]"
+          className="mt-5 text-[clamp(3.15rem,13.5vw,4.35rem)] font-semibold uppercase leading-[0.92] tracking-[-0.03em]"
           lines={["Your questions."]}
         />
         <div className="mt-8">

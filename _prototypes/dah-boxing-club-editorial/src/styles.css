@@ -18,8 +18,10 @@
   --color-line-light: rgba(243, 237, 227, 0.16);
   --color-menu: #ffffff;
 
-  --spacing-gutter: clamp(1.25rem, 5vw, 1.75rem);
-  --spacing-section: clamp(3.5rem, 12vw, 5.5rem);
+  --spacing-gutter: clamp(1.35rem, 5.5vw, 1.85rem);
+  --spacing-section: clamp(4.25rem, 14vw, 5.75rem);
+  --text-body: clamp(1.05rem, 3.6vw, 1.15rem);
+  --text-meta: clamp(0.72rem, 2.2vw, 0.8rem);
 }
 
 @layer base {
@@ -41,9 +43,21 @@
     }
   }
 
+  html {
+    /* Mobile reads small against desktop editorial mass — lift root slightly */
+    font-size: 106.25%; /* 17px when UA default is 16px */
+  }
+
+  @media (min-width: 768px) {
+    html {
+      font-size: 100%;
+    }
+  }
+
   body {
     margin: 0;
     font-family: var(--font-sans);
+    font-size: var(--text-body);
     background: var(--color-cream);
     color: var(--color-ink);
     -webkit-font-smoothing: antialiased;
@@ -330,7 +344,7 @@
 }
 
 .challenge-intimate .codegrid-about__display--challenge {
-  font-size: clamp(1.45rem, 4.2vw, 2.1rem);
+  font-size: clamp(1.85rem, 7.2vw, 2.35rem);
   font-family: var(--font-sans);
   font-weight: 600;
   letter-spacing: -0.025em;
@@ -341,10 +355,10 @@
 }
 
 .challenge-intimate .codegrid-about__copy--challenge {
-  max-width: 32ch;
+  max-width: 34ch;
   margin-inline: auto;
   text-align: center;
-  font-size: clamp(0.88rem, 2.4vw, 1rem);
+  font-size: clamp(1rem, 3.2vw, 1.12rem);
   line-height: 1.4;
   letter-spacing: 0.02em;
   text-transform: uppercase;
@@ -418,18 +432,27 @@
   will-change: transform;
 }
 
+/* Phone / tablet: keep display mass — do not shrink below desktop floors */
 @media (max-width: 1000px) {
   .codegrid-about__display {
-    font-size: clamp(3.75rem, 16vw, 9rem);
+    font-size: clamp(4.5rem, 18.5vw, 9rem);
   }
 
   .codegrid-about__display--long {
-    font-size: clamp(2.4rem, 10vw, 6.5rem);
+    font-size: clamp(3.15rem, 13.5vw, 6.5rem);
   }
 
   .codegrid-about__display--lead {
-    /* Beat short-word 16vw where possible; track tighter to keep one line */
-    font-size: clamp(3.1rem, 13.2vw, 9.5rem);
+    font-size: clamp(3.75rem, 15.5vw, 9.5rem);
+    letter-spacing: -0.035em;
+  }
+
+  .codegrid-about__copy {
+    font-size: clamp(1.05rem, 3.8vw, 1.15rem);
+  }
+
+  .challenge-intimate .codegrid-about__display--resilience {
+    font-size: clamp(4.25rem, 18vw, 7.5rem);
   }
 }
 
@@ -548,7 +571,7 @@
 .seasons-editorial__headline {
   margin: 1.75rem 0 0;
   font-family: var(--font-editorial);
-  font-size: clamp(2.5rem, 11vw, 3.75rem);
+  font-size: clamp(3.1rem, 13vw, 3.9rem);
   font-weight: 600;
   line-height: 0.92;
   letter-spacing: -0.035em;
