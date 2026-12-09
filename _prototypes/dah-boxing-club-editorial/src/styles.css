@@ -409,7 +409,7 @@
   }
 }
 
-/* Coach — stacked Anton names + portrait sharing one band */
+/* Coach — editorial name + portrait cluster (not full-bleed space-between) */
 .codegrid-coach {
   position: relative;
   width: 100%;
@@ -428,21 +428,27 @@
 .codegrid-coach__band {
   display: flex;
   align-items: flex-end;
-  justify-content: space-between;
-  gap: 1rem 1.25rem;
+  justify-content: flex-start;
+  gap: clamp(0.85rem, 2.5vw, 1.5rem);
+  width: fit-content;
+  max-width: 100%;
+}
+
+.codegrid-coach__band:not(.codegrid-coach__band--with-portrait) {
   width: 100%;
 }
 
-.codegrid-coach__band:not(:has(.codegrid-coach__portrait)) .codegrid-coach__title {
+.codegrid-coach__band:not(.codegrid-coach__band--with-portrait) .codegrid-coach__title {
   font-size: clamp(3.1rem, 13vw, 6.5rem);
 }
 
 .codegrid-coach__names {
   display: flex;
-  flex: 1 1 auto;
+  flex: 0 1 auto;
   flex-direction: column;
   align-items: flex-start;
   min-width: 0;
+  padding-bottom: 0.1em;
 }
 
 .codegrid-coach__title {
@@ -450,13 +456,16 @@
   width: auto;
   max-width: 100%;
   font-family: var(--font-display);
-  /* Sized so Khalifah. + portrait share one mobile line */
-  font-size: clamp(2.6rem, 11.5vw, 5.25rem);
+  font-size: clamp(2.85rem, 12vw, 5.75rem);
   font-weight: 400;
-  line-height: 0.9;
+  line-height: 0.88;
   letter-spacing: 0.01em;
   text-transform: uppercase;
   text-align: left;
+}
+
+.codegrid-coach__band--with-portrait .codegrid-coach__title {
+  font-size: clamp(2.55rem, 9.5vw, 5rem);
 }
 
 .codegrid-coach__copy {
@@ -478,15 +487,37 @@
   opacity: 0.55;
 }
 
+/* Tall editorial plate beside the name stack — face-led crop */
 .codegrid-coach__portrait {
-  display: flex;
+  position: relative;
   flex: 0 0 auto;
-  align-items: center;
-  justify-content: center;
-  width: clamp(6.5rem, 28vw, 10.5rem);
+  width: clamp(7.25rem, 22vw, 12.5rem);
+  margin: 0;
   aspect-ratio: 3 / 4;
   background: var(--color-cream-deep);
-  text-align: center;
+  overflow: hidden;
+}
+
+.codegrid-coach__portrait img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 12%;
+}
+
+@media (min-width: 768px) {
+  .codegrid-coach__band--with-portrait {
+    gap: clamp(1.25rem, 2vw, 1.85rem);
+  }
+
+  .codegrid-coach__portrait {
+    width: clamp(10rem, 16vw, 14rem);
+  }
+
+  .codegrid-coach__band--with-portrait .codegrid-coach__title {
+    font-size: clamp(3.5rem, 7.5vw, 6rem);
+  }
 }
 
 /* —— Section 06 / Our seasons — compact editorial journey —— */

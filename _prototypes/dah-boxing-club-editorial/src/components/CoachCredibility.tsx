@@ -34,7 +34,18 @@ export function CoachCredibility({
     <div className={`codegrid-coach__wrap ${className}`.trim()}>
       <SectionLabel index={index} title={title} animate={animate} />
 
-      <div className="codegrid-coach__band mt-8">
+      <div
+        className={`codegrid-coach__band mt-8${hasPortrait ? " codegrid-coach__band--with-portrait" : ""}`}
+      >
+        {hasPortrait && coach.portraitSrc ? (
+          <figure className="codegrid-coach__portrait">
+            <img
+              src={coach.portraitSrc}
+              alt={coach.portraitAlt ?? coach.displayName}
+            />
+          </figure>
+        ) : null}
+
         <div className="codegrid-coach__names">
           {coach.nameLines.map((line) =>
             animate ? (
@@ -48,16 +59,6 @@ export function CoachCredibility({
             ),
           )}
         </div>
-
-        {hasPortrait && coach.portraitSrc ? (
-          <div className="codegrid-coach__portrait">
-            <img
-              src={coach.portraitSrc}
-              alt={coach.portraitAlt ?? coach.displayName}
-              className="h-full w-full object-cover"
-            />
-          </div>
-        ) : null}
       </div>
 
       {animate ? (
