@@ -191,7 +191,7 @@ export const fightWithin: ProgramOffer = {
   titleLines: ["The fight", "within."],
   lede: "Learn boxing fundamentals, refine your technique and improve your physical conditioning over 12 weeks.",
   seasonLabel: "Winter 2027",
-  seasonStart: "Jan 8, 2027",
+  seasonStart: "Jan 14, 2027",
   seasonEnd: "Apr 1, 2027",
   audience: "Adult men",
   experience: "All levels",
@@ -201,7 +201,7 @@ export const fightWithin: ProgramOffer = {
     { label: "Regular sessions", detail: "Thursdays, 6:20–7:20 PM" },
     {
       label: "Season window",
-      detail: `Jan 8 – Apr 1, 2027 (${fightWithinCommercial.seasonWeeks} weeks)`,
+      detail: `Jan 14 – Apr 1, 2027 (${fightWithinCommercial.seasonWeeks} weeks)`,
     },
     {
       label: "Ramadan adjustment",
