@@ -63,6 +63,9 @@ export function Hero() {
     const pinDistance = () =>
       `${Math.round(window.innerHeight * (window.innerWidth < 768 ? 1.05 : 1.3))}px`;
 
+    const touch =
+      window.matchMedia("(hover: none)").matches || window.matchMedia("(pointer: coarse)").matches;
+
     const trigger = ScrollTrigger.create({
       trigger: root,
       start: "top top",
@@ -70,6 +73,8 @@ export function Hero() {
       pin: true,
       pinSpacing: true,
       scrub: true,
+      anticipatePin: touch ? 0 : 1,
+      pinType: touch ? "fixed" : "transform",
       invalidateOnRefresh: true,
       onUpdate: (self) => {
         const p = self.progress;
