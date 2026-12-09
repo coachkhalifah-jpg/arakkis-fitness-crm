@@ -26,9 +26,11 @@ export function dahRegisterSlug(): string {
  * Flip only after legal Participation is APPROVED + live slug verified.
  */
 export function publicRegistrationEnabled(): boolean {
-  return String(import.meta.env.VITE_PUBLIC_REGISTRATION_ENABLED ?? "")
-    .trim()
-    .toLowerCase() === "true";
+  return (
+    String(import.meta.env.VITE_PUBLIC_REGISTRATION_ENABLED ?? "")
+      .trim()
+      .toLowerCase() === "true"
+  );
 }
 
 /** Optional approved contact URL (mailto: or https). Empty = omit contact CTAs. */
@@ -41,7 +43,11 @@ export function contactHref(): string {
 
 /** Local design QA only — never enable in production marketing deploy. */
 export function prototypeChromeEnabled(): boolean {
-  return String(import.meta.env.VITE_PROTOTYPE_CHROME ?? "").trim().toLowerCase() === "true";
+  return (
+    String(import.meta.env.VITE_PROTOTYPE_CHROME ?? "")
+      .trim()
+      .toLowerCase() === "true"
+  );
 }
 
 export type SoftLaunchState = {

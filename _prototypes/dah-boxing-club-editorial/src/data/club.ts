@@ -4,12 +4,7 @@
  */
 
 import { contactHref } from "../config/env";
-import {
-  marketingPaths,
-  tipEventsUrl,
-  tipLegalUrl,
-  tipManageBookingsUrl,
-} from "../config/urls";
+import { marketingPaths, tipEventsUrl, tipLegalUrl, tipManageBookingsUrl } from "../config/urls";
 
 export type Accent = "orange";
 

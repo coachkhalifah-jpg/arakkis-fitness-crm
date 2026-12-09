@@ -5,12 +5,7 @@
 
 import { softLaunchState } from "./env";
 import { tipRegisterUrl } from "./urls";
-import {
-  allPrograms,
-  fightWithin,
-  type ProgramCount,
-  type ProgramOffer,
-} from "../data/programs";
+import { allPrograms, fightWithin, type ProgramCount, type ProgramOffer } from "../data/programs";
 
 /** Soft launch ships one program; multi-program data remains for future. */
 export const LAUNCH_PROGRAM_COUNT: ProgramCount = 1;
@@ -31,8 +26,7 @@ export type ResolvedCta = {
 export function resolveRegisterCta(program?: ProgramOffer): ResolvedCta {
   const state = softLaunchState();
   // Soft launch maps only The Fight Within to the env slug; other programs stay ungated until configured.
-  const slug =
-    !program || program.id === fightWithin.id ? state.registerSlug : "";
+  const slug = !program || program.id === fightWithin.id ? state.registerSlug : "";
   const href = slug ? tipRegisterUrl(slug) : null;
 
   if (href) {
