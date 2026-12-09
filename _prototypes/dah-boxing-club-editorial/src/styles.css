@@ -3,6 +3,8 @@
 @theme {
   --font-sans: "Switzer", system-ui, sans-serif;
   --font-display: "Anton", "Switzer", system-ui, sans-serif;
+  /* Longer chapter / program titles — editorial contrast to Anton */
+  --font-editorial: "Satoshi", "Switzer", system-ui, sans-serif;
 
   --color-cream: #f3ede3;
   --color-cream-deep: #e8e0d4;
@@ -58,6 +60,10 @@
 .font-display {
   font-family: var(--font-display);
   font-weight: 400;
+}
+
+.font-editorial {
+  font-family: var(--font-editorial);
 }
 
 .reveal-mask {
@@ -523,11 +529,11 @@
 
 .seasons-editorial__headline {
   margin: 1.75rem 0 0;
-  font-family: var(--font-sans);
+  font-family: var(--font-editorial);
   font-size: clamp(2.5rem, 11vw, 3.75rem);
   font-weight: 600;
   line-height: 0.92;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.035em;
   text-transform: uppercase;
   color: var(--color-ink);
 }

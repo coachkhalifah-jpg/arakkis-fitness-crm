@@ -47,7 +47,7 @@ function ProgramModule({ program, multi }: { program: ProgramOffer; multi: boole
 
       <RevealText
         as="h2"
-        className="mt-3 text-[clamp(2.75rem,12vw,4.25rem)] font-semibold uppercase leading-[0.92] tracking-[-0.03em]"
+        className="font-editorial mt-3 text-[clamp(2.75rem,12vw,4.25rem)] font-semibold uppercase leading-[0.92] tracking-[-0.035em]"
         lines={[...program.titleLines]}
         stagger={0.1}
       />

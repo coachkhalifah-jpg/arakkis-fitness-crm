@@ -22,9 +22,10 @@ Source of truth in code: `src/styles.css` `@theme` block.
 
 | Role | Family | Token / class | Notes |
 |------|--------|---------------|-------|
-| Display | **Anton** | `--font-display` / `.font-display` | Hero, culture, challenge, coach names, program detail heads |
+| Display | **Anton** | `--font-display` / `.font-display` | Hero, culture stacks, coach names, Resilience, short program detail heads |
+| Editorial title | **Satoshi** | `--font-editorial` / `.font-editorial` | Program titles (e.g. The Fight Within), Seasons chapter headline |
 | UI / body | **Switzer** | `--font-sans` | Nav, facts, copy, menu, FAQ |
-| Avoid | Inter / system as brand voice | — | Fallbacks only |
+| Avoid | Inter / system as brand voice | — | Fallbacks only; SF Pro not used |
 
 ### Scale guidance (clamp-based)
 
