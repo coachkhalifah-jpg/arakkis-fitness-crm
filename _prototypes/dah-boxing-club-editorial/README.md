@@ -23,7 +23,10 @@ npm install
 npm run dev
 ```
 
-→ `http://127.0.0.1:5176` (soft-launch SPA branch also serves `/clubs/dah` — see PR #100)
+→ `http://127.0.0.1:5176/` — Coach Khalifah homepage (typography-led)  
+→ `http://127.0.0.1:5176/clubs/dah` — frozen DAH club DoR  
+
+Homepage copy: `src/data/home.ts`. Motion: Lemon Bureau LB-SLIDE / about-stack via `CodegridSlide`.
 
 ## Authoritative docs
 

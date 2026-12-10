@@ -1,8 +1,8 @@
 # WEB-01 — Coach Khalifah Homepage Strategy & Design Discovery
 
 **Date:** 2026-12-09 (America/New_York)  
-**Status:** Discovery / creative direction — **not approved for build until Coach signs §H**  
-**Scope:** Strategy only. No homepage implementation. DAH DoR untouched. Deployment agent branches untouched.  
+**Status:** Decisions locked 2026-12-09 — prototype in progress on `cursor/coach-homepage-prototype-f642`  
+**Scope:** Strategy + isolated homepage prototype. DAH club visuals untouched. Deployment agent branches untouched.  
 **Visual baseline reviewed:** tip `6d0b7e0` · publishing kit PR [#103](https://github.com/coachkhalifah-jpg/arakkis-fitness-crm/pull/103) · [`DESIGN_SYSTEM.md`](./DESIGN_SYSTEM.md) · [`CLUB_TEMPLATE_GUIDE.md`](./CLUB_TEMPLATE_GUIDE.md) · `CoachCredibility` · tokens / motion primitives  
 
 **Architecture (approved):**
@@ -290,30 +290,26 @@ All three keep: Anton / Satoshi / Switzer / Amiri stack, cream–ink–orange to
 
 ---
 
-## H. Decisions requiring Coach approval
+## H. Decisions — locked (Coach, 2026-12-09)
 
-1. **Creative direction:** Confirm **Direction 1 (Network Editorial)** or choose 2 / 3.  
-2. **Section order:** Approve Clubs early (recommended) vs Philosophy First.  
-3. **Hero promise line:** Supply or approve final one-liner (no drafting locked as final here without your voice).  
-4. **Shared network values:** Reuse DAH Respect / Kindness / Humility on parent, or keep Approach more coach-philosophy only?  
-5. **Partnership CTA channel:** mailto vs form vs Calendly — must be a real approved destination.  
-6. **Bismillah on parent:** Off by default (recommended) vs present in a quieter treatment.  
-7. **January scope:** Confirm deferred FAQ / Seasons / method strip.  
-8. **Club directory empty state:** Copy for “Additional clubs coming” — yes/no for MVP.  
-9. **Manage registration** in parent nav: show from day one?  
-10. **Hero photography:** Commission new vs temporary portrait-only hero for January.
+| # | Decision | Locked answer |
+|---|----------|---------------|
+| 1 | Direction / effects | Coach-supplied **copy + flow**; motion from **Lemon Bureau / Codegrid** (LB-HOME + LB-SLIDE / about-stack) — not a photo campaign hero |
+| 2 | Clubs early | **No** — programs CTA at end of narrative |
+| 3 | Hero copy | **Yes** — “You're here. / That's a start.” + support line (exact) |
+| 4 | DAH Respect / Kindness / Humility on parent | **No** |
+| 5 | Partnership CTA channel | **Open** — narrative “Stronger, together.” only for now; primary CTA is Explore the programs |
+| 6 | Bismillah on parent | **No** |
+| 7 | Hero media | **Typography** — no hero photography for MVP |
+
+Approved section flow (from Coach copy): Hero → Intro (I'm Coach Khalifah) → Belief → Stronger together → Close / Explore programs → `/clubs/dah`.
 
 ---
 
-## I. Recommended next steps (after approval)
+## I. Next steps
 
-1. Coach answers §H (especially direction + hero line + partner channel).  
-2. Lock MVP sitemap: `/`, `/clubs`, `/clubs/dah` (+ tip absolutes).  
-3. Add homepage fields to Sheets Content & Publishing Register + Asset Standards.  
-4. Produce / select parent hero still (non-DAH).  
-5. Open **isolated** design branch/worktree (e.g. `cursor/coach-homepage-prototype-f642`) — do **not** touch deployment soft-launch branch or DAH freeze.  
-6. Prototype Direction 1: HomeHero + ClubDirectory + Approach + CoachCredibility + Partnership + dual Close.  
-7. Mobile/desktop QA against design-system rules; honesty CTAs.  
-8. Hand off to deployment agent only after visual approval — they own hosting/DNS/routing merge.
-
-**Stop line:** No homepage implementation until §H direction + hierarchy are approved.
+1. ~~Lock §H~~ **done**  
+2. Prototype homepage on isolated branch (this work) — `/` + `/clubs/dah`  
+3. Coach visual QA on 5176  
+4. Sheets register fields for `data/home.ts`  
+5. Hand off routing/host merge to deployment agent after approval — do not merge into soft-launch branch unilaterally
