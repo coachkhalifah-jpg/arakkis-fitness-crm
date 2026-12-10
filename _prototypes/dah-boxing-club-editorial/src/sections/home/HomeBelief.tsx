@@ -1,37 +1,24 @@
 import { CodegridSlide } from "../../components/CodegridSlide";
 import { home } from "../../data/home";
 
-/** Philosophy stack — CG-ABOUT-STACK + LB-SLIDE (no DAH culture values). */
+/** Philosophy — dark panel + LB-SLIDE stack (no DAH culture values). */
 export function HomeBelief() {
   return (
-    <section id="approach" className="codegrid-about bg-ink text-cream" aria-label="Approach">
-      <div className="codegrid-about__container px-[var(--spacing-gutter)]">
-        <div className="codegrid-about__rows mt-2">
-          <div className="codegrid-about__row">
-            <div className="codegrid-about__col">
-              <CodegridSlide
-                as="h2"
-                className="codegrid-about__display codegrid-about__display--wrap text-cream"
-                start="top 88%"
-              >
-                {home.belief.headline}
-              </CodegridSlide>
-            </div>
-          </div>
-          {home.belief.lines.map((line) => (
-            <div key={line} className="codegrid-about__row codegrid-about__row--copy">
-              <div className="codegrid-about__col codegrid-about__col--copy">
-                <CodegridSlide
-                  as="p"
-                  className="codegrid-about__copy codegrid-about__copy--cream"
-                  start="top 90%"
-                >
-                  {line}
-                </CodegridSlide>
-              </div>
-            </div>
-          ))}
+    <section id="approach" className="home-panel home-panel--night" aria-label="Approach">
+      <div className="home-stack">
+        <p className="home-stack__kicker">Approach</p>
+        <div className="home-stack__row">
+          <CodegridSlide as="h2" className="home-stack__display" start="top 88%">
+            {home.belief.headline}
+          </CodegridSlide>
         </div>
+        {home.belief.lines.map((line) => (
+          <div key={line} className="home-stack__row home-stack__row--copy">
+            <CodegridSlide as="p" className="home-stack__copy" start="top 90%">
+              {line}
+            </CodegridSlide>
+          </div>
+        ))}
       </div>
     </section>
   );

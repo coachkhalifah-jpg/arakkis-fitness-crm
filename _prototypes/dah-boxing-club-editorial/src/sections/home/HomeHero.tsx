@@ -1,16 +1,73 @@
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
-import { CodegridSlide } from "../../components/CodegridSlide";
+import { SplitText } from "gsap/SplitText";
 import { home } from "../../data/home";
 
+gsap.registerPlugin(SplitText);
+
 /**
- * Typography-led parent hero — Lemon Bureau LB-HOME pattern:
- * oversized display + LB-SLIDE word/line reveals (no campaign photography).
- * Desktop: light cursor tilt on the header stack (LB-HOME-HERO).
+ * LB-HOME typography hero — "You're here." holds alone, then second line, then support.
+ * Desktop: light cursor tilt (LB-HOME-HERO). No DAH orange / no photography.
  */
 export function HomeHero() {
   const rootRef = useRef<HTMLElement | null>(null);
   const tiltRef = useRef<HTMLDivElement | null>(null);
+  const line1Ref = useRef<HTMLHeadingElement | null>(null);
+  const line2Ref = useRef<HTMLHeadingElement | null>(null);
+  const supportRef = useRef<HTMLParagraphElement | null>(null);
+  const metaRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    const line1 = line1Ref.current;
+    const line2 = line2Ref.current;
+    const support = supportRef.current;
+    const meta = metaRef.current;
+    if (!line1 || !line2 || !support || !meta) return;
+
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce) {
+      gsap.set([line1, line2, support, meta], { autoAlpha: 1 });
+      return;
+    }
+
+    const splits: InstanceType<typeof SplitText>[] = [];
+    const make = (el: HTMLElement, type: "words" | "lines") => {
+      const instance = SplitText.create(el, {
+        type,
+        mask: type,
+        autoSplit: true,
+        wordsClass: "word",
+        linesClass: "line",
+      });
+      splits.push(instance);
+      return type === "words" ? instance.words : instance.lines;
+    };
+
+    const w1 = make(line1, "words");
+    const w2 = make(line2, "words");
+    const sLines = make(support, "lines");
+
+    gsap.set([w1, w2, sLines], { yPercent: 110 });
+    gsap.set(meta, { autoAlpha: 0, y: 12 });
+    gsap.set(line2, { autoAlpha: 1 });
+    gsap.set(support, { autoAlpha: 1 });
+
+    const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
+    // Beat 1 — "You're here." alone
+    tl.to(w1, { yPercent: 0, duration: 0.9, stagger: 0.07, delay: 0.2 });
+    // Hold so the first line owns the viewport
+    tl.to({}, { duration: 1.05 });
+    // Beat 2 — "That's a start."
+    tl.to(w2, { yPercent: 0, duration: 0.85, stagger: 0.06 });
+    // Beat 3 — support + footer meta
+    tl.to(sLines, { yPercent: 0, duration: 0.7, stagger: 0.04 }, "-=0.15");
+    tl.to(meta, { autoAlpha: 1, y: 0, duration: 0.55 }, "-=0.35");
+
+    return () => {
+      tl.kill();
+      splits.forEach((s) => s.revert());
+    };
+  }, []);
 
   useEffect(() => {
     const container = rootRef.current;
@@ -30,7 +87,7 @@ export function HomeHero() {
       isInside: false,
     };
     const LERP = 0.05;
-    const MAX_ROTATION = 8;
+    const MAX_ROTATION = 7;
 
     const render = () => {
       state.currentX += (state.targetX - state.currentX) * LERP;
@@ -38,7 +95,7 @@ export function HomeHero() {
       gsap.set(target, {
         rotateX: state.currentY,
         rotateY: state.currentX,
-        transformPerspective: 1000,
+        transformPerspective: 1100,
         transformOrigin: "center center",
         force3D: true,
       });
@@ -84,41 +141,22 @@ export function HomeHero() {
   }, []);
 
   return (
-    <section
-      id="top"
-      ref={rootRef}
-      className="home-hero relative flex min-h-[100svh] flex-col justify-center bg-cream px-[var(--spacing-gutter)] pb-16 pt-24 text-ink"
-      aria-label="Coach Khalifah"
-    >
-      <div ref={tiltRef} className="home-hero__tilt will-change-transform">
-        <div className="flex flex-col gap-2">
-          {home.hero.lines.map((line, i) => (
-            <CodegridSlide
-              key={line}
-              as="h1"
-              className="font-display text-[clamp(3.5rem,16vw,8rem)] font-normal uppercase leading-[0.88] tracking-[0.01em]"
-              split="words"
-              start="top 100%"
-              duration={0.85}
-              stagger={0.08}
-              delay={0.15 + i * 0.12}
-            >
-              {line}
-            </CodegridSlide>
-          ))}
-        </div>
-        <CodegridSlide
-          as="p"
-          className="mt-8 max-w-[28ch] text-[1.05rem] leading-relaxed text-ink/75"
-          start="top 100%"
-          duration={0.7}
-          delay={0.55}
-        >
+    <section id="top" ref={rootRef} className="home-hero" aria-label="Coach Khalifah">
+      <div ref={tiltRef} className="home-hero__tilt">
+        <h1 className="home-hero__display">
+          <span ref={line1Ref} className="home-hero__line">
+            {home.hero.lines[0]}
+          </span>
+          <span ref={line2Ref} className="home-hero__line">
+            {home.hero.lines[1]}
+          </span>
+        </h1>
+        <p ref={supportRef} className="home-hero__support">
           {home.hero.support}
-        </CodegridSlide>
+        </p>
       </div>
 
-      <div className="home-hero__meta absolute inset-x-0 bottom-0 flex justify-between px-[var(--spacing-gutter)] pb-8 text-[0.65rem] font-semibold uppercase tracking-[0.16em] text-ink/45">
+      <div ref={metaRef} className="home-hero__meta" aria-hidden={false}>
         <span>Coach Khalifah</span>
         <span aria-hidden>↓</span>
       </div>

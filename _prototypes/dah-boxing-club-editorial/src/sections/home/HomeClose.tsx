@@ -2,47 +2,30 @@ import { CodegridSlide } from "../../components/CodegridSlide";
 import { home } from "../../data/home";
 import { navigate } from "../../lib/usePathname";
 
-/** Closing signature + programs CTA (clubs deferred to end of flow). */
+/** Closing signature + programs CTA — parent accent (not DAH orange). */
 export function HomeClose() {
   return (
-    <section
-      id="programs-cta"
-      className="bg-orange px-[var(--spacing-gutter)] py-[var(--spacing-section)] text-ink"
-      aria-label="Explore programs"
-    >
-      <div className="mx-auto max-w-lg">
-        <div className="flex flex-col gap-1">
+    <section id="programs-cta" className="home-close" aria-label="Explore programs">
+      <div className="home-close__inner">
+        <div className="home-close__lines">
           {home.close.lines.map((line) => (
-            <CodegridSlide
-              key={line}
-              as="p"
-              className="font-display text-[clamp(2.25rem,9vw,3.75rem)] font-normal uppercase leading-[0.95] tracking-[0.01em]"
-              start="top 90%"
-            >
+            <CodegridSlide key={line} as="p" className="home-close__display" start="top 90%">
               {line}
             </CodegridSlide>
           ))}
         </div>
 
-        <CodegridSlide
-          as="p"
-          className="mt-6 text-[1.05rem] font-medium leading-relaxed"
-          start="top 92%"
-        >
+        <CodegridSlide as="p" className="home-close__commitment" start="top 92%">
           {home.close.commitment}
         </CodegridSlide>
 
-        <CodegridSlide
-          as="p"
-          className="mt-3 max-w-[34ch] text-sm leading-relaxed text-ink/80"
-          start="top 92%"
-        >
+        <CodegridSlide as="p" className="home-close__invite" start="top 92%">
           {home.close.invite}
         </CodegridSlide>
 
         <a
           href={home.close.ctaHref}
-          className="mt-10 flex h-14 w-full items-center justify-center bg-ink text-sm font-semibold uppercase tracking-[0.12em] text-cream"
+          className="home-close__cta"
           onClick={(e) => {
             e.preventDefault();
             navigate(home.close.ctaHref);

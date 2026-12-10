@@ -1,34 +1,25 @@
 import { CodegridSlide } from "../../components/CodegridSlide";
 import { home } from "../../data/home";
 
-/** Organizations narrative — no invented partners or pricing. */
+/** Organizations narrative — spruce accent band, no invented partners. */
 export function HomeTogether() {
   return (
     <section
       id="organizations"
-      className="codegrid-about bg-cream text-ink"
+      className="home-panel home-panel--spruce"
       aria-label="Organizations"
     >
-      <div className="codegrid-about__container px-[var(--spacing-gutter)]">
-        <div className="codegrid-about__rows mt-2">
-          <div className="codegrid-about__row">
-            <div className="codegrid-about__col">
-              <CodegridSlide
-                as="h2"
-                className="codegrid-about__display codegrid-about__display--wrap"
-                start="top 88%"
-              >
-                {home.together.headline}
-              </CodegridSlide>
-            </div>
-          </div>
-          <div className="codegrid-about__row codegrid-about__row--copy">
-            <div className="codegrid-about__col codegrid-about__col--copy">
-              <CodegridSlide as="p" className="codegrid-about__copy" start="top 88%">
-                {home.together.body}
-              </CodegridSlide>
-            </div>
-          </div>
+      <div className="home-stack">
+        <p className="home-stack__kicker">Organizations</p>
+        <div className="home-stack__row">
+          <CodegridSlide as="h2" className="home-stack__display" start="top 88%">
+            {home.together.headline}
+          </CodegridSlide>
+        </div>
+        <div className="home-stack__row home-stack__row--copy">
+          <CodegridSlide as="p" className="home-stack__copy" start="top 88%">
+            {home.together.body}
+          </CodegridSlide>
         </div>
       </div>
     </section>

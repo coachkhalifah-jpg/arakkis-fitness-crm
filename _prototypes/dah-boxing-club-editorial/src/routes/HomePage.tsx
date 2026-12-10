@@ -9,8 +9,8 @@ import { HomeIntro } from "../sections/home/HomeIntro";
 import { HomeTogether } from "../sections/home/HomeTogether";
 
 /**
- * Coach Khalifah parent homepage — typography-led, LB-SLIDE / about-stack effects.
- * Clubs CTA at end of flow (Coach decision: not clubs-early).
+ * Coach Khalifah parent homepage — parent palette (not DAH orange),
+ * LB-HOME / LB-SLIDE motion, mobile-first typography.
  */
 export function HomePage() {
   useLenis();
@@ -20,8 +20,8 @@ export function HomePage() {
   }, []);
 
   return (
-    <div className="min-h-svh bg-cream font-sans text-ink antialiased">
-      <ParentNav solid />
+    <div className="home-site min-h-svh font-sans antialiased">
+      <ParentNav overHero />
       <main>
         <HomeHero />
         <HomeIntro />
@@ -29,15 +29,11 @@ export function HomePage() {
         <HomeTogether />
         <HomeClose />
       </main>
-      <footer className="flex flex-wrap items-center justify-between gap-3 bg-ink px-[var(--spacing-gutter)] py-6 text-[0.65rem] uppercase tracking-[0.14em] text-cream/45">
+      <footer className="home-footer">
         <span>Coach Khalifah</span>
-        <span className="flex gap-4">
-          <a href={club.contactHref} className="hover:text-cream">
-            Contact
-          </a>
-          <a href={club.legalHref} className="hover:text-cream">
-            Legal
-          </a>
+        <span className="home-footer__links">
+          <a href={club.contactHref}>Contact</a>
+          <a href={club.legalHref}>Legal</a>
         </span>
       </footer>
     </div>
