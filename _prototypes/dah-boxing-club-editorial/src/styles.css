@@ -271,6 +271,15 @@
   letter-spacing: -0.02em;
 }
 
+/* Parent homepage sentences that must wrap (not DAH short punches) */
+.codegrid-about__display--wrap {
+  white-space: normal;
+  max-width: 14ch;
+  font-size: clamp(2.35rem, 9.5vw, 5.5rem);
+  letter-spacing: -0.02em;
+  line-height: 0.95;
+}
+
 /* “Everyone Starts” — right-justified; sized to keep the final S on-screen */
 .codegrid-about__display--lead {
   font-size: clamp(2.85rem, 11.8vw, 10rem);
