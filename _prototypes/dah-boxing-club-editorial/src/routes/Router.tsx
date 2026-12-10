@@ -28,7 +28,10 @@ export function Router() {
         <p className="mt-4 max-w-[36ch] text-sm text-ink/70">
           No marketing page is published for this club yet. DAH Boxing Club is live.
         </p>
-        <a href="/clubs/dah" className="mt-8 text-sm font-semibold uppercase tracking-[0.12em] text-orange">
+        <a
+          href="/clubs/dah"
+          className="mt-8 text-sm font-semibold uppercase tracking-[0.12em] text-orange"
+        >
           Open DAH Boxing Club
         </a>
         <a href="/" className="mt-4 text-sm font-semibold uppercase tracking-[0.12em] text-ink/60">
