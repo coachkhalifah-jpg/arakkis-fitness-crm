@@ -1,17 +1,21 @@
-# DAH Boxing Club — Editorial prototype
+# DAH Boxing Club — Editorial marketing app (design-of-record)
 
-Isolated Vite + React + Tailwind + GSAP prototype. Does **not** touch production Arakkis `/`.
+Frozen Vite + React + Tailwind + GSAP + Lenis club landing for **coachkhalifah.com**.
+
+- **Does not** change Arakkis tip `src/` (`arakkis.com`).  
+- **Does not** migrate into Next.js.  
+- Soft-launch / production route: **`/clubs/dah`**.  
+- Content ops: Google Sheets Website Content & Publishing Register + `src/data/*` freeze.
 
 ## Intent
 
-Implementation-ready club landing for design handoff (Revision V3 / Workstream A):
+- Editorial identity (**Anton** / **Satoshi** / **Switzer** / **Amiri**), cream / ink / orange  
+- Quiet/Intimate Challenge **approved**  
+- Ship **one** program (The Fight Within, Winter 2027); multi-program data retained for QA  
+- Absolute tip CTAs; production registration **gated** by legal Participation approval  
+- **PrototypeChrome off** in production
 
-- Editorial identity (**Anton** display + **Switzer** UI), cream / ink / orange
-- Configurable **1 / 2 / 3** programs (prototype chrome)
-- Challenge typography **A / B / C** + Resilience culmination
-- Data-driven menu + reusable `CoachCredibility`
-
-## Run
+## Local run
 
 ```bash
 cd _prototypes/dah-boxing-club-editorial
@@ -19,7 +23,25 @@ npm install
 npm run dev
 ```
 
-→ `http://127.0.0.1:5176` (or next free port)
+→ `http://127.0.0.1:5176` — SPA serves `/clubs/dah` (see soft-launch + marketing RC).
+
+Env: copy `.env.example` → `.env.local`. Soft preview origin is the tip candidate host.
+
+Hosting: **Render Static Site** (primary). `vercel.json` is a fallback artifact only — do not provision a new Vercel project. SPA rewrite also ships as `public/_redirects`.
+
+## Authoritative docs
+
+| Doc | Role |
+|-----|------|
+| [`docs/DESIGN_SYSTEM.md`](docs/DESIGN_SYSTEM.md) | Design-of-record |
+| [`docs/CLUB_TEMPLATE_GUIDE.md`](docs/CLUB_TEMPLATE_GUIDE.md) | Add clubs on the same marketing SPA |
+| [`docs/PUBLISHING_RECONCILIATION.md`](docs/PUBLISHING_RECONCILIATION.md) | Resolved vs outstanding decisions |
+| [`export/DAH_CONTENT_PACK.json`](export/DAH_CONTENT_PACK.json) | Frozen content for Sheets register |
+| [`src/data/README.md`](src/data/README.md) | Content-pack edit surface |
+
+**Hosting, DNS, env, soft→public cutover:** deployment agent documentation + [PR #100](https://github.com/coachkhalifah-jpg/arakkis-fitness-crm/pull/100) only.
+
+**Historical preview:** Grok Build `dah-boxing-club.apps.grok.bot` — not the production path.
 
 ## Section map
 
@@ -35,14 +57,14 @@ npm run dev
 | 07 | FAQ |
 | — | Final CTA + footer |
 
-## Handoff docs
+## Historical design notes
 
 | Doc | Contents |
 |-----|----------|
-| [`docs/DESIGN_HANDOFF.md`](docs/DESIGN_HANDOFF.md) | Master handoff, DoD, dependencies |
-| [`docs/COMPONENT_INVENTORY.md`](docs/COMPONENT_INVENTORY.md) | Reusable components |
-| [`docs/DESIGN_TOKENS.md`](docs/DESIGN_TOKENS.md) | Type, color, spacing |
-| [`docs/INTERACTIONS_AND_RESPONSIVE.md`](docs/INTERACTIONS_AND_RESPONSIVE.md) | Motion + responsive specs |
+| [`docs/DESIGN_HANDOFF.md`](docs/DESIGN_HANDOFF.md) | V3 handoff archive (superseded items marked) |
+| [`docs/COMPONENT_INVENTORY.md`](docs/COMPONENT_INVENTORY.md) | Component inventory |
+| [`docs/DESIGN_TOKENS.md`](docs/DESIGN_TOKENS.md) | Tokens |
+| [`docs/INTERACTIONS_AND_RESPONSIVE.md`](docs/INTERACTIONS_AND_RESPONSIVE.md) | Motion + responsive |
 | [`docs/REVISION_V3_DECISIONS.md`](docs/REVISION_V3_DECISIONS.md) | V3 creative decisions |
 
 ## Content modules
@@ -55,4 +77,4 @@ npm run dev
 | `src/data/faqs.ts` | FAQ |
 | `src/data/nav.ts` | Menu IA |
 
-Prototype chrome (bottom-left) is **design QA only** — not for production.
+Prototype chrome is **local QA only** — never enable on production marketing.

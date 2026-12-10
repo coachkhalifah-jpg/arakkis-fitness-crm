@@ -1,6 +1,8 @@
 /**
- * Program-specific commercial information + live registration destinations.
- * Pricing, dates, and policies are provisional until approved.
+ * Program-specific commercial information + registration destinations.
+ * Visual/commercial baseline: tip DoR. Production register hrefs come from
+ * `config/launch.ts` + env (`VITE_DAH_REGISTER_SLUG`, `VITE_PUBLIC_REGISTRATION_ENABLED`).
+ * Stub `registerHref` values below must stay empty — never ship freeze `-trial` placeholders.
  */
 
 export type TrainingStage = {
@@ -224,7 +226,8 @@ export const fightWithin: ProgramOffer = {
   ],
   seasonIncluded: seasonIncludedDefault,
   trainingMethod: trainingMethodDefault,
-  registerHref: "/register/the-fight-within-trial",
+  // Stub only — production href comes from env-gated launch resolver.
+  registerHref: "",
   ctaLabel: "Book your free trial",
   pricingDisclaimer: "*Illustrative price and venue pending approval.",
 };
@@ -287,7 +290,7 @@ export const openFloor: ProgramOffer = {
     ...seasonIncludedDefault.slice(1),
   ],
   trainingMethod: trainingMethodDefault,
-  registerHref: "/register/open-floor-conditioning-trial",
+  registerHref: "",
   ctaLabel: "Book your free trial",
   pricingDisclaimer: "*Illustrative price and venue pending approval.",
 };
@@ -350,7 +353,7 @@ export const footworkLab: ProgramOffer = {
     ...seasonIncludedDefault.slice(1),
   ],
   trainingMethod: trainingMethodDefault,
-  registerHref: "/register/footwork-lab-trial",
+  registerHref: "",
   ctaLabel: "Book your free trial",
   pricingDisclaimer: "*Illustrative price and venue pending approval.",
 };
