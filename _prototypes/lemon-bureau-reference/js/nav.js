@@ -111,7 +111,9 @@ function initMenu() {
   const menuLinksWrapper = document.querySelector(".menu-links-wrapper");
   const linkHighlighter = document.querySelector(".link-highlighter");
   const menuLinks = Array.from(document.querySelectorAll(".menu-link a"));
-  const menuLinkContainers = Array.from(document.querySelectorAll(".menu-link"));
+  const menuLinkContainers = Array.from(
+    document.querySelectorAll(".menu-link"),
+  );
   const openLabel = document.querySelector(".open-label");
   const closeLabel = document.querySelector(".close-label");
   const menuCols = Array.from(document.querySelectorAll(".menu-col"));
@@ -165,7 +167,9 @@ function initMenu() {
     gsap.set(linkHighlighter, { y: "150%" });
 
     const firstLinkContainer = menuLinkContainers[0];
-    const firstLinkSpan = firstLinkContainer ? firstLinkContainer.querySelector("a span") : null;
+    const firstLinkSpan = firstLinkContainer
+      ? firstLinkContainer.querySelector("a span")
+      : null;
 
     if (firstLinkSpan) {
       const linkWidth = firstLinkSpan.offsetWidth;
@@ -194,8 +198,10 @@ function initMenu() {
 
   function animateLoop() {
     currentX += (targetX - currentX) * lerpFactor;
-    currentHighlighterX += (targetHighlighterX - currentHighlighterX) * lerpFactor;
-    currentHighlighterWidth += (targetHighlighterWidth - currentHighlighterWidth) * lerpFactor;
+    currentHighlighterX +=
+      (targetHighlighterX - currentHighlighterX) * lerpFactor;
+    currentHighlighterWidth +=
+      (targetHighlighterWidth - currentHighlighterWidth) * lerpFactor;
 
     gsap.set(menuLinksWrapper, { x: currentX });
     gsap.set(linkHighlighter, {
@@ -270,7 +276,9 @@ function initMenu() {
     targetHighlighterX = linkRect.left - wrapperRect.left;
 
     const firstSpan = container.querySelector("a span");
-    targetHighlighterWidth = firstSpan ? firstSpan.offsetWidth : container.offsetWidth;
+    targetHighlighterWidth = firstSpan
+      ? firstSpan.offsetWidth
+      : container.offsetWidth;
   }
 
   function onLinkLeave(container) {

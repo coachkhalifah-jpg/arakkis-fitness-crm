@@ -71,7 +71,8 @@ if (hero) {
 
   // refresh scrolltrigger after assets settle
   const img = hero.querySelector(".studio-hero-img img");
-  const refreshSoon = () => requestAnimationFrame(() => ScrollTrigger.refresh());
+  const refreshSoon = () =>
+    requestAnimationFrame(() => ScrollTrigger.refresh());
 
   refreshSoon();
   window.addEventListener("load", refreshSoon, { once: true });

@@ -727,18 +727,24 @@
   --home-mute: rgba(244, 241, 236, 0.58);
   --home-ink-soft: rgba(10, 10, 10, 0.62);
 
-  /* Condensed impact + spaced body + mono meta */
-  --font-sans: "Switzer", system-ui, sans-serif;
-  --font-display: "Humane", "General Sans", system-ui, sans-serif;
-  --font-editorial: "General Sans", "Satoshi", "Switzer", system-ui, sans-serif;
-  --font-hero: "Humane", "General Sans", system-ui, sans-serif;
-  --font-narrow: "Archivo Narrow", "Switzer", system-ui, sans-serif;
+  /*
+   * Editorial type system (prototype):
+   * Archivo Black — hero / display impact
+   * Archivo Narrow — body, stacks, CTAs (400–700)
+   * IBM Plex Mono — meta / kickers only
+   */
+  --font-sans: "Archivo Narrow", system-ui, sans-serif;
+  --font-display: "Archivo Black", "Archivo Narrow", system-ui, sans-serif;
+  --font-editorial: "Archivo Narrow", system-ui, sans-serif;
+  --font-hero: "Archivo Black", "Archivo Narrow", system-ui, sans-serif;
+  --font-narrow: "Archivo Narrow", system-ui, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, monospace;
 
   background: var(--home-field);
   color: var(--home-bone);
   scroll-padding-top: 4.25rem;
   font-family: var(--font-sans);
+  font-weight: 400;
 }
 
 .home-site :focus-visible {
@@ -878,10 +884,10 @@
 
 .home-nav__menu a {
   font-family: var(--font-display);
-  font-size: clamp(2.5rem, 10vw, 3.75rem);
-  font-weight: 700;
-  line-height: 0.88;
-  letter-spacing: 0.02em;
+  font-size: clamp(2.25rem, 9vw, 3.4rem);
+  font-weight: 400;
+  line-height: 0.92;
+  letter-spacing: -0.02em;
   text-transform: uppercase;
   text-decoration: none;
   color: inherit;
@@ -945,10 +951,10 @@
   gap: 0.12em;
   width: 100%;
   font-family: var(--font-hero);
-  font-size: clamp(4.75rem, 22vw, 11rem);
-  font-weight: 700;
-  line-height: 0.8;
-  letter-spacing: 0.01em;
+  font-size: clamp(3.75rem, 17vw, 8.5rem);
+  font-weight: 400;
+  line-height: 0.86;
+  letter-spacing: -0.02em;
   text-transform: uppercase;
   will-change: transform;
 }
@@ -989,10 +995,10 @@
   place-items: center;
   margin: 0;
   font-family: var(--font-hero);
-  font-size: clamp(3.25rem, 14vw, 7rem);
-  font-weight: 700;
-  line-height: 0.85;
-  letter-spacing: 0.01em;
+  font-size: clamp(2.5rem, 11vw, 5.5rem);
+  font-weight: 400;
+  line-height: 0.9;
+  letter-spacing: -0.02em;
   text-transform: uppercase;
   color: var(--home-bone);
   pointer-events: none;
@@ -1099,10 +1105,10 @@
 .home-stack__display {
   margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(2.6rem, 11vw, 5rem);
-  font-weight: 700;
-  line-height: 0.88;
-  letter-spacing: 0.01em;
+  font-size: clamp(2.35rem, 9.5vw, 4.5rem);
+  font-weight: 400;
+  line-height: 0.92;
+  letter-spacing: -0.02em;
   text-transform: uppercase;
   max-width: 12ch;
 }
@@ -1119,11 +1125,12 @@
 .home-stack__copy {
   margin: 0;
   max-width: 38ch;
+  font-family: var(--font-editorial);
   font-size: clamp(0.92rem, 3.2vw, 1.05rem);
-  font-weight: 600;
-  line-height: 1.2;
+  font-weight: 500;
+  line-height: 1.25;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
 }
 
 .home-panel--bone .home-stack__copy {
@@ -1146,10 +1153,10 @@
   margin: 0.75rem 0 0;
   max-width: 14ch;
   font-family: var(--font-display);
-  font-size: clamp(2rem, 8vw, 3.25rem);
-  font-weight: 700;
-  line-height: 0.9;
-  letter-spacing: 0.01em;
+  font-size: clamp(1.85rem, 7vw, 3rem);
+  font-weight: 400;
+  line-height: 0.92;
+  letter-spacing: -0.02em;
   text-transform: uppercase;
   color: var(--home-bone);
 }
@@ -1167,11 +1174,11 @@
 
 .home-emphasis-pair__resolve {
   margin: -0.12em 0 0;
-  font-family: var(--font-display);
-  font-size: clamp(2.4rem, 10vw, 4rem);
+  font-family: var(--font-narrow);
+  font-size: clamp(2.1rem, 9vw, 3.5rem);
   font-weight: 700;
-  line-height: 0.88;
-  letter-spacing: 0.01em;
+  line-height: 0.9;
+  letter-spacing: -0.01em;
   text-transform: uppercase;
   color: var(--home-field);
 }
@@ -1244,10 +1251,10 @@
 .home-orgs__headline {
   margin: 0 0 1rem;
   font-family: var(--font-display);
-  font-size: clamp(2rem, 7vw, 2.85rem);
-  font-weight: 700;
-  line-height: 0.9;
-  letter-spacing: 0.01em;
+  font-size: clamp(1.85rem, 6.5vw, 2.65rem);
+  font-weight: 400;
+  line-height: 0.92;
+  letter-spacing: -0.02em;
   text-transform: uppercase;
   max-width: 12ch;
   color: var(--home-night);
@@ -1256,10 +1263,11 @@
 .home-orgs__copy {
   margin: 0 0 0.85rem;
   max-width: 38ch;
+  font-family: var(--font-editorial);
   font-size: 0.9rem;
-  font-weight: 600;
-  line-height: 1.2;
-  letter-spacing: 0.08em;
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--home-ink-soft);
 }
@@ -1273,8 +1281,9 @@
   padding: 0 1.25rem;
   background: var(--home-field);
   color: var(--home-bone);
+  font-family: var(--font-narrow);
   font-size: 0.72rem;
-  font-weight: 600;
+  font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   text-decoration: none;
@@ -1309,29 +1318,31 @@
 .home-close__display {
   margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(2.6rem, 11vw, 4.25rem);
-  font-weight: 700;
-  line-height: 0.88;
-  letter-spacing: 0.01em;
+  font-size: clamp(2.35rem, 9.5vw, 3.85rem);
+  font-weight: 400;
+  line-height: 0.92;
+  letter-spacing: -0.02em;
   text-transform: uppercase;
 }
 
 .home-close__commitment {
   margin: 1.5rem 0 0;
+  font-family: var(--font-narrow);
   font-size: clamp(1rem, 3.4vw, 1.15rem);
   font-weight: 700;
   line-height: 1.15;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
 }
 
 .home-close__invite {
   margin: 0.75rem 0 0;
   max-width: 36ch;
+  font-family: var(--font-editorial);
   font-size: 0.9rem;
-  font-weight: 600;
-  line-height: 1.2;
-  letter-spacing: 0.08em;
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--home-mist);
 }
@@ -1347,8 +1358,9 @@
   border: 1px solid var(--home-bone);
   background: transparent;
   color: var(--home-bone);
+  font-family: var(--font-narrow);
   font-size: 0.78rem;
-  font-weight: 600;
+  font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   text-decoration: none;
@@ -1422,10 +1434,10 @@
 .club-listing__name {
   margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(1.85rem, 6.5vw, 2.75rem);
-  font-weight: 700;
+  font-size: clamp(1.7rem, 6vw, 2.5rem);
+  font-weight: 400;
   line-height: 1;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.02em;
   text-transform: none;
   color: var(--home-bone);
 }
@@ -1482,8 +1494,9 @@
   border: 1px solid var(--home-bone);
   background: transparent;
   color: var(--home-bone);
+  font-family: var(--font-narrow);
   font-size: 0.78rem;
-  font-weight: 600;
+  font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   text-decoration: none;
@@ -1667,7 +1680,7 @@
   align-items: center;
   gap: 1.25rem;
   padding-inline: 0.65rem 1.25rem;
-  font-family: var(--font-display);
+  font-family: var(--font-narrow);
   font-size: clamp(1.05rem, 3.8vw, 1.35rem);
   font-weight: 700;
   letter-spacing: 0.08em;

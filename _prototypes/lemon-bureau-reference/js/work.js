@@ -137,11 +137,10 @@ carousel.style.setProperty("--thumb-ring", work[0].ringColor);
 const firstSlide = buildSlide(work[0], 0, true);
 slidesEl.appendChild(firstSlide);
 
-const firstSplit = SplitText.create(firstSlide.querySelector(".work-slide-title"), {
-  type: "words",
-  mask: "words",
-  wordsClass: "word",
-});
+const firstSplit = SplitText.create(
+  firstSlide.querySelector(".work-slide-title"),
+  { type: "words", mask: "words", wordsClass: "word" },
+);
 gsap.set(firstSplit.words, { yPercent: 0 });
 
 // build sidebar
@@ -166,7 +165,9 @@ function navigateTo(nextIndex) {
   if (isAnimating) return;
   isAnimating = true;
 
-  const prevSlide = slidesEl.querySelector(`.work-slide[data-index="${current}"]`);
+  const prevSlide = slidesEl.querySelector(
+    `.work-slide[data-index="${current}"]`,
+  );
   const allThumbs = [...sidebarEl.querySelectorAll(".work-thumb")];
   const prevThumb = allThumbs.find((t) => +t.dataset.index === current);
   const nextThumb = allThumbs.find((t) => +t.dataset.index === nextIndex);
@@ -204,21 +205,45 @@ function navigateTo(nextIndex) {
   });
 
   // prev slide exits
-  tl.to(prevCardWrap, { xPercent: -50, yPercent: -100, duration: 1, ease: "power4.inOut" }, 0);
-  tl.to(prevTitleWrap, { xPercent: -50, yPercent: 25, duration: 0.75, ease: "power3.in" }, 0);
+  tl.to(
+    prevCardWrap,
+    { xPercent: -50, yPercent: -100, duration: 1, ease: "power4.inOut" },
+    0,
+  );
+  tl.to(
+    prevTitleWrap,
+    { xPercent: -50, yPercent: 25, duration: 0.75, ease: "power3.in" },
+    0,
+  );
 
   // new slide svg wipes up
   tl.to(nextPath, { duration: 0.5, attr: { d: BULGE }, ease: "power4.in" }, 0);
-  tl.to(nextPath, { duration: 0.5, attr: { d: FULL }, ease: "power4.out" }, 0.5);
+  tl.to(
+    nextPath,
+    { duration: 0.5, attr: { d: FULL }, ease: "power4.out" },
+    0.5,
+  );
 
   // incoming card slides into center
-  tl.to(nextCardWrap, { xPercent: -50, yPercent: -50, duration: 0.75, ease: "power3.out" }, 0.5);
+  tl.to(
+    nextCardWrap,
+    { xPercent: -50, yPercent: -50, duration: 0.75, ease: "power3.out" },
+    0.5,
+  );
 
   // incoming title-wrap slides into center
-  tl.to(nextTitleWrap, { xPercent: -50, yPercent: -50, duration: 0.75, ease: "power3.out" }, 0.5);
+  tl.to(
+    nextTitleWrap,
+    { xPercent: -50, yPercent: -50, duration: 0.75, ease: "power3.out" },
+    0.5,
+  );
 
   // incoming title words drop in
-  tl.to(split.words, { yPercent: 0, duration: 0.75, ease: "power3.out", stagger: 0.1 }, 0.75);
+  tl.to(
+    split.words,
+    { yPercent: 0, duration: 0.75, ease: "power3.out", stagger: 0.1 },
+    0.75,
+  );
 
   // sidebar thumb + ring swap
   tl.add(() => {

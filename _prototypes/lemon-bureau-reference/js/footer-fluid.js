@@ -163,8 +163,8 @@ export class FooterFluidField {
         const bx = px - u * dt;
         const by = py - v * dt;
 
-        const sx = bx * invW * (nx - 1);
-        const sy = by * invH * (ny - 1);
+        const sx = (bx * invW) * (nx - 1);
+        const sy = (by * invH) * (ny - 1);
 
         const x0 = Math.max(0, Math.min(nx - 1, Math.floor(sx)));
         const y0 = Math.max(0, Math.min(ny - 1, Math.floor(sy)));
@@ -256,3 +256,4 @@ export class FooterFluidField {
     this.#enforceBoundaries();
   }
 }
+

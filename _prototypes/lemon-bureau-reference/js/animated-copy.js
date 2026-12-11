@@ -29,19 +29,29 @@ function getSplitTypeFromElement(element) {
 }
 
 function initSlideMaskAnimation(element, { isPreloaderShowing, hero }) {
-  const animateOnScroll = element.getAttribute("data-animate-on-scroll") === "true";
+  const animateOnScroll =
+    element.getAttribute("data-animate-on-scroll") === "true";
 
   let delay = parseFloat(element.getAttribute("data-animate-delay")) || 0;
 
   // Match the older-project approach: apply a fixed delay only to hero
   // elements when the preloader is actually showing.
-  if (isPreloaderShowing && !animateOnScroll && hero && hero.contains(element)) {
+  if (
+    isPreloaderShowing &&
+    !animateOnScroll &&
+    hero &&
+    hero.contains(element)
+  ) {
     delay += PRELOADER_HERO_DELAY_S;
   }
 
-  const duration = parseFloat(element.getAttribute("data-animate-duration")) || 0.75;
-  const stagger = parseFloat(element.getAttribute("data-animate-stagger")) || 0.1;
-  const start = (element.getAttribute("data-animate-start") || "top 70%").trim();
+  const duration =
+    parseFloat(element.getAttribute("data-animate-duration")) || 0.75;
+  const stagger =
+    parseFloat(element.getAttribute("data-animate-stagger")) || 0.1;
+  const start = (
+    element.getAttribute("data-animate-start") || "top 70%"
+  ).trim();
 
   const splitType = getSplitTypeFromElement(element);
 
@@ -79,7 +89,8 @@ function initSlideMaskAnimation(element, { isPreloaderShowing, hero }) {
 
 export function initAnimatedCopy() {
   const preloader = document.querySelector(".preloader");
-  const hasSeenPreloader = sessionStorage.getItem(PRELOADER_SEEN_KEY) === "true";
+  const hasSeenPreloader =
+    sessionStorage.getItem(PRELOADER_SEEN_KEY) === "true";
   const isPreloaderShowing = !!preloader && !hasSeenPreloader;
   const hero = document.querySelector(".hero");
 
@@ -87,7 +98,10 @@ export function initAnimatedCopy() {
 
   animatedElements.forEach((element) => {
     const variant = element.getAttribute("data-animate-variant");
-    const isSlide = variant === "slide" || variant === "slide-lines" || variant === "slide-words";
+    const isSlide =
+      variant === "slide" ||
+      variant === "slide-lines" ||
+      variant === "slide-words";
     if (!isSlide) return;
 
     initSlideMaskAnimation(element, { isPreloaderShowing, hero });

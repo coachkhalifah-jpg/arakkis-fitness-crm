@@ -37,7 +37,8 @@ function getParticleCanvasSize() {
   const canvas = PV.canvas;
   if (!canvas) return { cssW: innerWidth, cssH: innerHeight };
   const container = canvas.closest(".particle-canvas") || canvas.parentElement;
-  const rect = container?.getBoundingClientRect?.() ?? canvas.getBoundingClientRect();
+  const rect =
+    container?.getBoundingClientRect?.() ?? canvas.getBoundingClientRect();
   return { cssW: Math.max(1, rect.width), cssH: Math.max(1, rect.height) };
 }
 
@@ -136,7 +137,9 @@ function loadImage() {
     const o = (PV.config.logoSize - s) / 2;
     ctx.drawImage(img, o, o, s, s);
 
-    createParticles(ctx.getImageData(0, 0, PV.config.logoSize, PV.config.logoSize).data);
+    createParticles(
+      ctx.getImageData(0, 0, PV.config.logoSize, PV.config.logoSize).data,
+    );
   };
   img.src = PV.config.logoPath;
 }
@@ -179,7 +182,11 @@ function createParticles(pixels) {
 
   const colBuf = PV.gl.createBuffer();
   PV.gl.bindBuffer(PV.gl.ARRAY_BUFFER, colBuf);
-  PV.gl.bufferData(PV.gl.ARRAY_BUFFER, new Float32Array(colors), PV.gl.STATIC_DRAW);
+  PV.gl.bufferData(
+    PV.gl.ARRAY_BUFFER,
+    new Float32Array(colors),
+    PV.gl.STATIC_DRAW,
+  );
 
   PV.geometry = { posBuf, colBuf, count: PV.particles.length };
   console.log(`Particles created: ${PV.particles.length}`);
@@ -206,9 +213,14 @@ function animate() {
       if (dis < rad && dis > 0) {
         const f = -rad / dis;
         const distOrig = Math.sqrt((x - p.ox) ** 2 + (y - p.oy) ** 2);
-        const mult = Math.max(0.1, 1 - distOrig / (PV.config.maxDisplacement * 2));
-        p.vx += f * Math.cos(Math.atan2(dy, dx)) * PV.config.forceStrength * mult;
-        p.vy += f * Math.sin(Math.atan2(dy, dx)) * PV.config.forceStrength * mult;
+        const mult = Math.max(
+          0.1,
+          1 - distOrig / (PV.config.maxDisplacement * 2),
+        );
+        p.vx +=
+          f * Math.cos(Math.atan2(dy, dx)) * PV.config.forceStrength * mult;
+        p.vy +=
+          f * Math.sin(Math.atan2(dy, dx)) * PV.config.forceStrength * mult;
         needsUpdate = true;
       }
 
@@ -221,7 +233,9 @@ function animate() {
 
         if (distOrig > PV.config.maxDisplacement) {
           const s = PV.config.maxDisplacement / distOrig;
-          const ds = s + (1 - s) * Math.exp(-(distOrig - PV.config.maxDisplacement) * 0.02);
+          const ds =
+            s +
+            (1 - s) * Math.exp(-(distOrig - PV.config.maxDisplacement) * 0.02);
           PV.posArray[i * 2] = p.ox + dox * ds;
           PV.posArray[i * 2 + 1] = p.oy + doy * ds;
           p.vx *= 0.7;
@@ -245,7 +259,9 @@ function animate() {
 
 // webgl render
 function render() {
-  const rgb = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(PV.config.canvasBg);
+  const rgb = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(
+    PV.config.canvasBg,
+  );
   PV.gl.viewport(0, 0, PV.canvas.width, PV.canvas.height);
   PV.gl.clearColor(
     parseInt(rgb[1], 16) / 255,

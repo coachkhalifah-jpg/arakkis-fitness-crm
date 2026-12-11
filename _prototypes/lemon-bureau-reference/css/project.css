@@ -123,7 +123,10 @@
   color: var(--d);
 }
 
-.sample-project-details-2 .sample-project-meta .sample-project-hero-sub-col p:nth-child(1) {
+.sample-project-details-2
+  .sample-project-meta
+  .sample-project-hero-sub-col
+  p:nth-child(1) {
   margin-bottom: 1rem;
 }
 

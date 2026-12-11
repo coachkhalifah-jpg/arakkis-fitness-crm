@@ -225,7 +225,9 @@ function physStep(dt) {
         pos[j].y += ny * sep;
         pos[j].z += nz * sep;
         const rv =
-          (vel[j].x - vel[i].x) * nx + (vel[j].y - vel[i].y) * ny + (vel[j].z - vel[i].z) * nz;
+          (vel[j].x - vel[i].x) * nx +
+          (vel[j].y - vel[i].y) * ny +
+          (vel[j].z - vel[i].z) * nz;
         if (rv >= 0) continue;
         const imp = rv * (1 + BOUNCE) * 0.5;
         vel[i].x += imp * nx;
@@ -271,7 +273,9 @@ const DRAG_LERP = 0.1; // 0.0 = no follow, 1.0 = instant (try 0.08–0.15)
 const MOMENTUM_DECAY = 0.88; // spin decay per frame after release
 
 function getXY(e) {
-  return e.touches ? [e.touches[0].clientX, e.touches[0].clientY] : [e.clientX, e.clientY];
+  return e.touches
+    ? [e.touches[0].clientX, e.touches[0].clientY]
+    : [e.clientX, e.clientY];
 }
 
 canvas.addEventListener("mousedown", (e) => {

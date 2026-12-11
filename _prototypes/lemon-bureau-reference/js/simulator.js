@@ -1,4 +1,4 @@
-"use strict";
+'use strict';
 
 // 3d fluid simulator (PIC/FLIP) implemented with WebGL "textures as grids".
 // This file is intentionally written in ES5 style (prototype + IIFE) to match the
@@ -55,8 +55,8 @@ var Simulator = (function () {
     this.scalarTextureHeight = 0;
 
     // number type for simulation textures (half-float)
-    this.halfFloatExt = this.wgl.getExtension("OES_texture_half_float");
-    this.wgl.getExtension("OES_texture_half_float_linear");
+    this.halfFloatExt = this.wgl.getExtension('OES_texture_half_float');
+    this.wgl.getExtension('OES_texture_half_float_linear');
     this.simulationNumberType = this.halfFloatExt.HALF_FLOAT_OES;
 
     // -------------------------------------------------------------------------
@@ -96,76 +96,76 @@ var Simulator = (function () {
 
     // -------------------------------------------------------------------------
     // shader programs
-    var SH = "/js/shaders/";
+    var SH = '/js/shaders/';
     wgl.createProgramsFromFiles(
       {
         transferToGridProgram: {
-          vertexShader: SH + "transfertogrid.vert",
-          fragmentShader: [SH + "common.frag", SH + "transfertogrid.frag"],
+          vertexShader: SH + 'transfertogrid.vert',
+          fragmentShader: [SH + 'common.frag', SH + 'transfertogrid.frag'],
           attributeLocations: { a_textureCoordinates: 0 },
         },
         normalizeGridProgram: {
-          vertexShader: SH + "fullscreen.vert",
-          fragmentShader: SH + "normalizegrid.frag",
+          vertexShader: SH + 'fullscreen.vert',
+          fragmentShader: SH + 'normalizegrid.frag',
           attributeLocations: { a_position: 0 },
         },
         markProgram: {
-          vertexShader: SH + "mark.vert",
-          fragmentShader: SH + "mark.frag",
+          vertexShader: SH + 'mark.vert',
+          fragmentShader: SH + 'mark.frag',
           attributeLocations: { a_textureCoordinates: 0 },
         },
         addForceProgram: {
-          vertexShader: SH + "fullscreen.vert",
-          fragmentShader: [SH + "common.frag", SH + "addforce.frag"],
+          vertexShader: SH + 'fullscreen.vert',
+          fragmentShader: [SH + 'common.frag', SH + 'addforce.frag'],
           attributeLocations: { a_position: 0 },
         },
         enforceBoundariesProgram: {
-          vertexShader: SH + "fullscreen.vert",
-          fragmentShader: [SH + "common.frag", SH + "enforceboundaries.frag"],
+          vertexShader: SH + 'fullscreen.vert',
+          fragmentShader: [SH + 'common.frag', SH + 'enforceboundaries.frag'],
           attributeLocations: { a_textureCoordinates: 0 },
         },
         extendVelocityProgram: {
-          vertexShader: SH + "fullscreen.vert",
-          fragmentShader: SH + "extendvelocity.frag",
+          vertexShader: SH + 'fullscreen.vert',
+          fragmentShader: SH + 'extendvelocity.frag',
           attributeLocations: { a_textureCoordinates: 0 },
         },
         transferToParticlesProgram: {
-          vertexShader: SH + "fullscreen.vert",
-          fragmentShader: [SH + "common.frag", SH + "transfertoparticles.frag"],
+          vertexShader: SH + 'fullscreen.vert',
+          fragmentShader: [SH + 'common.frag', SH + 'transfertoparticles.frag'],
           attributeLocations: { a_position: 0 },
         },
         divergenceProgram: {
-          vertexShader: SH + "fullscreen.vert",
-          fragmentShader: [SH + "common.frag", SH + "divergence.frag"],
+          vertexShader: SH + 'fullscreen.vert',
+          fragmentShader: [SH + 'common.frag', SH + 'divergence.frag'],
           attributeLocations: { a_position: 0 },
         },
         jacobiProgram: {
-          vertexShader: SH + "fullscreen.vert",
-          fragmentShader: [SH + "common.frag", SH + "jacobi.frag"],
+          vertexShader: SH + 'fullscreen.vert',
+          fragmentShader: [SH + 'common.frag', SH + 'jacobi.frag'],
           attributeLocations: { a_position: 0 },
         },
         subtractProgram: {
-          vertexShader: SH + "fullscreen.vert",
-          fragmentShader: [SH + "common.frag", SH + "subtract.frag"],
+          vertexShader: SH + 'fullscreen.vert',
+          fragmentShader: [SH + 'common.frag', SH + 'subtract.frag'],
           attributeLocations: { a_position: 0 },
         },
         advectProgram: {
-          vertexShader: SH + "fullscreen.vert",
-          fragmentShader: [SH + "common.frag", SH + "advect.frag"],
+          vertexShader: SH + 'fullscreen.vert',
+          fragmentShader: [SH + 'common.frag', SH + 'advect.frag'],
           attributeLocations: { a_position: 0 },
         },
         copyProgram: {
-          vertexShader: SH + "fullscreen.vert",
-          fragmentShader: SH + "copy.frag",
+          vertexShader: SH + 'fullscreen.vert',
+          fragmentShader: SH + 'copy.frag',
           attributeLocations: { a_position: 0 },
         },
       },
-      function (programs) {
+      (function (programs) {
         for (var programName in programs) {
           this[programName] = programs[programName];
         }
         onLoaded();
-      }.bind(this),
+      }).bind(this),
     );
   }
 
@@ -452,15 +452,10 @@ var Simulator = (function () {
       .viewport(0, 0, this.velocityTextureWidth, this.velocityTextureHeight)
       .vertexAttribPointer(this.particleVertexBuffer, 0, 2, wgl.FLOAT, wgl.FALSE, 0, 0)
       .useProgram(this.transferToGridProgram)
-      .uniform3f(
-        "u_gridResolution",
-        this.gridResolutionX,
-        this.gridResolutionY,
-        this.gridResolutionZ,
-      )
-      .uniform3f("u_gridSize", this.gridWidth, this.gridHeight, this.gridDepth)
-      .uniformTexture("u_positionTexture", 0, wgl.TEXTURE_2D, this.particlePositionTexture)
-      .uniformTexture("u_velocityTexture", 1, wgl.TEXTURE_2D, this.particleVelocityTexture)
+      .uniform3f('u_gridResolution', this.gridResolutionX, this.gridResolutionY, this.gridResolutionZ)
+      .uniform3f('u_gridSize', this.gridWidth, this.gridHeight, this.gridDepth)
+      .uniformTexture('u_positionTexture', 0, wgl.TEXTURE_2D, this.particlePositionTexture)
+      .uniformTexture('u_velocityTexture', 1, wgl.TEXTURE_2D, this.particleVelocityTexture)
       .enable(wgl.BLEND)
       .blendEquation(wgl.FUNC_ADD)
       .blendFuncSeparate(wgl.ONE, wgl.ONE, wgl.ONE, wgl.ONE);
@@ -479,12 +474,12 @@ var Simulator = (function () {
       wgl.COLOR_BUFFER_BIT,
     );
 
-    transferToGridDrawState.uniform1i("u_accumulate", 0);
+    transferToGridDrawState.uniform1i('u_accumulate', 0);
 
     // each particle is splatted across nearby z slices
     var SPLAT_DEPTH = 5;
     for (var z = -(SPLAT_DEPTH - 1) / 2; z <= (SPLAT_DEPTH - 1) / 2; ++z) {
-      transferToGridDrawState.uniform1f("u_zOffset", z);
+      transferToGridDrawState.uniform1f('u_zOffset', z);
       wgl.drawArrays(
         transferToGridDrawState,
         wgl.POINTS,
@@ -502,14 +497,11 @@ var Simulator = (function () {
       this.tempVelocityTexture,
       0,
     );
-    wgl.clear(
-      wgl.createClearState().bindFramebuffer(this.simulationFramebuffer),
-      wgl.COLOR_BUFFER_BIT,
-    );
+    wgl.clear(wgl.createClearState().bindFramebuffer(this.simulationFramebuffer), wgl.COLOR_BUFFER_BIT);
 
-    transferToGridDrawState.uniform1i("u_accumulate", 1);
+    transferToGridDrawState.uniform1i('u_accumulate', 1);
     for (var z2 = -(SPLAT_DEPTH - 1) / 2; z2 <= (SPLAT_DEPTH - 1) / 2; ++z2) {
-      transferToGridDrawState.uniform1f("u_zOffset", z2);
+      transferToGridDrawState.uniform1f('u_zOffset', z2);
       wgl.drawArrays(
         transferToGridDrawState,
         wgl.POINTS,
@@ -534,8 +526,8 @@ var Simulator = (function () {
       .viewport(0, 0, this.velocityTextureWidth, this.velocityTextureHeight)
       .vertexAttribPointer(this.quadVertexBuffer, 0, 2, wgl.FLOAT, wgl.FALSE, 0, 0)
       .useProgram(this.normalizeGridProgram)
-      .uniformTexture("u_weightTexture", 0, wgl.TEXTURE_2D, this.weightTexture)
-      .uniformTexture("u_accumulatedVelocityTexture", 1, wgl.TEXTURE_2D, this.tempVelocityTexture);
+      .uniformTexture('u_weightTexture', 0, wgl.TEXTURE_2D, this.weightTexture)
+      .uniformTexture('u_accumulatedVelocityTexture', 1, wgl.TEXTURE_2D, this.tempVelocityTexture);
 
     wgl.drawArrays(normalizeDrawState, wgl.TRIANGLE_STRIP, 0, 4);
 
@@ -549,10 +541,7 @@ var Simulator = (function () {
       this.markerTexture,
       0,
     );
-    wgl.clear(
-      wgl.createClearState().bindFramebuffer(this.simulationFramebuffer),
-      wgl.COLOR_BUFFER_BIT,
-    );
+    wgl.clear(wgl.createClearState().bindFramebuffer(this.simulationFramebuffer), wgl.COLOR_BUFFER_BIT);
 
     var markDrawState = wgl
       .createDrawState()
@@ -560,14 +549,9 @@ var Simulator = (function () {
       .viewport(0, 0, this.scalarTextureWidth, this.scalarTextureHeight)
       .vertexAttribPointer(this.particleVertexBuffer, 0, 2, wgl.FLOAT, wgl.FALSE, 0, 0)
       .useProgram(this.markProgram)
-      .uniform3f(
-        "u_gridResolution",
-        this.gridResolutionX,
-        this.gridResolutionY,
-        this.gridResolutionZ,
-      )
-      .uniform3f("u_gridSize", this.gridWidth, this.gridHeight, this.gridDepth)
-      .uniformTexture("u_positionTexture", 0, wgl.TEXTURE_2D, this.particlePositionTexture);
+      .uniform3f('u_gridResolution', this.gridResolutionX, this.gridResolutionY, this.gridResolutionZ)
+      .uniform3f('u_gridSize', this.gridWidth, this.gridHeight, this.gridDepth)
+      .uniformTexture('u_positionTexture', 0, wgl.TEXTURE_2D, this.particlePositionTexture);
 
     wgl.drawArrays(markDrawState, wgl.POINTS, 0, this.particlesWidth * this.particlesHeight);
 
@@ -588,7 +572,7 @@ var Simulator = (function () {
       .viewport(0, 0, this.velocityTextureWidth, this.velocityTextureHeight)
       .vertexAttribPointer(this.quadVertexBuffer, 0, 2, wgl.FLOAT, wgl.FALSE, 0, 0)
       .useProgram(this.copyProgram)
-      .uniformTexture("u_texture", 0, wgl.TEXTURE_2D, this.velocityTexture);
+      .uniformTexture('u_texture', 0, wgl.TEXTURE_2D, this.velocityTexture);
 
     wgl.drawArrays(copyDrawState, wgl.TRIANGLE_STRIP, 0, 4);
 
@@ -609,26 +593,21 @@ var Simulator = (function () {
       .viewport(0, 0, this.velocityTextureWidth, this.velocityTextureHeight)
       .vertexAttribPointer(this.quadVertexBuffer, 0, 2, wgl.FLOAT, wgl.FALSE, 0, 0)
       .useProgram(this.addForceProgram)
-      .uniformTexture("u_velocityTexture", 0, wgl.TEXTURE_2D, this.velocityTexture)
-      .uniform1f("u_timeStep", timeStep)
-      .uniform3f("u_mouseVelocity", mouseVelocity[0], mouseVelocity[1], mouseVelocity[2])
+      .uniformTexture('u_velocityTexture', 0, wgl.TEXTURE_2D, this.velocityTexture)
+      .uniform1f('u_timeStep', timeStep)
+      .uniform3f('u_mouseVelocity', mouseVelocity[0], mouseVelocity[1], mouseVelocity[2])
+      .uniform3f('u_gridResolution', this.gridResolutionX, this.gridResolutionY, this.gridResolutionZ)
+      .uniform3f('u_gridSize', this.gridWidth, this.gridHeight, this.gridDepth)
+      .uniform3f('u_mouseRayOrigin', mouseRayOrigin[0], mouseRayOrigin[1], mouseRayOrigin[2])
       .uniform3f(
-        "u_gridResolution",
-        this.gridResolutionX,
-        this.gridResolutionY,
-        this.gridResolutionZ,
-      )
-      .uniform3f("u_gridSize", this.gridWidth, this.gridHeight, this.gridDepth)
-      .uniform3f("u_mouseRayOrigin", mouseRayOrigin[0], mouseRayOrigin[1], mouseRayOrigin[2])
-      .uniform3f(
-        "u_mouseRayDirection",
+        'u_mouseRayDirection',
         mouseRayDirection[0],
         mouseRayDirection[1],
         mouseRayDirection[2],
       );
 
     wgl.drawArrays(addForceDrawState, wgl.TRIANGLE_STRIP, 0, 4);
-    swap(this, "velocityTexture", "tempVelocityTexture");
+    swap(this, 'velocityTexture', 'tempVelocityTexture');
 
     // -------------------------------------------------------------------------
     // enforce boundary velocity conditions
@@ -647,16 +626,11 @@ var Simulator = (function () {
       .viewport(0, 0, this.velocityTextureWidth, this.velocityTextureHeight)
       .vertexAttribPointer(this.quadVertexBuffer, 0, 2, wgl.FLOAT, wgl.FALSE, 0, 0)
       .useProgram(this.enforceBoundariesProgram)
-      .uniformTexture("u_velocityTexture", 0, wgl.TEXTURE_2D, this.velocityTexture)
-      .uniform3f(
-        "u_gridResolution",
-        this.gridResolutionX,
-        this.gridResolutionY,
-        this.gridResolutionZ,
-      );
+      .uniformTexture('u_velocityTexture', 0, wgl.TEXTURE_2D, this.velocityTexture)
+      .uniform3f('u_gridResolution', this.gridResolutionX, this.gridResolutionY, this.gridResolutionZ);
 
     wgl.drawArrays(enforceBoundariesDrawState, wgl.TRIANGLE_STRIP, 0, 4);
-    swap(this, "velocityTexture", "tempVelocityTexture");
+    swap(this, 'velocityTexture', 'tempVelocityTexture');
 
     // -------------------------------------------------------------------------
     // project velocity to be divergence-free
@@ -669,16 +643,11 @@ var Simulator = (function () {
       .bindFramebuffer(this.simulationFramebuffer)
       .viewport(0, 0, this.scalarTextureWidth, this.scalarTextureHeight)
       .useProgram(this.divergenceProgram)
-      .uniform3f(
-        "u_gridResolution",
-        this.gridResolutionX,
-        this.gridResolutionY,
-        this.gridResolutionZ,
-      )
-      .uniformTexture("u_velocityTexture", 0, wgl.TEXTURE_2D, this.velocityTexture)
-      .uniformTexture("u_markerTexture", 1, wgl.TEXTURE_2D, this.markerTexture)
-      .uniformTexture("u_weightTexture", 2, wgl.TEXTURE_2D, this.weightTexture)
-      .uniform1f("u_maxDensity", this.particleDensity)
+      .uniform3f('u_gridResolution', this.gridResolutionX, this.gridResolutionY, this.gridResolutionZ)
+      .uniformTexture('u_velocityTexture', 0, wgl.TEXTURE_2D, this.velocityTexture)
+      .uniformTexture('u_markerTexture', 1, wgl.TEXTURE_2D, this.markerTexture)
+      .uniformTexture('u_weightTexture', 2, wgl.TEXTURE_2D, this.weightTexture)
+      .uniform1f('u_maxDensity', this.particleDensity)
       .vertexAttribPointer(this.quadVertexBuffer, 0, 2, wgl.FLOAT, false, 0, 0);
 
     wgl.framebufferTexture2D(
@@ -689,10 +658,7 @@ var Simulator = (function () {
       this.divergenceTexture,
       0,
     );
-    wgl.clear(
-      wgl.createClearState().bindFramebuffer(this.simulationFramebuffer),
-      wgl.COLOR_BUFFER_BIT,
-    );
+    wgl.clear(wgl.createClearState().bindFramebuffer(this.simulationFramebuffer), wgl.COLOR_BUFFER_BIT);
     wgl.drawArrays(divergenceDrawState, wgl.TRIANGLE_STRIP, 0, 4);
 
     // pressure solve via jacobi iteration
@@ -701,14 +667,9 @@ var Simulator = (function () {
       .bindFramebuffer(this.simulationFramebuffer)
       .viewport(0, 0, this.scalarTextureWidth, this.scalarTextureHeight)
       .useProgram(this.jacobiProgram)
-      .uniform3f(
-        "u_gridResolution",
-        this.gridResolutionX,
-        this.gridResolutionY,
-        this.gridResolutionZ,
-      )
-      .uniformTexture("u_divergenceTexture", 1, wgl.TEXTURE_2D, this.divergenceTexture)
-      .uniformTexture("u_markerTexture", 2, wgl.TEXTURE_2D, this.markerTexture)
+      .uniform3f('u_gridResolution', this.gridResolutionX, this.gridResolutionY, this.gridResolutionZ)
+      .uniformTexture('u_divergenceTexture', 1, wgl.TEXTURE_2D, this.divergenceTexture)
+      .uniformTexture('u_markerTexture', 2, wgl.TEXTURE_2D, this.markerTexture)
       .vertexAttribPointer(this.quadVertexBuffer, 0, 2, wgl.FLOAT, false, 0, 0);
 
     wgl.framebufferTexture2D(
@@ -719,10 +680,7 @@ var Simulator = (function () {
       this.pressureTexture,
       0,
     );
-    wgl.clear(
-      wgl.createClearState().bindFramebuffer(this.simulationFramebuffer),
-      wgl.COLOR_BUFFER_BIT,
-    );
+    wgl.clear(wgl.createClearState().bindFramebuffer(this.simulationFramebuffer), wgl.COLOR_BUFFER_BIT);
 
     var PRESSURE_JACOBI_ITERATIONS = 50;
     for (var j = 0; j < PRESSURE_JACOBI_ITERATIONS; ++j) {
@@ -734,9 +692,9 @@ var Simulator = (function () {
         this.tempSimulationTexture,
         0,
       );
-      jacobiDrawState.uniformTexture("u_pressureTexture", 0, wgl.TEXTURE_2D, this.pressureTexture);
+      jacobiDrawState.uniformTexture('u_pressureTexture', 0, wgl.TEXTURE_2D, this.pressureTexture);
       wgl.drawArrays(jacobiDrawState, wgl.TRIANGLE_STRIP, 0, 4);
-      swap(this, "pressureTexture", "tempSimulationTexture");
+      swap(this, 'pressureTexture', 'tempSimulationTexture');
     }
 
     // subtract pressure gradient from velocity
@@ -754,19 +712,14 @@ var Simulator = (function () {
       .bindFramebuffer(this.simulationFramebuffer)
       .viewport(0, 0, this.velocityTextureWidth, this.velocityTextureHeight)
       .useProgram(this.subtractProgram)
-      .uniform3f(
-        "u_gridResolution",
-        this.gridResolutionX,
-        this.gridResolutionY,
-        this.gridResolutionZ,
-      )
-      .uniformTexture("u_pressureTexture", 0, wgl.TEXTURE_2D, this.pressureTexture)
-      .uniformTexture("u_velocityTexture", 1, wgl.TEXTURE_2D, this.velocityTexture)
-      .uniformTexture("u_markerTexture", 2, wgl.TEXTURE_2D, this.markerTexture)
+      .uniform3f('u_gridResolution', this.gridResolutionX, this.gridResolutionY, this.gridResolutionZ)
+      .uniformTexture('u_pressureTexture', 0, wgl.TEXTURE_2D, this.pressureTexture)
+      .uniformTexture('u_velocityTexture', 1, wgl.TEXTURE_2D, this.velocityTexture)
+      .uniformTexture('u_markerTexture', 2, wgl.TEXTURE_2D, this.markerTexture)
       .vertexAttribPointer(this.quadVertexBuffer, 0, 2, wgl.FLOAT, false, 0, 0);
 
     wgl.drawArrays(subtractDrawState, wgl.TRIANGLE_STRIP, 0, 4);
-    swap(this, "velocityTexture", "tempVelocityTexture");
+    swap(this, 'velocityTexture', 'tempVelocityTexture');
 
     // -------------------------------------------------------------------------
     // transfer velocities back to particles (PIC/FLIP blend in shader)
@@ -785,26 +738,16 @@ var Simulator = (function () {
       .viewport(0, 0, this.particlesWidth, this.particlesHeight)
       .vertexAttribPointer(this.quadVertexBuffer, 0, 2, wgl.FLOAT, wgl.FALSE, 0, 0)
       .useProgram(this.transferToParticlesProgram)
-      .uniformTexture("u_particlePositionTexture", 0, wgl.TEXTURE_2D, this.particlePositionTexture)
-      .uniformTexture("u_particleVelocityTexture", 1, wgl.TEXTURE_2D, this.particleVelocityTexture)
-      .uniformTexture("u_gridVelocityTexture", 2, wgl.TEXTURE_2D, this.velocityTexture)
-      .uniformTexture(
-        "u_originalGridVelocityTexture",
-        3,
-        wgl.TEXTURE_2D,
-        this.originalVelocityTexture,
-      )
-      .uniform3f(
-        "u_gridResolution",
-        this.gridResolutionX,
-        this.gridResolutionY,
-        this.gridResolutionZ,
-      )
-      .uniform3f("u_gridSize", this.gridWidth, this.gridHeight, this.gridDepth)
-      .uniform1f("u_flipness", this.flipness);
+      .uniformTexture('u_particlePositionTexture', 0, wgl.TEXTURE_2D, this.particlePositionTexture)
+      .uniformTexture('u_particleVelocityTexture', 1, wgl.TEXTURE_2D, this.particleVelocityTexture)
+      .uniformTexture('u_gridVelocityTexture', 2, wgl.TEXTURE_2D, this.velocityTexture)
+      .uniformTexture('u_originalGridVelocityTexture', 3, wgl.TEXTURE_2D, this.originalVelocityTexture)
+      .uniform3f('u_gridResolution', this.gridResolutionX, this.gridResolutionY, this.gridResolutionZ)
+      .uniform3f('u_gridSize', this.gridWidth, this.gridHeight, this.gridDepth)
+      .uniform1f('u_flipness', this.flipness);
 
     wgl.drawArrays(transferToParticlesDrawState, wgl.TRIANGLE_STRIP, 0, 4);
-    swap(this, "particleVelocityTextureTemp", "particleVelocityTexture");
+    swap(this, 'particleVelocityTextureTemp', 'particleVelocityTexture');
 
     // -------------------------------------------------------------------------
     // advect particle positions with velocity grid using RK2
@@ -816,10 +759,7 @@ var Simulator = (function () {
       this.particlePositionTextureTemp,
       0,
     );
-    wgl.clear(
-      wgl.createClearState().bindFramebuffer(this.simulationFramebuffer),
-      wgl.COLOR_BUFFER_BIT,
-    );
+    wgl.clear(wgl.createClearState().bindFramebuffer(this.simulationFramebuffer), wgl.COLOR_BUFFER_BIT);
 
     var advectDrawState = wgl
       .createDrawState()
@@ -827,22 +767,17 @@ var Simulator = (function () {
       .viewport(0, 0, this.particlesWidth, this.particlesHeight)
       .vertexAttribPointer(this.quadVertexBuffer, 0, 2, wgl.FLOAT, wgl.FALSE, 0, 0)
       .useProgram(this.advectProgram)
-      .uniformTexture("u_positionsTexture", 0, wgl.TEXTURE_2D, this.particlePositionTexture)
-      .uniformTexture("u_randomsTexture", 1, wgl.TEXTURE_2D, this.particleRandomTexture)
-      .uniformTexture("u_velocityGrid", 2, wgl.TEXTURE_2D, this.velocityTexture)
-      .uniform3f(
-        "u_gridResolution",
-        this.gridResolutionX,
-        this.gridResolutionY,
-        this.gridResolutionZ,
-      )
-      .uniform3f("u_gridSize", this.gridWidth, this.gridHeight, this.gridDepth)
-      .uniform1f("u_timeStep", timeStep)
-      .uniform1f("u_frameNumber", this.frameNumber)
-      .uniform2f("u_particlesResolution", this.particlesWidth, this.particlesHeight);
+      .uniformTexture('u_positionsTexture', 0, wgl.TEXTURE_2D, this.particlePositionTexture)
+      .uniformTexture('u_randomsTexture', 1, wgl.TEXTURE_2D, this.particleRandomTexture)
+      .uniformTexture('u_velocityGrid', 2, wgl.TEXTURE_2D, this.velocityTexture)
+      .uniform3f('u_gridResolution', this.gridResolutionX, this.gridResolutionY, this.gridResolutionZ)
+      .uniform3f('u_gridSize', this.gridWidth, this.gridHeight, this.gridDepth)
+      .uniform1f('u_timeStep', timeStep)
+      .uniform1f('u_frameNumber', this.frameNumber)
+      .uniform2f('u_particlesResolution', this.particlesWidth, this.particlesHeight);
 
     wgl.drawArrays(advectDrawState, wgl.TRIANGLE_STRIP, 0, 4);
-    swap(this, "particlePositionTextureTemp", "particlePositionTexture");
+    swap(this, 'particlePositionTextureTemp', 'particlePositionTexture');
   };
 
   return Simulator;
