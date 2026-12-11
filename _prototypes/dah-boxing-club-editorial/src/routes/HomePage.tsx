@@ -27,7 +27,7 @@ export function HomePage() {
       <main>
         <HomeHero />
         <HomeIntro />
-        {/* Frozen: section 02 / The approach — snapshot in saved/home-belief-v1 */}
+        {/* Frozen: section 02 / The approach + mitt + marquee — saved/section-02-approach */}
         <HomeBelief />
         <ContinuousType />
         <HomeTogether />
