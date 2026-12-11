@@ -34,8 +34,7 @@ domReady(() => {
     return;
   }
 
-  const hasSeenPreloader =
-    sessionStorage.getItem(PRELOADER_SEEN_KEY) === "true";
+  const hasSeenPreloader = sessionStorage.getItem(PRELOADER_SEEN_KEY) === "true";
   if (hasSeenPreloader) {
     hidePreloaderNodes();
     return;
@@ -45,16 +44,10 @@ domReady(() => {
   document.documentElement.dataset.preloaderShowing = "true";
   document.documentElement.style.overflow = "hidden";
 
-  const titles = document.querySelectorAll(
-    ".preloader h1, .split-overlay h1, .tags-overlay p",
-  );
+  const titles = document.querySelectorAll(".preloader h1, .split-overlay h1, .tags-overlay p");
   gsap.set(titles, { opacity: 0 });
 
-  const splitTextElements = (
-    selector,
-    type = "words,chars",
-    addFirstChar = false,
-  ) => {
+  const splitTextElements = (selector, type = "words,chars", addFirstChar = false) => {
     const elements = document.querySelectorAll(selector);
     elements.forEach((element) => {
       const splitText = new SplitText(element, {
@@ -105,31 +98,18 @@ domReady(() => {
 
   const tags = gsap.utils.toArray(".tag");
   tags.forEach((tag, index) => {
-    tl.to(
-      tag.querySelectorAll("p .word"),
-      { y: "0%", duration: 0.75 },
-      0.5 + index * 0.1,
-    );
+    tl.to(tag.querySelectorAll("p .word"), { y: "0%", duration: 0.75 }, 0.5 + index * 0.1);
   });
 
-  tl.to(
-    ".preloader .intro-title .char span",
+  tl.to(".preloader .intro-title .char span", { y: "0%", duration: 0.75, stagger: 0.05 }, 0.5).to(
+    ".split-overlay .intro-title .char span",
     { y: "0%", duration: 0.75, stagger: 0.05 },
     0.5,
-  )
-    .to(
-      ".split-overlay .intro-title .char span",
-      { y: "0%", duration: 0.75, stagger: 0.05 },
-      0.5,
-    );
+  );
 
   // Tags exit after the title is in.
   tags.forEach((tag, index) => {
-    tl.to(
-      tag.querySelectorAll("p .word"),
-      { y: "110%", duration: 0.75 },
-      2 + index * 0.1,
-    );
+    tl.to(tag.querySelectorAll("p .word"), { y: "110%", duration: 0.75 }, 2 + index * 0.1);
   });
 
   // Start the split + exit. (No X-motion / outro-number sequence.)
