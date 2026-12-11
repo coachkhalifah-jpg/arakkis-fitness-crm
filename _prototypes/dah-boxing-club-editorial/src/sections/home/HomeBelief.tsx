@@ -19,7 +19,7 @@ export function HomeBelief() {
             </CodegridSlide>
           </div>
           <div className="home-stack__row home-stack__row--copy">
-            <CodegridSlide as="p" className="home-stack__copy" start="top 90%">
+            <CodegridSlide as="p" className="home-stack__copy home-belief__copy" start="top 90%">
               {home.belief.body}
             </CodegridSlide>
           </div>
@@ -29,7 +29,7 @@ export function HomeBelief() {
             </CodegridSlide>
           </div>
           <div className="home-stack__row home-stack__row--copy">
-            <CodegridSlide as="p" className="home-stack__copy" start="top 92%">
+            <CodegridSlide as="p" className="home-stack__copy home-belief__copy" start="top 92%">
               {home.belief.closing}
             </CodegridSlide>
           </div>
