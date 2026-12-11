@@ -1,10 +1,4 @@
-import React, {
-  forwardRef,
-  useRef,
-  useEffect,
-  useImperativeHandle,
-  useMemo,
-} from "react";
+import React, { forwardRef, useRef, useEffect, useImperativeHandle, useMemo } from "react";
 
 const debounce = (func, wait) => {
   let timeout;
@@ -15,13 +9,7 @@ const debounce = (func, wait) => {
 };
 
 export const Shader = forwardRef(function Shader(props, ref) {
-  const {
-    source,
-    uniforms = {},
-    textures = [],
-    maxFps = 60,
-    initialState = "playing",
-  } = props;
+  const { source, uniforms = {}, textures = [], maxFps = 60, initialState = "playing" } = props;
 
   const canvasRef = useRef(null);
   const playStateRef = useRef(initialState);
@@ -42,7 +30,7 @@ export const Shader = forwardRef(function Shader(props, ref) {
         eventTimeRef.current = timeRef.current;
       },
     }),
-    []
+    [],
   );
 
   useEffect(() => {
@@ -105,7 +93,7 @@ export const Shader = forwardRef(function Shader(props, ref) {
             gl_Position = vec4(coordinates, 0.0, 1.0);
             fragCoord = (coordinates + 1.0) * 0.5 * u_resolution;
             fragCoord.y = u_resolution.y - fragCoord.y;
-        }`
+        }`,
     );
 
     const fragmentShader = createShader(gl.FRAGMENT_SHADER, source);
@@ -136,11 +124,7 @@ export const Shader = forwardRef(function Shader(props, ref) {
       else if (type === "uniform1fv") gl.uniform1fv(loc, value);
     }
 
-    gl.uniform2f(
-      resolutionUniform,
-      canvas.width / pixelRatio,
-      canvas.height / pixelRatio
-    );
+    gl.uniform2f(resolutionUniform, canvas.width / pixelRatio, canvas.height / pixelRatio);
 
     gl.enable(gl.BLEND);
     gl.blendFunc(gl.SRC_ALPHA, gl.ONE);
@@ -184,11 +168,7 @@ export const Shader = forwardRef(function Shader(props, ref) {
 
     const handleResize = debounce(() => {
       updateCanvasSize();
-      gl?.uniform2f(
-        resolutionUniform,
-        canvas.width / pixelRatio,
-        canvas.height / pixelRatio
-      );
+      gl?.uniform2f(resolutionUniform, canvas.width / pixelRatio, canvas.height / pixelRatio);
     }, 100);
 
     const resizeObserver = new ResizeObserver(handleResize);
@@ -220,7 +200,7 @@ export const DottedShader = forwardRef(function DottedShader(
     shader,
     center,
   },
-  ref
+  ref,
 ) {
   const processedColors = useMemo(() => {
     let cols;
@@ -245,7 +225,7 @@ export const DottedShader = forwardRef(function DottedShader(
       u_total_size: { value: totalSize, type: "uniform1f" },
       u_dot_size: { value: dotSize, type: "uniform1f" },
     }),
-    [processedColors, opacities, totalSize, dotSize]
+    [processedColors, opacities, totalSize, dotSize],
   );
 
   const shaderSource = useMemo(() => {
@@ -299,7 +279,5 @@ export const DottedShader = forwardRef(function DottedShader(
     }`;
   }, [opacities.length, processedColors.length, center, shader]);
 
-  return (
-    <Shader ref={ref} source={shaderSource} uniforms={uniforms} maxFps={60} />
-  );
+  return <Shader ref={ref} source={shaderSource} uniforms={uniforms} maxFps={60} />;
 });

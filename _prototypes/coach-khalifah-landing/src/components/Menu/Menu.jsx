@@ -96,8 +96,7 @@ const Menu = () => {
       "-=0.35",
     );
 
-    const subLinks =
-      menuOverlayRef.current.querySelectorAll(".menu-sub-links a");
+    const subLinks = menuOverlayRef.current.querySelectorAll(".menu-sub-links a");
     tl.to(
       subLinks,
       {
@@ -133,8 +132,7 @@ const Menu = () => {
         }, []);
         gsap.set(allScrambleChars, { opacity: 0 });
 
-        const subLinks =
-          menuOverlayRef.current.querySelectorAll(".menu-sub-links a");
+        const subLinks = menuOverlayRef.current.querySelectorAll(".menu-sub-links a");
         gsap.set(subLinks, { y: 50, opacity: 0 });
       },
     });
@@ -178,8 +176,7 @@ const Menu = () => {
       gsap.set(split.chars, { opacity: 0 });
     });
 
-    const mainLinks =
-      menuOverlayRef.current.querySelectorAll(".menu-main-link h4");
+    const mainLinks = menuOverlayRef.current.querySelectorAll(".menu-main-link h4");
     mainLinkSplitsRef.current = [];
 
     mainLinks.forEach((element) => {
@@ -191,8 +188,7 @@ const Menu = () => {
       gsap.set(split.words, { yPercent: 120 });
     });
 
-    const subLinks =
-      menuOverlayRef.current.querySelectorAll(".menu-sub-links a");
+    const subLinks = menuOverlayRef.current.querySelectorAll(".menu-sub-links a");
     gsap.set(subLinks, { y: 50, opacity: 0 });
   }, []);
 
@@ -278,11 +274,7 @@ const Menu = () => {
               </div>
               <div className="menu-sub-links">
                 {secondary.map((item) => (
-                  <Link
-                    key={item.href}
-                    href={item.href}
-                    onClick={handleLinkClick}
-                  >
+                  <Link key={item.href} href={item.href} onClick={handleLinkClick}>
                     {item.label}
                   </Link>
                 ))}

@@ -35,9 +35,7 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
-      <body
-        className={`${koulen.variable} ${hostGrotesk.variable} ${dmMono.variable}`}
-      >
+      <body className={`${koulen.variable} ${hostGrotesk.variable} ${dmMono.variable}`}>
         <TransitionProvider>
           <ClientLayout footer={<Footer />}>
             <Menu />

@@ -15,9 +15,8 @@ export default function ClubsPage() {
         </Copy>
         <Copy animateOnScroll={false} delay={0.5}>
           <p className="dense-copy dense-copy--sm">
-            Club pages are coming next. DAH Boxing Club is the first active
-            community — structured seasons, clear coaching, and a place to
-            begin.
+            Club pages are coming next. DAH Boxing Club is the first active community — structured
+            seasons, clear coaching, and a place to begin.
           </p>
         </Copy>
         <div className="btn">

@@ -81,18 +81,10 @@ export default function Index() {
           <img src="/coach-portrait.jpg" alt="" />
         </div>
         <div className="section-footer">
-          <Copy
-            type="flicker"
-            delay={isInitialLoad ? 7.2 : 0.85}
-            animateOnScroll={false}
-          >
+          <Copy type="flicker" delay={isInitialLoad ? 7.2 : 0.85} animateOnScroll={false}>
             <p>{home.hero.brand}</p>
           </Copy>
-          <Copy
-            type="flicker"
-            delay={isInitialLoad ? 7.2 : 0.85}
-            animateOnScroll={false}
-          >
+          <Copy type="flicker" delay={isInitialLoad ? 7.2 : 0.85} animateOnScroll={false}>
             <a href={home.hero.scrollTarget}>Scroll to begin</a>
           </Copy>
         </div>
@@ -166,11 +158,7 @@ export default function Index() {
             ) : null}
           </div>
 
-          <aside
-            id={home.organizations.id}
-            className="home-orgs"
-            aria-label="For organizations"
-          >
+          <aside id={home.organizations.id} className="home-orgs" aria-label="For organizations">
             <Copy type="flicker">
               <p className="home-stack__kicker">{home.organizations.eyebrow}</p>
             </Copy>
@@ -179,16 +167,12 @@ export default function Index() {
             </Copy>
             {home.organizations.paragraphs.map((paragraph) => (
               <Copy key={paragraph}>
-                <p className="dense-copy dense-copy--sm dense-copy--mist">
-                  {paragraph}
-                </p>
+                <p className="dense-copy dense-copy--sm dense-copy--mist">{paragraph}</p>
               </Copy>
             ))}
             <div className="btn home-orgs__cta">
               <Copy type="flicker">
-                <a href={home.organizations.ctaHref}>
-                  {home.organizations.ctaLabel}
-                </a>
+                <a href={home.organizations.ctaHref}>{home.organizations.ctaLabel}</a>
               </Copy>
             </div>
           </aside>

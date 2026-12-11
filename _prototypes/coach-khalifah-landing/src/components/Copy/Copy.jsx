@@ -9,12 +9,7 @@ import { useGSAP } from "@gsap/react";
 
 gsap.registerPlugin(SplitText, ScrollTrigger);
 
-export default function Copy({
-  children,
-  animateOnScroll = true,
-  delay = 0,
-  type = "slide",
-}) {
+export default function Copy({ children, animateOnScroll = true, delay = 0, type = "slide" }) {
   const containerRef = useRef(null);
   const elementRefs = useRef([]);
   const splitRefs = useRef([]);
@@ -153,7 +148,7 @@ export default function Copy({
         });
       };
     },
-    { scope: containerRef, dependencies: [animateOnScroll, delay, type] }
+    { scope: containerRef, dependencies: [animateOnScroll, delay, type] },
   );
 
   if (React.Children.count(children) === 1) {

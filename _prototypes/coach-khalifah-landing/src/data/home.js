@@ -63,8 +63,7 @@ export const home = {
       "If you're interested in establishing a community boxing club, let's talk about what we could build together.",
     ],
     ctaLabel: "Start a conversation",
-    ctaHref:
-      "mailto:coachkhalifah@gmail.com?subject=Community%20boxing%20program",
+    ctaHref: "mailto:coachkhalifah@gmail.com?subject=Community%20boxing%20program",
   },
   close: {
     id: "home-close",

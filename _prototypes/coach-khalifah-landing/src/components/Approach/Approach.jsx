@@ -6,11 +6,7 @@ import { home } from "@/data/home";
 /** Section 02 / The approach — preserved mitt interaction layout. */
 export default function Approach() {
   return (
-    <section
-      id={home.belief.id}
-      className="home-panel home-panel--night"
-      aria-label="The approach"
-    >
+    <section id={home.belief.id} className="home-panel home-panel--night" aria-label="The approach">
       <div className="container home-belief">
         <div className="home-stack home-stack--belief">
           <Copy type="flicker">
