@@ -910,9 +910,7 @@
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  background:
-    radial-gradient(90% 70% at 50% 0%, #7a1024 0%, transparent 55%),
-    var(--home-field);
+  background: radial-gradient(90% 70% at 50% 0%, #7a1024 0%, transparent 55%), var(--home-field);
   padding: 6.5rem var(--spacing-gutter) 5rem;
   text-align: center;
   transform-style: preserve-3d;
