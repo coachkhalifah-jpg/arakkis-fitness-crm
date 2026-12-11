@@ -12,7 +12,11 @@ export function ClubsHero() {
       <div className="home-stack">
         <p className="home-stack__kicker">{clubsPage.hero.eyebrow}</p>
         <div className="home-stack__row">
-          <CodegridSlide as="h1" className="home-stack__display clubs-hero__display" start="top 90%">
+          <CodegridSlide
+            as="h1"
+            className="home-stack__display clubs-hero__display"
+            start="top 90%"
+          >
             {clubsPage.hero.headline}
           </CodegridSlide>
         </div>

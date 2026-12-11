@@ -72,11 +72,7 @@ export function ParentNav({ overHero = false }: Props) {
         </div>
       </div>
 
-      <div
-        id={menuId}
-        className={`home-nav__drawer${open ? " is-open" : ""}`}
-        hidden={!open}
-      >
+      <div id={menuId} className={`home-nav__drawer${open ? " is-open" : ""}`} hidden={!open}>
         <nav className="home-nav__drawer-inner" aria-label="Parent">
           <ul className="home-nav__menu">
             {home.nav.menu.map((item) => (

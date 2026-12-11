@@ -4,11 +4,7 @@ import { home } from "../../data/home";
 /** HOME-03 — The approach. Emphasis line gets its own moment. */
 export function HomeBelief() {
   return (
-    <section
-      id={home.belief.id}
-      className="home-panel home-panel--night"
-      aria-label="The approach"
-    >
+    <section id={home.belief.id} className="home-panel home-panel--night" aria-label="The approach">
       <div className="home-stack home-stack--belief">
         <p className="home-stack__kicker">{home.belief.sectionLabel}</p>
         <div className="home-stack__row">

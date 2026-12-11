@@ -5,11 +5,7 @@ import { navigate } from "../../lib/usePathname";
 /** HOME-05 — Close. Primary CTA → /clubs. */
 export function HomeClose() {
   return (
-    <section
-      id={home.close.id}
-      className="home-close"
-      aria-label="Explore our clubs"
-    >
+    <section id={home.close.id} className="home-close" aria-label="Explore our clubs">
       <div className="home-close__inner">
         <p className="home-stack__kicker home-close__kicker">{home.close.sectionLabel}</p>
 

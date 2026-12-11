@@ -101,12 +101,7 @@ export function HomeHero() {
   }, []);
 
   return (
-    <section
-      id={home.hero.id}
-      ref={rootRef}
-      className="home-hero"
-      aria-label="Coach Khalifah"
-    >
+    <section id={home.hero.id} ref={rootRef} className="home-hero" aria-label="Coach Khalifah">
       <p className="home-hero__eyebrow">{home.hero.eyebrow}</p>
 
       <div ref={tiltRef} className="home-hero__tilt">

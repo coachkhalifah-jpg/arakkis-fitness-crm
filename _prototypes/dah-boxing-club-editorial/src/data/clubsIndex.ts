@@ -55,8 +55,7 @@ export const clubListings: ClubListing[] = [
     clubSlug: "dah",
     location: "Falls Church, VA",
     tagline: "Community boxing & fitness",
-    description:
-      "Seasonal boxing and fitness training for adult men of all experience levels.",
+    description: "Seasonal boxing and fitness training for adult men of all experience levels.",
     season: "Winter 2027",
     programName: "The Fight Within",
     registrationStatus: "Registration opening soon",

@@ -25,22 +25,13 @@ export function HomeTogether() {
         ))}
       </div>
 
-      <aside
-        id={home.organizations.id}
-        className="home-orgs"
-        aria-label="For organizations"
-      >
+      <aside id={home.organizations.id} className="home-orgs" aria-label="For organizations">
         <p className="home-orgs__eyebrow">{home.organizations.eyebrow}</p>
         <CodegridSlide as="h3" className="home-orgs__headline" start="top 92%">
           {home.organizations.headline}
         </CodegridSlide>
         {home.organizations.paragraphs.map((paragraph) => (
-          <CodegridSlide
-            key={paragraph}
-            as="p"
-            className="home-orgs__copy"
-            start="top 94%"
-          >
+          <CodegridSlide key={paragraph} as="p" className="home-orgs__copy" start="top 94%">
             {paragraph}
           </CodegridSlide>
         ))}
