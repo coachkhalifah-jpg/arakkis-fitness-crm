@@ -22,7 +22,7 @@ export const home = {
     sectionLabel: "01 / The coach",
     nameLine: "I'm Coach Khalifah.",
     paragraphs: [
-      "I've spent years helping people develop their boxing skills, strength, conditioning and confidence in what their bodies can do.",
+      "I've spent years helping people learn to box, build strength and conditioning, and discover what they're capable of.",
       "My approach is built around clear instruction, purposeful practice and progressive challenges.",
     ],
     portraitSrc: "/coach-portrait.jpg",
