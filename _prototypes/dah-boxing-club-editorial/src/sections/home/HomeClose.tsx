@@ -2,11 +2,17 @@ import { CodegridSlide } from "../../components/CodegridSlide";
 import { home } from "../../data/home";
 import { navigate } from "../../lib/usePathname";
 
-/** Closing signature + programs CTA — parent accent (not DAH orange). */
+/** HOME-05 — Close. Primary CTA → /clubs. */
 export function HomeClose() {
   return (
-    <section id="programs-cta" className="home-close" aria-label="Explore programs">
+    <section
+      id={home.close.id}
+      className="home-close"
+      aria-label="Explore our clubs"
+    >
       <div className="home-close__inner">
+        <p className="home-stack__kicker home-close__kicker">{home.close.sectionLabel}</p>
+
         <div className="home-close__lines">
           {home.close.lines.map((line) => (
             <CodegridSlide key={line} as="p" className="home-close__display" start="top 90%">

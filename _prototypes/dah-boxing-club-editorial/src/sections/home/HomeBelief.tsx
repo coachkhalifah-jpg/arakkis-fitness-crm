@@ -1,24 +1,36 @@
 import { CodegridSlide } from "../../components/CodegridSlide";
 import { home } from "../../data/home";
 
-/** Philosophy — dark panel + LB-SLIDE stack (no DAH culture values). */
+/** HOME-03 — The approach. Emphasis line gets its own moment. */
 export function HomeBelief() {
   return (
-    <section id="approach" className="home-panel home-panel--night" aria-label="Approach">
-      <div className="home-stack">
-        <p className="home-stack__kicker">Approach</p>
+    <section
+      id={home.belief.id}
+      className="home-panel home-panel--night"
+      aria-label="The approach"
+    >
+      <div className="home-stack home-stack--belief">
+        <p className="home-stack__kicker">{home.belief.sectionLabel}</p>
         <div className="home-stack__row">
           <CodegridSlide as="h2" className="home-stack__display" start="top 88%">
             {home.belief.headline}
           </CodegridSlide>
         </div>
-        {home.belief.lines.map((line) => (
-          <div key={line} className="home-stack__row home-stack__row--copy">
-            <CodegridSlide as="p" className="home-stack__copy" start="top 90%">
-              {line}
-            </CodegridSlide>
-          </div>
-        ))}
+        <div className="home-stack__row home-stack__row--copy">
+          <CodegridSlide as="p" className="home-stack__copy" start="top 90%">
+            {home.belief.body}
+          </CodegridSlide>
+        </div>
+        <div className="home-stack__row">
+          <CodegridSlide as="p" className="home-stack__emphasis" start="top 90%">
+            {home.belief.emphasis}
+          </CodegridSlide>
+        </div>
+        <div className="home-stack__row home-stack__row--copy">
+          <CodegridSlide as="p" className="home-stack__copy" start="top 92%">
+            {home.belief.closing}
+          </CodegridSlide>
+        </div>
       </div>
     </section>
   );

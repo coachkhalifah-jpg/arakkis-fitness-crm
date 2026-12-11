@@ -2,20 +2,21 @@ import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { SplitText } from "gsap/SplitText";
 import { home } from "../../data/home";
+import { navigate } from "../../lib/usePathname";
 
 gsap.registerPlugin(SplitText);
 
 /**
- * LB-HOME typography hero — "You're here." holds alone, then second line, then support.
- * Desktop: light cursor tilt (LB-HOME-HERO). No DAH orange / no photography.
+ * HOME-01 — typography hero. "You're here." holds alone, then second line, then support.
+ * Scroll indicator → #home-intro. No sales CTA.
  */
 export function HomeHero() {
   const rootRef = useRef<HTMLElement | null>(null);
   const tiltRef = useRef<HTMLDivElement | null>(null);
-  const line1Ref = useRef<HTMLHeadingElement | null>(null);
-  const line2Ref = useRef<HTMLHeadingElement | null>(null);
+  const line1Ref = useRef<HTMLSpanElement | null>(null);
+  const line2Ref = useRef<HTMLSpanElement | null>(null);
   const supportRef = useRef<HTMLParagraphElement | null>(null);
-  const metaRef = useRef<HTMLDivElement | null>(null);
+  const metaRef = useRef<HTMLAnchorElement | null>(null);
 
   useEffect(() => {
     const line1 = line1Ref.current;
@@ -53,13 +54,9 @@ export function HomeHero() {
     gsap.set(support, { autoAlpha: 1 });
 
     const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
-    // Beat 1 — "You're here." alone
     tl.to(w1, { yPercent: 0, duration: 0.9, stagger: 0.07, delay: 0.2 });
-    // Hold so the first line owns the viewport
     tl.to({}, { duration: 1.05 });
-    // Beat 2 — "That's a start."
     tl.to(w2, { yPercent: 0, duration: 0.85, stagger: 0.06 });
-    // Beat 3 — support + footer meta
     tl.to(sLines, { yPercent: 0, duration: 0.7, stagger: 0.04 }, "-=0.15");
     tl.to(meta, { autoAlpha: 1, y: 0, duration: 0.55 }, "-=0.35");
 
@@ -78,56 +75,20 @@ export function HomeHero() {
     const fine = window.matchMedia("(pointer: fine)").matches;
     if (reduce || !fine) return;
 
-    const state = {
-      currentX: 0,
-      currentY: 0,
-      targetX: 0,
-      targetY: 0,
-      raf: 0 as number | null,
-      isInside: false,
-    };
-    const LERP = 0.05;
-    const MAX_ROTATION = 7;
-
-    const render = () => {
-      state.currentX += (state.targetX - state.currentX) * LERP;
-      state.currentY += (state.targetY - state.currentY) * LERP;
-      gsap.set(target, {
-        rotateX: state.currentY,
-        rotateY: state.currentX,
-        transformPerspective: 1100,
-        transformOrigin: "center center",
-        force3D: true,
-      });
-      const settled =
-        Math.abs(state.currentX - state.targetX) < 0.01 &&
-        Math.abs(state.currentY - state.targetY) < 0.01;
-      if (settled && !state.isInside) {
-        state.raf = null;
-        return;
-      }
-      state.raf = requestAnimationFrame(render);
-    };
-
-    const ensure = () => {
-      if (!state.raf) state.raf = requestAnimationFrame(render);
-    };
-
-    const onMove = (event: MouseEvent) => {
+    const onMove = (e: MouseEvent) => {
       const rect = container.getBoundingClientRect();
-      const nx = (event.clientX - rect.left) / rect.width - 0.5;
-      const ny = (event.clientY - rect.top) / rect.height - 0.5;
-      state.targetX = nx * MAX_ROTATION;
-      state.targetY = -ny * MAX_ROTATION;
-      state.isInside = true;
-      ensure();
+      const x = (e.clientX - rect.left) / rect.width - 0.5;
+      const y = (e.clientY - rect.top) / rect.height - 0.5;
+      gsap.to(target, {
+        rotateY: x * 6,
+        rotateX: -y * 4,
+        duration: 0.6,
+        ease: "power2.out",
+        transformOrigin: "center center",
+      });
     };
-
     const onLeave = () => {
-      state.targetX = 0;
-      state.targetY = 0;
-      state.isInside = false;
-      ensure();
+      gsap.to(target, { rotateX: 0, rotateY: 0, duration: 0.8, ease: "power3.out" });
     };
 
     container.addEventListener("mousemove", onMove);
@@ -135,19 +96,25 @@ export function HomeHero() {
     return () => {
       container.removeEventListener("mousemove", onMove);
       container.removeEventListener("mouseleave", onLeave);
-      if (state.raf) cancelAnimationFrame(state.raf);
       gsap.set(target, { clearProps: "transform" });
     };
   }, []);
 
   return (
-    <section id="top" ref={rootRef} className="home-hero" aria-label="Coach Khalifah">
+    <section
+      id={home.hero.id}
+      ref={rootRef}
+      className="home-hero"
+      aria-label="Coach Khalifah"
+    >
+      <p className="home-hero__eyebrow">{home.hero.eyebrow}</p>
+
       <div ref={tiltRef} className="home-hero__tilt">
         <h1 className="home-hero__display">
           <span ref={line1Ref} className="home-hero__line">
             {home.hero.lines[0]}
           </span>
-          <span ref={line2Ref} className="home-hero__line">
+          <span ref={line2Ref} className="home-hero__line home-hero__line--secondary">
             {home.hero.lines[1]}
           </span>
         </h1>
@@ -156,10 +123,18 @@ export function HomeHero() {
         </p>
       </div>
 
-      <div ref={metaRef} className="home-hero__meta" aria-hidden={false}>
-        <span>Coach Khalifah</span>
+      <a
+        ref={metaRef}
+        href={home.hero.scrollTarget}
+        className="home-hero__meta"
+        aria-label="Scroll to the coach"
+        onClick={(e) => {
+          e.preventDefault();
+          navigate(home.hero.scrollTarget);
+        }}
+      >
         <span aria-hidden>↓</span>
-      </div>
+      </a>
     </section>
   );
 }
