@@ -8,9 +8,8 @@ import { navigate } from "../../lib/usePathname";
 gsap.registerPlugin(ScrollTrigger, SplitText);
 
 /**
- * HOME-01 — LB-style split-apart reveal:
- * "You're here." enters, then splits apart on scroll to reveal "That's a start."
- * Support line stacked tightly (IVY PARK / Archivo Narrow).
+ * HOME-01 — draft v2 hero.
+ * LB home slide-words + studio-hero split-apart on scroll; LB hero-footer meta.
  */
 export function HomeHero() {
   const rootRef = useRef<HTMLElement | null>(null);
@@ -18,7 +17,7 @@ export function HomeHero() {
   const rightRef = useRef<HTMLSpanElement | null>(null);
   const startRef = useRef<HTMLParagraphElement | null>(null);
   const supportRef = useRef<HTMLParagraphElement | null>(null);
-  const metaRef = useRef<HTMLAnchorElement | null>(null);
+  const footerRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     const root = rootRef.current;
@@ -26,12 +25,12 @@ export function HomeHero() {
     const right = rightRef.current;
     const start = startRef.current;
     const support = supportRef.current;
-    const meta = metaRef.current;
-    if (!root || !left || !right || !start || !support || !meta) return;
+    const footer = footerRef.current;
+    if (!root || !left || !right || !start || !support || !footer) return;
 
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduce) {
-      gsap.set([left, right, start, support, meta], { autoAlpha: 1, clearProps: "transform" });
+      gsap.set([left, right, start, support, footer], { autoAlpha: 1, clearProps: "transform" });
       return;
     }
 
@@ -53,16 +52,14 @@ export function HomeHero() {
     gsap.set([leftWords, rightWords], { yPercent: 100 });
     gsap.set(start, { autoAlpha: 0, scale: 0.92 });
     gsap.set(support, { autoAlpha: 0, y: 16 });
-    gsap.set(meta, { autoAlpha: 0, y: 12 });
+    gsap.set(footer, { autoAlpha: 0, y: 12 });
     gsap.set([left, right], { autoAlpha: 1, x: 0, y: 0, scale: 1 });
 
-    // 1) LB slide-words entrance for "You're here."
     const intro = gsap.timeline({ defaults: { ease: "power3.out" } });
     intro.to(leftWords, { yPercent: 0, duration: 0.75, stagger: 0.1, delay: 0.35 });
     intro.to(rightWords, { yPercent: 0, duration: 0.75, stagger: 0.1 }, "-=0.55");
-    intro.to(meta, { autoAlpha: 1, y: 0, duration: 0.45 }, "-=0.2");
+    intro.to(footer, { autoAlpha: 1, y: 0, duration: 0.45 }, "-=0.2");
 
-    // 2) Scroll: type splits apart (studio-hero pattern, lighter distance) to reveal second line
     const scrub = gsap.timeline({
       scrollTrigger: {
         trigger: root,
@@ -117,7 +114,6 @@ export function HomeHero() {
     return [raw, ""];
   })();
 
-  // IVY PARK stack: two tight lines from approved support sentence
   const supportLines = (() => {
     const text = home.hero.support.trim();
     const pivot = text.indexOf("here,");
@@ -158,18 +154,24 @@ export function HomeHero() {
         </p>
       </div>
 
-      <a
-        ref={metaRef}
-        href={home.hero.scrollTarget}
-        className="home-hero__meta"
-        aria-label="Scroll to continue"
-        onClick={(e) => {
-          e.preventDefault();
-          navigate(home.hero.scrollTarget);
-        }}
-      >
-        <span aria-hidden>↓</span>
-      </a>
+      <div ref={footerRef} className="home-hero__footer">
+        <div className="home-hero__footer-col">
+          <p>{home.hero.eyebrow}</p>
+          <p>Scroll to begin</p>
+        </div>
+        <div className="home-hero__footer-col">
+          <a
+            href={home.hero.scrollTarget}
+            aria-label="Scroll to the coach"
+            onClick={(e) => {
+              e.preventDefault();
+              navigate(home.hero.scrollTarget);
+            }}
+          >
+            ↓
+          </a>
+        </div>
+      </div>
     </section>
   );
 }

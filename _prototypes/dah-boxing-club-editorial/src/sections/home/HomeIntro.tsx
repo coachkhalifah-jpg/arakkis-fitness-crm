@@ -1,32 +1,36 @@
 import { CodegridSlide } from "../../components/CodegridSlide";
 import { home } from "../../data/home";
 
-/** HOME-02 — The coach. */
+/**
+ * HOME-02 — The coach (draft v2).
+ * Lemon Bureau studio "about" zigzag: oversized display rows + centered copy columns.
+ */
 export function HomeIntro() {
+  const [first, second] = home.intro.paragraphs;
+
   return (
     <section
       id={home.intro.id}
-      className="home-panel home-panel--bone home-intro"
+      className="home-panel home-panel--bone home-about"
       aria-label="The coach"
     >
-      <div className="home-intro__grid">
-        <div className="home-stack">
-          <p className="home-stack__kicker">{home.intro.sectionLabel}</p>
-          <div className="home-stack__row">
-            <CodegridSlide as="h2" className="home-stack__display" start="top 88%">
-              {home.intro.nameLine}
-            </CodegridSlide>
-          </div>
-          {home.intro.paragraphs.map((paragraph) => (
-            <div key={paragraph} className="home-stack__row home-stack__row--copy">
-              <CodegridSlide as="p" className="home-stack__copy" start="top 88%">
-                {paragraph}
-              </CodegridSlide>
-            </div>
-          ))}
-        </div>
+      <p className="home-stack__kicker">{home.intro.sectionLabel}</p>
 
-        <figure className="home-intro__portrait">
+      <div className="home-about__row">
+        <div className="home-about__col">
+          <CodegridSlide as="h2" className="home-about__display" start="top 88%">
+            {home.intro.nameLine}
+          </CodegridSlide>
+        </div>
+      </div>
+
+      <div className="home-about__row home-about__row--split">
+        <div className="home-about__col home-about__col--copy">
+          <CodegridSlide as="p" className="home-about__copy" start="top 88%">
+            {first}
+          </CodegridSlide>
+        </div>
+        <figure className="home-about__media">
           <img
             src={home.intro.portraitSrc}
             alt={home.intro.portraitAlt}
@@ -36,6 +40,19 @@ export function HomeIntro() {
           />
         </figure>
       </div>
+
+      {second ? (
+        <div className="home-about__row home-about__row--split home-about__row--reverse">
+          <div className="home-about__col home-about__col--copy">
+            <CodegridSlide as="p" className="home-about__copy" start="top 90%">
+              {second}
+            </CodegridSlide>
+          </div>
+          <div className="home-about__col" aria-hidden>
+            <p className="home-about__ghost">Coach</p>
+          </div>
+        </div>
+      ) : null}
     </section>
   );
 }
