@@ -7,7 +7,8 @@ import { navigate } from "../../lib/usePathname";
 gsap.registerPlugin(SplitText);
 
 /**
- * HOME-01 — typography hero. "You're here." holds alone, then second line, then support.
+ * HOME-01 — Lemon Bureau home-hero typography treatment (Humane + slide-words),
+ * with approved Coach copy and staged second-line hold.
  * Scroll indicator → #home-intro. No sales CTA.
  */
 export function HomeHero() {
@@ -32,33 +33,46 @@ export function HomeHero() {
     }
 
     const splits: InstanceType<typeof SplitText>[] = [];
-    const make = (el: HTMLElement, type: "words" | "lines") => {
+    const makeWords = (el: HTMLElement) => {
       const instance = SplitText.create(el, {
-        type,
-        mask: type,
+        type: "words",
+        mask: "words",
         autoSplit: true,
         wordsClass: "word",
+      });
+      splits.push(instance);
+      return instance.words;
+    };
+    const makeLines = (el: HTMLElement) => {
+      const instance = SplitText.create(el, {
+        type: "lines",
+        mask: "lines",
+        autoSplit: true,
         linesClass: "line",
       });
       splits.push(instance);
-      return type === "words" ? instance.words : instance.lines;
+      return instance.lines;
     };
 
-    const w1 = make(line1, "words");
-    const w2 = make(line2, "words");
-    const sLines = make(support, "lines");
+    // LB animated-copy: yPercent 100 → 0, power3.out, duration 0.75, stagger 0.1
+    const w1 = makeWords(line1);
+    const w2 = makeWords(line2);
+    const sLines = makeLines(support);
 
-    gsap.set([w1, w2, sLines], { yPercent: 110 });
+    gsap.set([w1, w2, sLines], { yPercent: 100 });
     gsap.set(meta, { autoAlpha: 0, y: 12 });
-    gsap.set(line2, { autoAlpha: 1 });
-    gsap.set(support, { autoAlpha: 1 });
+    gsap.set([line1, line2, support], { autoAlpha: 1 });
 
     const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
-    tl.to(w1, { yPercent: 0, duration: 0.9, stagger: 0.07, delay: 0.2 });
-    tl.to({}, { duration: 1.05 });
-    tl.to(w2, { yPercent: 0, duration: 0.85, stagger: 0.06 });
-    tl.to(sLines, { yPercent: 0, duration: 0.7, stagger: 0.04 }, "-=0.15");
-    tl.to(meta, { autoAlpha: 1, y: 0, duration: 0.55 }, "-=0.35");
+    // Beat 1 — first line alone (LB slide-words)
+    tl.to(w1, { yPercent: 0, duration: 0.75, stagger: 0.1, delay: 0.35 });
+    // Hold so "You're here." owns the viewport
+    tl.to({}, { duration: 0.95 });
+    // Beat 2 — second line
+    tl.to(w2, { yPercent: 0, duration: 0.75, stagger: 0.1 });
+    // Beat 3 — support + scroll cue
+    tl.to(sLines, { yPercent: 0, duration: 0.75, stagger: 0.08 }, "-=0.1");
+    tl.to(meta, { autoAlpha: 1, y: 0, duration: 0.5 }, "-=0.35");
 
     return () => {
       tl.kill();
@@ -80,8 +94,8 @@ export function HomeHero() {
       const x = (e.clientX - rect.left) / rect.width - 0.5;
       const y = (e.clientY - rect.top) / rect.height - 0.5;
       gsap.to(target, {
-        rotateY: x * 6,
-        rotateX: -y * 4,
+        rotateY: x * 5,
+        rotateX: -y * 3.5,
         duration: 0.6,
         ease: "power2.out",
         transformOrigin: "center center",

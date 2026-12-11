@@ -683,6 +683,36 @@
    Scoped under .home-site so club page tokens stay untouched.
    ========================================================================== */
 
+/* Lemon Bureau Humane — hero display only (self-hosted from reference pack) */
+@font-face {
+  font-family: "Humane";
+  src: url("/fonts/humane/humane-regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Humane";
+  src: url("/fonts/humane/humane-medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Humane";
+  src: url("/fonts/humane/humane-semibold.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Humane";
+  src: url("/fonts/humane/humane-bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
 .home-site {
   /* Cool bone + night graphite + spruce accent (growth / community) */
   --home-bone: #e7ebe6;
@@ -698,6 +728,8 @@
   --font-sans: "Switzer", system-ui, sans-serif;
   --font-display: "General Sans", "Satoshi", "Switzer", system-ui, sans-serif;
   --font-editorial: "Satoshi", "Switzer", system-ui, sans-serif;
+  /* LB home hero display */
+  --font-hero: "Humane", "General Sans", system-ui, sans-serif;
 
   background: var(--home-bone);
   color: var(--home-night);
@@ -837,19 +869,20 @@
   color: var(--home-spruce-bright);
 }
 
-/* —— Hero (LB-HOME) —— */
+/* —— Hero (LB-HOME typography: Humane + slide-words) —— */
 .home-hero {
   position: relative;
   display: flex;
   min-height: 100svh;
   flex-direction: column;
+  align-items: center;
   justify-content: center;
   overflow: hidden;
   background:
     radial-gradient(120% 80% at 50% -10%, var(--home-bone-deep) 0%, transparent 55%),
     linear-gradient(165deg, #edf1ec 0%, var(--home-bone) 48%, #dfe6df 100%);
   padding: 6.5rem var(--spacing-gutter) 5rem;
-  text-align: left;
+  text-align: center;
   transform-style: preserve-3d;
   perspective: 1000px;
 }
@@ -857,7 +890,8 @@
 .home-hero__eyebrow {
   position: absolute;
   top: 5.25rem;
-  left: var(--spacing-gutter);
+  left: 50%;
+  transform: translateX(-50%);
   margin: 0;
   font-size: 0.68rem;
   font-weight: 600;
@@ -869,38 +903,64 @@
 .home-hero__tilt {
   position: relative;
   will-change: transform;
-  max-width: 18ch;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
 }
 
 .home-hero__display {
   margin: 0;
   display: flex;
   flex-direction: column;
-  gap: 0.2em;
+  align-items: center;
+  gap: 0;
+  width: 100%;
 }
 
 .home-hero__line {
   display: block;
-  font-family: var(--font-display);
-  font-size: clamp(3.25rem, 14vw, 6.5rem);
+  width: 100%;
+  font-family: var(--font-hero);
+  font-size: clamp(4.5rem, 22vw, 14rem);
   font-weight: 700;
-  line-height: 0.92;
-  letter-spacing: -0.03em;
-  text-transform: none;
+  line-height: 0.82;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
   color: var(--home-night);
+  text-align: center;
 }
 
 .home-hero__line--secondary {
-  font-weight: 600;
   color: var(--home-spruce);
 }
 
+.home-hero__line .word,
+.home-hero__line .word-mask,
+.home-hero__support .line,
+.home-hero__support .line-mask {
+  position: relative;
+  will-change: transform;
+}
+
+.home-hero__line .word {
+  display: inline-block;
+}
+
+.home-hero__line .word-mask,
+.home-hero__support .line-mask {
+  display: block;
+  overflow: hidden;
+}
+
 .home-hero__support {
-  margin: 1.75rem 0 0;
-  max-width: 26ch;
-  font-size: clamp(1.05rem, 3.8vw, 1.2rem);
+  margin: 1.5rem 0 0;
+  max-width: 28ch;
+  font-size: clamp(0.95rem, 3.2vw, 1.1rem);
   font-weight: 500;
   line-height: 1.35;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
   color: var(--home-mute);
 }
 
@@ -924,30 +984,19 @@
 }
 
 @media (min-width: 768px) {
-  .home-hero {
-    align-items: center;
-    text-align: center;
-    padding-top: 5rem;
-  }
-
-  .home-hero__eyebrow {
-    left: 50%;
-    transform: translateX(-50%);
-  }
-
-  .home-hero__tilt {
-    max-width: none;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-  }
-
   .home-hero__line {
-    font-size: clamp(5rem, 12vw, 9rem);
+    font-size: clamp(6rem, 18vw, 16rem);
   }
 
   .home-hero__support {
-    max-width: 34ch;
+    max-width: 36ch;
+  }
+}
+
+@media (max-width: 480px) {
+  /* Two-line hero still needs to breathe on small phones */
+  .home-hero__line {
+    font-size: clamp(3.75rem, 20vw, 5.5rem);
   }
 }
 
