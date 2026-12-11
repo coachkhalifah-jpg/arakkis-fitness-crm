@@ -47,7 +47,7 @@ export function ParentNav({ overHero = false }: Props) {
         <div className="home-nav__actions">
           <a
             href={home.nav.clubsHref}
-            className="home-nav__link"
+            className="home-nav__link home-nav__link--pill"
             onClick={(e) => {
               e.preventDefault();
               go(home.nav.clubsHref);
@@ -63,6 +63,9 @@ export function ParentNav({ overHero = false }: Props) {
             aria-label={open ? "Close menu" : "Open menu"}
             onClick={() => setOpen((v) => !v)}
           >
+            <span className="home-nav__menu-label" aria-hidden>
+              Menu
+            </span>
             <span className="home-nav__menu-lines" aria-hidden>
               <span />
               <span />

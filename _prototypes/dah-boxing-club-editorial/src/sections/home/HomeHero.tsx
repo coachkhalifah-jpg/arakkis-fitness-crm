@@ -7,28 +7,30 @@ import { navigate } from "../../lib/usePathname";
 gsap.registerPlugin(SplitText);
 
 /**
- * HOME-01 — Lemon Bureau home-hero typography treatment (Humane + slide-words),
- * with approved Coach copy and staged second-line hold.
- * Scroll indicator → #home-intro. No sales CTA.
+ * HOME-01 — fitness-brand hero (IVY PARK / Coach mock):
+ * overlapping YOU'RE + HERE., then "That's a start.", then support.
+ * Approved copy only. Scroll → #home-intro.
  */
 export function HomeHero() {
   const rootRef = useRef<HTMLElement | null>(null);
   const tiltRef = useRef<HTMLDivElement | null>(null);
-  const line1Ref = useRef<HTMLSpanElement | null>(null);
-  const line2Ref = useRef<HTMLSpanElement | null>(null);
+  const youreRef = useRef<HTMLSpanElement | null>(null);
+  const hereRef = useRef<HTMLSpanElement | null>(null);
+  const startRef = useRef<HTMLSpanElement | null>(null);
   const supportRef = useRef<HTMLParagraphElement | null>(null);
   const metaRef = useRef<HTMLAnchorElement | null>(null);
 
   useEffect(() => {
-    const line1 = line1Ref.current;
-    const line2 = line2Ref.current;
+    const youre = youreRef.current;
+    const here = hereRef.current;
+    const start = startRef.current;
     const support = supportRef.current;
     const meta = metaRef.current;
-    if (!line1 || !line2 || !support || !meta) return;
+    if (!youre || !here || !start || !support || !meta) return;
 
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduce) {
-      gsap.set([line1, line2, support, meta], { autoAlpha: 1 });
+      gsap.set([youre, here, start, support, meta], { autoAlpha: 1 });
       return;
     }
 
@@ -54,25 +56,27 @@ export function HomeHero() {
       return instance.lines;
     };
 
-    // LB animated-copy: yPercent 100 → 0, power3.out, duration 0.75, stagger 0.1
-    const w1 = makeWords(line1);
-    const w2 = makeWords(line2);
+    const wYoure = makeWords(youre);
+    const wHere = makeWords(here);
+    const wStart = makeWords(start);
     const sLines = makeLines(support);
 
-    gsap.set([w1, w2, sLines], { yPercent: 100 });
+    gsap.set([wYoure, wHere, wStart, sLines], { yPercent: 100 });
     gsap.set(meta, { autoAlpha: 0, y: 12 });
-    gsap.set([line1, line2, support], { autoAlpha: 1 });
+    gsap.set([youre, here, start, support], { autoAlpha: 1 });
 
     const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
-    // Beat 1 — first line alone (LB slide-words)
-    tl.to(w1, { yPercent: 0, duration: 0.75, stagger: 0.1, delay: 0.35 });
-    // Hold so "You're here." owns the viewport
-    tl.to({}, { duration: 0.95 });
-    // Beat 2 — second line
-    tl.to(w2, { yPercent: 0, duration: 0.75, stagger: 0.1 });
-    // Beat 3 — support + scroll cue
-    tl.to(sLines, { yPercent: 0, duration: 0.75, stagger: 0.08 }, "-=0.1");
-    tl.to(meta, { autoAlpha: 1, y: 0, duration: 0.5 }, "-=0.35");
+    // Beat 1 — YOU'RE alone
+    tl.to(wYoure, { yPercent: 0, duration: 0.75, stagger: 0.08, delay: 0.3 });
+    tl.to({}, { duration: 0.55 });
+    // Beat 2 — HERE. stacks under / overlaps
+    tl.to(wHere, { yPercent: 0, duration: 0.75, stagger: 0.08 });
+    tl.to({}, { duration: 0.45 });
+    // Beat 3 — That's a start.
+    tl.to(wStart, { yPercent: 0, duration: 0.7, stagger: 0.06 });
+    // Beat 4 — support + scroll
+    tl.to(sLines, { yPercent: 0, duration: 0.7, stagger: 0.06 }, "-=0.05");
+    tl.to(meta, { autoAlpha: 1, y: 0, duration: 0.45 }, "-=0.3");
 
     return () => {
       tl.kill();
@@ -94,8 +98,8 @@ export function HomeHero() {
       const x = (e.clientX - rect.left) / rect.width - 0.5;
       const y = (e.clientY - rect.top) / rect.height - 0.5;
       gsap.to(target, {
-        rotateY: x * 5,
-        rotateX: -y * 3.5,
+        rotateY: x * 4,
+        rotateX: -y * 3,
         duration: 0.6,
         ease: "power2.out",
         transformOrigin: "center center",
@@ -114,19 +118,39 @@ export function HomeHero() {
     };
   }, []);
 
+  // Visual split of approved line "You're here." — same words, stacked.
+  const [youreWord, hereWord] = (() => {
+    const raw = home.hero.lines[0].trim();
+    const parts = raw.split(/\s+/);
+    if (parts.length >= 2) {
+      return [parts[0], parts.slice(1).join(" ")];
+    }
+    return [raw, ""];
+  })();
+
   return (
     <section id={home.hero.id} ref={rootRef} className="home-hero" aria-label="Coach Khalifah">
-      <p className="home-hero__eyebrow">{home.hero.eyebrow}</p>
-
       <div ref={tiltRef} className="home-hero__tilt">
         <h1 className="home-hero__display">
-          <span ref={line1Ref} className="home-hero__line">
-            {home.hero.lines[0]}
+          <span className="home-hero__stack" aria-label={home.hero.lines[0]}>
+            <span ref={youreRef} className="home-hero__word home-hero__word--light">
+              {youreWord}
+            </span>
+            <span
+              ref={hereRef}
+              className="home-hero__word home-hero__word--ink"
+              aria-hidden={hereWord ? undefined : true}
+            >
+              {hereWord}
+            </span>
           </span>
-          <span ref={line2Ref} className="home-hero__line home-hero__line--secondary">
+          <span ref={startRef} className="home-hero__sub">
             {home.hero.lines[1]}
           </span>
         </h1>
+
+        <div className="home-hero__rule" aria-hidden />
+
         <p ref={supportRef} className="home-hero__support">
           {home.hero.support}
         </p>
