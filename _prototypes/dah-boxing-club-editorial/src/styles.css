@@ -732,6 +732,7 @@
   --font-display: "Humane", "General Sans", system-ui, sans-serif;
   --font-editorial: "General Sans", "Satoshi", "Switzer", system-ui, sans-serif;
   --font-hero: "Humane", "General Sans", system-ui, sans-serif;
+  --font-narrow: "Archivo Narrow", "Switzer", system-ui, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, monospace;
 
   background: var(--home-field);
@@ -901,7 +902,7 @@
   color: var(--home-spruce-bright);
 }
 
-/* —— Hero (fitness brand / IVY PARK rhythm) —— */
+/* —— Hero (LB split-apart + IVY PARK support stack) —— */
 .home-hero {
   position: relative;
   display: flex;
@@ -913,119 +914,116 @@
   background: radial-gradient(90% 70% at 50% 0%, #7a1024 0%, transparent 55%), var(--home-field);
   padding: 6.5rem var(--spacing-gutter) 5rem;
   text-align: center;
-  transform-style: preserve-3d;
-  perspective: 1000px;
   color: var(--home-bone);
 }
 
-.home-hero__tilt {
+.home-hero__stage {
   position: relative;
-  will-change: transform;
+  z-index: 2;
   display: flex;
+  width: min(100%, 42rem);
   flex-direction: column;
   align-items: center;
-  width: min(100%, 34rem);
+  gap: 2rem;
 }
 
 .home-hero__display {
-  margin: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.85rem;
-  width: 100%;
-}
-
-.home-hero__stack {
   position: relative;
-  display: block;
+  margin: 0;
+  display: grid;
+  place-items: center;
   width: 100%;
-  min-height: 0.95em;
-  font-family: var(--font-hero);
-  font-size: clamp(5.5rem, 28vw, 11rem);
-  font-weight: 700;
-  line-height: 0.72;
-  letter-spacing: 0.01em;
-  text-transform: uppercase;
+  min-height: clamp(5.5rem, 24vw, 10rem);
 }
 
-.home-hero__word {
-  display: block;
-  width: 100%;
-  text-align: center;
-}
-
-.home-hero__word--light {
+.home-hero__split {
   position: relative;
   z-index: 2;
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0.12em;
+  width: 100%;
+  font-family: var(--font-hero);
+  font-size: clamp(4.75rem, 22vw, 11rem);
+  font-weight: 700;
+  line-height: 0.8;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  will-change: transform;
+}
+
+.home-hero__half {
+  display: inline-block;
+  will-change: transform;
+}
+
+.home-hero__half--left {
   color: var(--home-bone);
 }
 
-.home-hero__word--ink {
-  position: relative;
-  z-index: 1;
-  margin-top: -0.38em;
+.home-hero__half--right {
   color: var(--home-night);
 }
 
-.home-hero__sub {
-  display: block;
-  margin-top: 0.15rem;
-  font-family: var(--font-editorial);
-  font-size: clamp(1.35rem, 5.5vw, 1.85rem);
-  font-weight: 700;
-  line-height: 1.05;
-  letter-spacing: -0.02em;
-  text-transform: none;
-  color: var(--home-bone);
-}
-
-.home-hero__rule {
-  width: 100%;
-  max-width: 22rem;
-  height: 1px;
-  margin: 1.75rem 0 1.25rem;
-  background: rgba(10, 10, 10, 0.35);
-}
-
-.home-hero__word .word,
-.home-hero__word .word-mask,
-.home-hero__sub .word,
-.home-hero__sub .word-mask,
-.home-hero__support .line,
-.home-hero__support .line-mask {
+.home-hero__half .word,
+.home-hero__half .word-mask {
   position: relative;
   will-change: transform;
 }
 
-.home-hero__word .word,
-.home-hero__sub .word {
+.home-hero__half .word {
   display: inline-block;
 }
 
-.home-hero__word .word-mask,
-.home-hero__sub .word-mask,
-.home-hero__support .line-mask {
+.home-hero__half .word-mask {
   display: block;
   overflow: hidden;
 }
 
-.home-hero__support {
+.home-hero__reveal {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: grid;
+  place-items: center;
   margin: 0;
-  max-width: 28ch;
-  font-family: var(--font-sans);
-  font-size: clamp(0.98rem, 3.6vw, 1.12rem);
+  font-family: var(--font-hero);
+  font-size: clamp(3.25rem, 14vw, 7rem);
   font-weight: 700;
-  line-height: 1.15;
+  line-height: 0.85;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  color: var(--home-bone);
+  pointer-events: none;
+}
+
+.home-hero__support {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
+  margin: 0;
+  width: min(100%, 22rem);
+  font-family: var(--font-narrow);
+  font-size: clamp(1.15rem, 4.6vw, 1.55rem);
+  font-weight: 700;
+  line-height: 0.95;
   letter-spacing: 0.01em;
   text-transform: none;
+  text-align: left;
   color: var(--home-bone);
+}
+
+.home-hero__support-line {
+  display: block;
 }
 
 .home-hero__meta {
   position: absolute;
   inset-inline: 0;
   bottom: 0;
+  z-index: 3;
   display: flex;
   justify-content: center;
   padding: 0 var(--spacing-gutter) 1.75rem;
@@ -1043,12 +1041,17 @@
 }
 
 @media (min-width: 768px) {
-  .home-hero__stack {
-    font-size: clamp(7rem, 18vw, 13rem);
+  .home-hero__split {
+    font-size: clamp(6rem, 16vw, 12rem);
+  }
+
+  .home-hero__reveal {
+    font-size: clamp(4rem, 10vw, 7.5rem);
   }
 
   .home-hero__support {
-    max-width: 34ch;
+    width: min(100%, 28rem);
+    font-size: clamp(1.35rem, 2.4vw, 1.75rem);
   }
 }
 

@@ -1,36 +1,37 @@
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText";
 import { home } from "../../data/home";
 import { navigate } from "../../lib/usePathname";
 
-gsap.registerPlugin(SplitText);
+gsap.registerPlugin(ScrollTrigger, SplitText);
 
 /**
- * HOME-01 — fitness-brand hero (IVY PARK / Coach mock):
- * overlapping YOU'RE + HERE., then "That's a start.", then support.
- * Approved copy only. Scroll → #home-intro.
+ * HOME-01 — LB-style split-apart reveal:
+ * "You're here." enters, then splits apart on scroll to reveal "That's a start."
+ * Support line stacked tightly (IVY PARK / Archivo Narrow).
  */
 export function HomeHero() {
   const rootRef = useRef<HTMLElement | null>(null);
-  const tiltRef = useRef<HTMLDivElement | null>(null);
-  const youreRef = useRef<HTMLSpanElement | null>(null);
-  const hereRef = useRef<HTMLSpanElement | null>(null);
-  const startRef = useRef<HTMLSpanElement | null>(null);
+  const leftRef = useRef<HTMLSpanElement | null>(null);
+  const rightRef = useRef<HTMLSpanElement | null>(null);
+  const startRef = useRef<HTMLParagraphElement | null>(null);
   const supportRef = useRef<HTMLParagraphElement | null>(null);
   const metaRef = useRef<HTMLAnchorElement | null>(null);
 
   useEffect(() => {
-    const youre = youreRef.current;
-    const here = hereRef.current;
+    const root = rootRef.current;
+    const left = leftRef.current;
+    const right = rightRef.current;
     const start = startRef.current;
     const support = supportRef.current;
     const meta = metaRef.current;
-    if (!youre || !here || !start || !support || !meta) return;
+    if (!root || !left || !right || !start || !support || !meta) return;
 
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduce) {
-      gsap.set([youre, here, start, support, meta], { autoAlpha: 1 });
+      gsap.set([left, right, start, support, meta], { autoAlpha: 1, clearProps: "transform" });
       return;
     }
 
@@ -45,114 +46,115 @@ export function HomeHero() {
       splits.push(instance);
       return instance.words;
     };
-    const makeLines = (el: HTMLElement) => {
-      const instance = SplitText.create(el, {
-        type: "lines",
-        mask: "lines",
-        autoSplit: true,
-        linesClass: "line",
-      });
-      splits.push(instance);
-      return instance.lines;
-    };
 
-    const wYoure = makeWords(youre);
-    const wHere = makeWords(here);
-    const wStart = makeWords(start);
-    const sLines = makeLines(support);
+    const leftWords = makeWords(left);
+    const rightWords = makeWords(right);
 
-    gsap.set([wYoure, wHere, wStart, sLines], { yPercent: 100 });
+    gsap.set([leftWords, rightWords], { yPercent: 100 });
+    gsap.set(start, { autoAlpha: 0, scale: 0.92 });
+    gsap.set(support, { autoAlpha: 0, y: 16 });
     gsap.set(meta, { autoAlpha: 0, y: 12 });
-    gsap.set([youre, here, start, support], { autoAlpha: 1 });
+    gsap.set([left, right], { autoAlpha: 1, x: 0, y: 0, scale: 1 });
 
-    const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
-    // Beat 1 — YOU'RE alone
-    tl.to(wYoure, { yPercent: 0, duration: 0.75, stagger: 0.08, delay: 0.3 });
-    tl.to({}, { duration: 0.55 });
-    // Beat 2 — HERE. stacks under / overlaps
-    tl.to(wHere, { yPercent: 0, duration: 0.75, stagger: 0.08 });
-    tl.to({}, { duration: 0.45 });
-    // Beat 3 — That's a start.
-    tl.to(wStart, { yPercent: 0, duration: 0.7, stagger: 0.06 });
-    // Beat 4 — support + scroll
-    tl.to(sLines, { yPercent: 0, duration: 0.7, stagger: 0.06 }, "-=0.05");
-    tl.to(meta, { autoAlpha: 1, y: 0, duration: 0.45 }, "-=0.3");
+    // 1) LB slide-words entrance for "You're here."
+    const intro = gsap.timeline({ defaults: { ease: "power3.out" } });
+    intro.to(leftWords, { yPercent: 0, duration: 0.75, stagger: 0.1, delay: 0.35 });
+    intro.to(rightWords, { yPercent: 0, duration: 0.75, stagger: 0.1 }, "-=0.55");
+    intro.to(meta, { autoAlpha: 1, y: 0, duration: 0.45 }, "-=0.2");
+
+    // 2) Scroll: type splits apart (studio-hero pattern, lighter distance) to reveal second line
+    const scrub = gsap.timeline({
+      scrollTrigger: {
+        trigger: root,
+        start: "top top",
+        end: () => `+=${Math.round(window.innerHeight * 1.15)}`,
+        pin: true,
+        scrub: 0.65,
+        invalidateOnRefresh: true,
+      },
+    });
+
+    scrub.to(
+      left,
+      {
+        x: () => -window.innerWidth * 0.55,
+        y: () => window.innerHeight * 0.18,
+        scale: 2.4,
+        ease: "none",
+      },
+      0.12,
+    );
+    scrub.to(
+      right,
+      {
+        x: () => window.innerWidth * 0.55,
+        y: () => window.innerHeight * 0.18,
+        scale: 2.4,
+        ease: "none",
+      },
+      0.12,
+    );
+    scrub.to(start, { autoAlpha: 1, scale: 1, ease: "none" }, 0.28);
+    scrub.to(support, { autoAlpha: 1, y: 0, ease: "none" }, 0.48);
+
+    const onRefresh = () => ScrollTrigger.refresh();
+    window.addEventListener("load", onRefresh);
+    document.fonts?.ready?.then(onRefresh).catch(() => {});
 
     return () => {
-      tl.kill();
+      intro.kill();
+      scrub.scrollTrigger?.kill();
+      scrub.kill();
+      window.removeEventListener("load", onRefresh);
       splits.forEach((s) => s.revert());
     };
   }, []);
 
-  useEffect(() => {
-    const container = rootRef.current;
-    const target = tiltRef.current;
-    if (!container || !target) return;
-
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const fine = window.matchMedia("(pointer: fine)").matches;
-    if (reduce || !fine) return;
-
-    const onMove = (e: MouseEvent) => {
-      const rect = container.getBoundingClientRect();
-      const x = (e.clientX - rect.left) / rect.width - 0.5;
-      const y = (e.clientY - rect.top) / rect.height - 0.5;
-      gsap.to(target, {
-        rotateY: x * 4,
-        rotateX: -y * 3,
-        duration: 0.6,
-        ease: "power2.out",
-        transformOrigin: "center center",
-      });
-    };
-    const onLeave = () => {
-      gsap.to(target, { rotateX: 0, rotateY: 0, duration: 0.8, ease: "power3.out" });
-    };
-
-    container.addEventListener("mousemove", onMove);
-    container.addEventListener("mouseleave", onLeave);
-    return () => {
-      container.removeEventListener("mousemove", onMove);
-      container.removeEventListener("mouseleave", onLeave);
-      gsap.set(target, { clearProps: "transform" });
-    };
-  }, []);
-
-  // Visual split of approved line "You're here." — same words, stacked.
-  const [youreWord, hereWord] = (() => {
+  const [leftWord, rightWord] = (() => {
     const raw = home.hero.lines[0].trim();
     const parts = raw.split(/\s+/);
-    if (parts.length >= 2) {
-      return [parts[0], parts.slice(1).join(" ")];
-    }
+    if (parts.length >= 2) return [parts[0], parts.slice(1).join(" ")];
     return [raw, ""];
+  })();
+
+  // IVY PARK stack: two tight lines from approved support sentence
+  const supportLines = (() => {
+    const text = home.hero.support.trim();
+    const pivot = text.indexOf("here,");
+    if (pivot > -1) {
+      return [
+        text.slice(0, pivot + "here,".length).trim(),
+        text.slice(pivot + "here,".length).trim(),
+      ];
+    }
+    const mid = text.lastIndexOf(" ", Math.floor(text.length / 2));
+    if (mid > 0) return [text.slice(0, mid), text.slice(mid + 1)];
+    return [text];
   })();
 
   return (
     <section id={home.hero.id} ref={rootRef} className="home-hero" aria-label="Coach Khalifah">
-      <div ref={tiltRef} className="home-hero__tilt">
+      <div className="home-hero__stage">
         <h1 className="home-hero__display">
-          <span className="home-hero__stack" aria-label={home.hero.lines[0]}>
-            <span ref={youreRef} className="home-hero__word home-hero__word--light">
-              {youreWord}
+          <span className="home-hero__split" aria-label={home.hero.lines[0]}>
+            <span ref={leftRef} className="home-hero__half home-hero__half--left">
+              {leftWord}
             </span>
-            <span
-              ref={hereRef}
-              className="home-hero__word home-hero__word--ink"
-              aria-hidden={hereWord ? undefined : true}
-            >
-              {hereWord}
+            <span ref={rightRef} className="home-hero__half home-hero__half--right">
+              {rightWord}
             </span>
           </span>
-          <span ref={startRef} className="home-hero__sub">
+          <span ref={startRef} className="home-hero__reveal">
             {home.hero.lines[1]}
           </span>
         </h1>
 
-        <div className="home-hero__rule" aria-hidden />
-
         <p ref={supportRef} className="home-hero__support">
-          {home.hero.support}
+          {supportLines.map((line) => (
+            <span key={line} className="home-hero__support-line">
+              {line}
+            </span>
+          ))}
         </p>
       </div>
 
@@ -160,7 +162,7 @@ export function HomeHero() {
         ref={metaRef}
         href={home.hero.scrollTarget}
         className="home-hero__meta"
-        aria-label="Scroll to the coach"
+        aria-label="Scroll to continue"
         onClick={(e) => {
           e.preventDefault();
           navigate(home.hero.scrollTarget);
