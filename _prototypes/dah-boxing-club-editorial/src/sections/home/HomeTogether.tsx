@@ -11,9 +11,16 @@ export function HomeTogether() {
     >
       <div className="home-stack">
         <p className="home-stack__kicker">{home.community.sectionLabel}</p>
-        <div className="home-stack__row">
-          <CodegridSlide as="h2" className="home-stack__display" start="top 88%">
-            {home.community.headline}
+        <div className="home-stack__row home-emphasis-pair" aria-label="Stronger, together.">
+          <CodegridSlide
+            as="h2"
+            className="home-stack__display home-emphasis-pair__lead"
+            start="top 88%"
+          >
+            {home.community.headlineLead}
+          </CodegridSlide>
+          <CodegridSlide as="p" className="home-emphasis-pair__resolve" start="top 90%">
+            {home.community.headlineResolve}
           </CodegridSlide>
         </div>
         {home.community.paragraphs.map((paragraph) => (

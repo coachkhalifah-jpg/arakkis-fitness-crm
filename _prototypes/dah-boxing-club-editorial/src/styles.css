@@ -694,9 +694,15 @@
   --home-mist: rgba(231, 235, 230, 0.72);
   --home-mute: rgba(14, 20, 18, 0.55);
 
+  /* Boutique studio type — parent only; DAH keeps Anton */
+  --font-sans: "Switzer", system-ui, sans-serif;
+  --font-display: "General Sans", "Satoshi", "Switzer", system-ui, sans-serif;
+  --font-editorial: "Satoshi", "Switzer", system-ui, sans-serif;
+
   background: var(--home-bone);
   color: var(--home-night);
   scroll-padding-top: 4.25rem;
+  font-family: var(--font-sans);
 }
 
 .home-site :focus-visible {
@@ -808,10 +814,11 @@
 
 .home-nav__menu a {
   font-family: var(--font-display);
-  font-size: clamp(2rem, 8vw, 2.75rem);
-  line-height: 1;
-  letter-spacing: 0.01em;
-  text-transform: uppercase;
+  font-size: clamp(1.85rem, 7vw, 2.5rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  text-transform: none;
   text-decoration: none;
   color: inherit;
 }
@@ -875,15 +882,16 @@
 .home-hero__line {
   display: block;
   font-family: var(--font-display);
-  font-size: clamp(3.75rem, 18vw, 7.5rem);
-  font-weight: 400;
-  line-height: 0.86;
-  letter-spacing: 0.01em;
-  text-transform: uppercase;
+  font-size: clamp(3.25rem, 14vw, 6.5rem);
+  font-weight: 700;
+  line-height: 0.92;
+  letter-spacing: -0.03em;
+  text-transform: none;
   color: var(--home-night);
 }
 
 .home-hero__line--secondary {
+  font-weight: 600;
   color: var(--home-spruce);
 }
 
@@ -986,12 +994,16 @@
 .home-stack__display {
   margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(2.4rem, 10vw, 4.75rem);
-  font-weight: 400;
-  line-height: 0.94;
-  letter-spacing: -0.02em;
-  text-transform: uppercase;
-  max-width: 12ch;
+  font-size: clamp(2.15rem, 8.5vw, 4.1rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.035em;
+  text-transform: none;
+  max-width: 14ch;
+}
+
+.home-stack__display--belief {
+  max-width: 16ch;
 }
 
 .home-panel--night .home-stack__display,
@@ -1027,14 +1039,35 @@
 
 .home-stack__emphasis {
   margin: 0.75rem 0 0;
-  max-width: 18ch;
+  max-width: 16ch;
   font-family: var(--font-display);
-  font-size: clamp(1.85rem, 7vw, 3rem);
-  font-weight: 400;
-  line-height: 0.98;
-  letter-spacing: 0.01em;
-  text-transform: uppercase;
+  font-size: clamp(1.65rem, 6vw, 2.55rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  text-transform: none;
   color: var(--home-spruce-bright);
+}
+
+.home-emphasis-pair {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.home-emphasis-pair__lead {
+  max-width: 10ch;
+  font-size: clamp(3rem, 14vw, 5.5rem);
+}
+
+.home-emphasis-pair__resolve {
+  margin: 0;
+  font-family: var(--font-editorial);
+  font-size: clamp(1.85rem, 7vw, 3rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--home-spruce);
 }
 
 .home-stack--belief {
@@ -1104,11 +1137,11 @@
 .home-orgs__headline {
   margin: 0 0 1rem;
   font-family: var(--font-display);
-  font-size: clamp(1.75rem, 6vw, 2.45rem);
-  font-weight: 400;
-  line-height: 0.98;
-  letter-spacing: 0.01em;
-  text-transform: uppercase;
+  font-size: clamp(1.65rem, 5.5vw, 2.25rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  text-transform: none;
   max-width: 14ch;
   color: var(--home-night);
 }
@@ -1167,11 +1200,11 @@
 .home-close__display {
   margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(2.35rem, 10vw, 3.85rem);
-  font-weight: 400;
-  line-height: 0.94;
-  letter-spacing: 0.01em;
-  text-transform: uppercase;
+  font-size: clamp(2.2rem, 9vw, 3.5rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  text-transform: none;
 }
 
 .home-close__commitment {
@@ -1271,11 +1304,11 @@
 .club-listing__name {
   margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(2rem, 7vw, 3rem);
-  font-weight: 400;
-  line-height: 0.95;
-  letter-spacing: 0.01em;
-  text-transform: uppercase;
+  font-size: clamp(1.85rem, 6.5vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  text-transform: none;
   color: var(--home-bone);
 }
 
@@ -1397,4 +1430,147 @@
 
 .home-footer a:hover {
   color: var(--home-bone);
+}
+
+/* —— Approach + mitt —— */
+.home-belief {
+  display: grid;
+  gap: 2.75rem;
+  align-items: start;
+}
+
+@media (min-width: 900px) {
+  .home-belief {
+    grid-template-columns: minmax(0, 1.15fr) minmax(14rem, 0.85fr);
+    gap: 3rem;
+    align-items: center;
+  }
+}
+
+.home-mitt {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.85rem;
+}
+
+.home-mitt__cue {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.35rem;
+  color: rgba(231, 235, 230, 0.55);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.home-mitt__arrow {
+  width: 3rem;
+  height: 2rem;
+  transform: rotate(18deg);
+  margin-bottom: 0.15rem;
+}
+
+.home-mitt__pad {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  padding: 0.5rem;
+  cursor: pointer;
+  border-radius: 999px;
+  touch-action: manipulation;
+}
+
+.home-mitt__pad:focus-visible {
+  outline: 2px solid var(--home-spruce-bright);
+  outline-offset: 4px;
+}
+
+.home-mitt__pad img {
+  display: block;
+  width: min(14rem, 58vw);
+  height: auto;
+  user-select: none;
+  -webkit-user-drag: none;
+  filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.35));
+  transition: transform 0.2s ease;
+}
+
+.home-mitt__pad:active img {
+  transform: scale(0.96);
+}
+
+.home-mitt__hint {
+  margin: 0;
+  font-size: 0.85rem;
+  color: rgba(231, 235, 230, 0.55);
+}
+
+.home-site .sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* —— Continuous type —— */
+.home-marquee {
+  overflow: hidden;
+  background: var(--home-night);
+  color: var(--home-bone);
+  border-block: 1px solid rgba(231, 235, 230, 0.08);
+  padding-block: 0.85rem;
+}
+
+.home-marquee__track {
+  display: flex;
+  width: max-content;
+  gap: 0;
+  animation: home-marquee-scroll 28s linear infinite;
+}
+
+.home-marquee__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.25rem;
+  padding-inline: 0.65rem 1.25rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.05rem, 3.8vw, 1.35rem);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.home-marquee__dot {
+  opacity: 0.45;
+}
+
+@keyframes home-marquee-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-33.333%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-marquee__track {
+    animation: none;
+    width: 100%;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .home-marquee__item:nth-child(n + 5) {
+    display: none;
+  }
 }

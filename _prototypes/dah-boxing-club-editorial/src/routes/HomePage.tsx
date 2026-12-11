@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { ContinuousType } from "../components/ContinuousType";
 import { ParentFooter } from "../components/ParentFooter";
 import { ParentNav } from "../components/ParentNav";
 import { useLenis } from "../lib/useLenis";
@@ -10,7 +11,7 @@ import { HomeTogether } from "../sections/home/HomeTogether";
 
 /**
  * Coach Khalifah parent homepage — approved brief flow.
- * Parent palette only; DAH club page remains separate.
+ * Parent palette + boutique studio type; DAH club page remains separate.
  */
 export function HomePage() {
   useLenis();
@@ -26,6 +27,7 @@ export function HomePage() {
         <HomeHero />
         <HomeIntro />
         <HomeBelief />
+        <ContinuousType />
         <HomeTogether />
         <HomeClose />
       </main>

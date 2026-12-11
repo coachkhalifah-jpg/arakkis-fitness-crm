@@ -39,11 +39,24 @@ export const home = {
   community: {
     id: "home-together",
     sectionLabel: "03 / The community",
-    headline: "Stronger, together.",
+    /** Split for typographic emphasis — approved line remains "Stronger, together." */
+    headlineLead: "Stronger,",
+    headlineResolve: "together.",
     paragraphs: [
       "I believe we get stronger when we train alongside other people — when effort is shared, standards are visible, and progress is something the room can feel.",
       "That's why we train in community boxing clubs. Local communities brought together through structured coaching, shared accountability and something to work towards.",
     ],
+  },
+  /** Transition band — verbs only, not a sales claim. */
+  marquee: {
+    words: ["LEARN", "TRAIN", "PROGRESS", "GROW"],
+  },
+  /** Optional Approach interaction chrome (not a conversion CTA). */
+  mitt: {
+    cue: "Hit here.",
+    hint: "Tap the mitt to try the interaction.",
+    src: "/focus-mitts.png",
+    alt: "Focus mitts",
   },
   organizations: {
     id: "home-organizations",
