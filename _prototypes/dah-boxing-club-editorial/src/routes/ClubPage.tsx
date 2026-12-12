@@ -16,6 +16,7 @@ import { Program } from "../sections/Program";
 import { Purpose } from "../sections/Purpose";
 import { Seasons } from "../sections/Seasons";
 import { useLenis } from "../lib/useLenis";
+import { navigate } from "../lib/usePathname";
 import { useScrollTriggerRefresh } from "../lib/useScrollTriggerRefresh";
 
 /** Editorial V3 DAH club page — production chrome off unless local QA env is set. */
@@ -49,8 +50,18 @@ export function ClubPage() {
         <FinalCta programs={programs} />
       </main>
       <footer className="flex flex-wrap items-center justify-between gap-3 bg-ink px-[var(--spacing-gutter)] py-6 text-[0.65rem] uppercase tracking-[0.14em] text-cream/45">
-        <span>{club.name}</span>
+        <a
+          href="/"
+          className="hover:text-cream"
+          onClick={(e) => {
+            e.preventDefault();
+            navigate("/");
+          }}
+        >
+          Coach Khalifah
+        </a>
         <span className="flex gap-4">
+          <span>{club.name}</span>
           {contact ? (
             <a href={contact} className="hover:text-cream">
               Contact

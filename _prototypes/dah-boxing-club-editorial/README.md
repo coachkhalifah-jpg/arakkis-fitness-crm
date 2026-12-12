@@ -1,10 +1,10 @@
-# DAH Boxing Club — Editorial marketing app (design-of-record)
+# coachkhalifah.com — marketing SPA (canonical prototype)
 
-Frozen Vite + React + Tailwind + GSAP + Lenis club landing for **coachkhalifah.com**.
+Vite + React + Tailwind + GSAP + Lenis marketing site for **coachkhalifah.com**. This is the reviewed, canonical prototype; earlier athletic/boutique DAH drafts were retired.
 
 - **Does not** change Arakkis tip `src/` (`arakkis.com`).  
 - **Does not** migrate into Next.js.  
-- Soft-launch / production route: **`/clubs/dah`**.  
+- Routes: **`/`** (Coach Khalifah homepage) · **`/clubs/dah`** (DAH club DoR).  
 - Content ops: Google Sheets Website Content & Publishing Register + `src/data/*` freeze.
 
 ## Intent
@@ -23,11 +23,10 @@ npm install
 npm run dev
 ```
 
-→ `http://127.0.0.1:5176` — SPA serves `/clubs/dah` (see soft-launch + marketing RC).
+→ `http://127.0.0.1:5176/` — Coach Khalifah homepage (typography-led)  
+→ `http://127.0.0.1:5176/clubs/dah` — frozen DAH club DoR  
 
-Env: copy `.env.example` → `.env.local`. Soft preview origin is the tip candidate host.
-
-Hosting: **Render Static Site** (primary). `vercel.json` is a fallback artifact only — do not provision a new Vercel project. SPA rewrite also ships as `public/_redirects`.
+Homepage copy: `src/data/home.ts`. Motion: Lemon Bureau LB-SLIDE / about-stack via `CodegridSlide`.
 
 ## Authoritative docs
 
