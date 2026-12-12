@@ -89,18 +89,18 @@ export const home = {
     reviews: [
       {
         ref: "#01",
-        quote: "I thought I was in shape. The first round disagreed.",
+        quote:
+          "I thought I was in shape. The first round humbled me, and I've been coming back ever since.",
         name: "Max",
       },
       {
         ref: "#02",
-        quote: "It's too hard and the rounds are too short.",
+        quote: "I came for the boxing, but the people are what keep me coming back.",
         name: "Yusuf",
       },
       {
         ref: "#03",
         quote: "The footwork actually slaps.",
-        name: "Hamza",
       },
     ],
     total: "Total: showed up",
