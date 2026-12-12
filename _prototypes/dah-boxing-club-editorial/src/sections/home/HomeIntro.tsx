@@ -2,6 +2,7 @@ import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { CodegridSlide } from "../../components/CodegridSlide";
+import { TiltDisplay } from "../../components/TiltDisplay";
 import { home } from "../../data/home";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -9,6 +10,7 @@ gsap.registerPlugin(ScrollTrigger);
 /**
  * HOME landing — The coach.
  * Accent 11: portrait parallax vs type (desktop).
+ * Accent 6: cursor tilt on the name headline only.
  */
 export function HomeIntro() {
   const [first, second] = home.intro.paragraphs;
@@ -81,9 +83,11 @@ export function HomeIntro() {
 
         <div className="home-about__row">
           <div className="home-about__col">
-            <CodegridSlide as="h2" className="home-about__display" start="top 95%" delay={0.15}>
-              {home.intro.nameLine}
-            </CodegridSlide>
+            <TiltDisplay className="home-about__tilt">
+              <CodegridSlide as="h2" className="home-about__display" start="top 95%" delay={0.15}>
+                {home.intro.nameLine}
+              </CodegridSlide>
+            </TiltDisplay>
           </div>
         </div>
       </div>
