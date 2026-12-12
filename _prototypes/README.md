@@ -1,12 +1,13 @@
 # Prototypes
 
-Isolated design explorations. **Not** wired into Next.js production routes unless Product explicitly decides.
+Isolated design / marketing explorations. **Not** wired into Next.js production routes (`arakkis.com`) unless Product explicitly decides.
 
 | Surface | Path | Status |
 | --- | --- | --- |
-| Public Events portal (original) | `src/app/page.tsx` → `/` | **Unchanged** — keep as shipped |
-| DAH club landing (athletic / IA) | `_prototypes/dah-boxing-club/` | UX-01 / UX-02 React+Tailwind · port 5174 |
-| DAH club landing (boutique Codegrid) | `_prototypes/dah-boxing-club-boutique/` | Codegrid-adapted boutique variant · port 5175 |
-| DAH club landing (editorial mobile) | `_prototypes/dah-boxing-club-editorial/` | Flyer hero + mockup IA, cream/ink/orange, scroll-up reveals · port 5176 |
+| Public Events portal (Arakkis tip) | `src/app/page.tsx` → `/` | **Unchanged** — keep as shipped |
+| **coachkhalifah.com marketing SPA** | `_prototypes/dah-boxing-club-editorial/` | **Canonical** reviewed prototype · port 5176 · `/` + `/clubs/dah` |
+| Lemon Bureau template (reference) | `_prototypes/lemon-bureau-reference/` | Read-only motion/type reference — not a site draft |
 
-Do not replace or restyle `/` from these prototypes without an explicit Product decision.
+Older DAH athletic and boutique drafts were retired once the editorial SPA was reviewed as the coachkhalifah.com direction.
+
+Do not replace or restyle Arakkis tip `/` from these prototypes without an explicit Product decision.
