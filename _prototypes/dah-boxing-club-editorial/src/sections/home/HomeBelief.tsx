@@ -3,7 +3,7 @@ import { MittInteract } from "../../components/MittInteract";
 import { ProofClip } from "../../components/ProofClip";
 import { home } from "../../data/home";
 
-/** HOME-03 — The approach + night proof clip + mitt. */
+/** HOME-03 — The approach + indoor proof clips + mitt. */
 export function HomeBelief() {
   return (
     <section id={home.belief.id} className="home-panel home-panel--night" aria-label="The approach">
@@ -37,12 +37,17 @@ export function HomeBelief() {
         </div>
 
         <div className="home-belief__aside">
-          <ProofClip
-            src={home.proof.approach.src}
-            label={home.proof.approach.label}
-            tone="night"
-            className="home-belief__clip"
-          />
+          <div className="home-belief__clips">
+            {home.proof.approach.clips.map((clip) => (
+              <ProofClip
+                key={clip.src}
+                src={clip.src}
+                label={clip.label}
+                tone="night"
+                className="home-belief__clip"
+              />
+            ))}
+          </div>
           <MittInteract />
         </div>
       </div>

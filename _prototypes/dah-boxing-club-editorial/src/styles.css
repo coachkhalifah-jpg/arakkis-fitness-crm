@@ -1794,9 +1794,18 @@
   background: var(--home-bone);
 }
 
+.home-proof-band__row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: clamp(1.25rem, 3vw, 2.25rem);
+  width: 100%;
+  max-width: 52rem;
+}
+
 .home-proof-clip {
   margin: 0;
-  width: min(100%, 18rem);
+  width: min(100%, 16.5rem);
 }
 
 .home-proof-clip__frame {
@@ -1825,11 +1834,11 @@
 
   .home-proof-band--day .home-proof-clip,
   .home-proof-clip {
-    width: min(100%, 22rem);
+    width: min(100%, 19.5rem);
   }
 
   .home-belief__clip {
-    width: min(100%, 17.5rem);
+    width: min(100%, 15.5rem);
   }
 }
 
@@ -1868,19 +1877,31 @@
   gap: 1.75rem;
 }
 
+.home-belief__clips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.25rem;
+  width: 100%;
+}
+
 .home-belief__clip {
-  width: min(100%, 18rem);
+  width: min(100%, 16.5rem);
 }
 
 @media (min-width: 900px) {
   .home-belief {
-    grid-template-columns: minmax(0, 1.1fr) minmax(16rem, 0.9fr);
+    grid-template-columns: minmax(0, 1.05fr) minmax(18rem, 0.95fr);
     gap: 3rem;
     align-items: center;
   }
 
+  .home-belief__clips {
+    gap: 1.5rem;
+  }
+
   .home-belief__clip {
-    width: min(100%, 20rem);
+    width: min(100%, 16.5rem);
   }
 }
 
