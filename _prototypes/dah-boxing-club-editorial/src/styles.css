@@ -1476,91 +1476,46 @@
   justify-content: center;
   align-items: center;
   background: var(--home-field);
-  padding: clamp(4rem, 12vw, 7rem) var(--spacing-gutter);
+  padding: clamp(4.5rem, 13vw, 7.5rem) var(--spacing-gutter);
+  overflow: clip;
 }
 
 .home-receipts__slip {
   position: relative;
-  width: min(100%, 22rem);
-  padding: 1.65rem 1.35rem 1.85rem;
-  background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.55), transparent 18%),
-    repeating-linear-gradient(
-      0deg,
-      transparent,
-      transparent 2px,
-      rgba(10, 10, 10, 0.015) 2px,
-      rgba(10, 10, 10, 0.015) 3px
-    ),
-    #f7f4ef;
-  color: #111;
-  box-shadow:
-    0 18px 40px rgba(0, 0, 0, 0.28),
-    0 2px 0 rgba(255, 255, 255, 0.55) inset;
-  transform: rotate(0.6deg);
-  clip-path: polygon(
-    0 12px,
-    4% 0,
-    8% 12px,
-    12% 0,
-    16% 12px,
-    20% 0,
-    24% 12px,
-    28% 0,
-    32% 12px,
-    36% 0,
-    40% 12px,
-    44% 0,
-    48% 12px,
-    52% 0,
-    56% 12px,
-    60% 0,
-    64% 12px,
-    68% 0,
-    72% 12px,
-    76% 0,
-    80% 12px,
-    84% 0,
-    88% 12px,
-    92% 0,
-    96% 12px,
-    100% 0,
-    100% calc(100% - 12px),
-    96% 100%,
-    92% calc(100% - 12px),
-    88% 100%,
-    84% calc(100% - 12px),
-    80% 100%,
-    76% calc(100% - 12px),
-    72% 100%,
-    68% calc(100% - 12px),
-    64% 100%,
-    60% calc(100% - 12px),
-    56% 100%,
-    52% calc(100% - 12px),
-    48% 100%,
-    44% calc(100% - 12px),
-    40% 100%,
-    36% calc(100% - 12px),
-    32% 100%,
-    28% calc(100% - 12px),
-    24% 100%,
-    20% calc(100% - 12px),
-    16% 100%,
-    12% calc(100% - 12px),
-    8% 100%,
-    4% calc(100% - 12px),
-    0 100%
-  );
+  width: min(100%, 21.5rem);
+  aspect-ratio: 540 / 840;
+  color: #14110e;
+  transform: rotate(1.1deg);
+  filter: drop-shadow(0 22px 28px rgba(0, 0, 0, 0.38)) drop-shadow(0 4px 8px rgba(0, 0, 0, 0.18));
+}
+
+.home-receipts__paper {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  user-select: none;
+}
+
+.home-receipts__ink {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  justify-content: flex-start;
+  padding: 11% 14% 12%;
 }
 
 .home-receipts__brand {
-  margin: 0.35rem 0 0.85rem;
+  margin: 0 0 0.7rem;
   font-family: var(--font-display);
-  font-size: clamp(1.85rem, 8vw, 2.45rem);
+  font-size: clamp(1.7rem, 7.2vw, 2.25rem);
   font-weight: 700;
-  line-height: 0.9;
-  letter-spacing: 0.01em;
+  line-height: 0.88;
+  letter-spacing: -0.01em;
   text-align: center;
   text-transform: uppercase;
 }
@@ -1571,11 +1526,11 @@
 .home-receipts__total,
 .home-receipts__rule {
   margin: 0;
-  font-family: var(--font-mono), "Courier New", monospace;
-  font-size: 0.72rem;
+  font-family: "Courier New", Courier, var(--font-mono), monospace;
+  font-size: clamp(0.62rem, 2.4vw, 0.72rem);
   font-weight: 500;
-  line-height: 1.45;
-  letter-spacing: 0.04em;
+  line-height: 1.4;
+  letter-spacing: 0.02em;
   text-transform: uppercase;
 }
 
@@ -1584,11 +1539,11 @@
 }
 
 .home-receipts__rule {
-  margin: 0.85rem 0;
+  margin: 0.7rem 0;
   overflow: hidden;
   white-space: nowrap;
-  color: rgba(10, 10, 10, 0.38);
-  letter-spacing: 0.12em;
+  color: rgba(20, 17, 14, 0.42);
+  letter-spacing: 0.08em;
   user-select: none;
 }
 
@@ -1597,8 +1552,9 @@
   margin: 0;
   padding: 0;
   display: flex;
+  flex: 1;
   flex-direction: column;
-  gap: 0;
+  justify-content: space-evenly;
 }
 
 .home-receipts__quote {
@@ -1606,15 +1562,21 @@
 }
 
 .home-receipts__name {
-  margin-top: 0.55rem;
+  margin-top: 0.45rem;
   text-align: center;
-  color: rgba(10, 10, 10, 0.55);
+  color: rgba(20, 17, 14, 0.58);
 }
 
 .home-receipts__total {
-  margin-top: 0.15rem;
+  margin-top: 0.1rem;
   text-align: center;
   font-weight: 700;
+}
+
+@media (max-width: 420px) {
+  .home-receipts__slip {
+    width: min(100%, 18.75rem);
+  }
 }
 
 /* —— Close —— */
