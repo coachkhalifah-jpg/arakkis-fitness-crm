@@ -52,7 +52,7 @@ export const home = {
     sectionLabel: "03 / For organizations",
     headline: "Bring boxing to the places you already serve.",
     paragraphs: [
-      "I partner with community organizations that want more than a one-off workout. If you already gather people — through a school, nonprofit, faith community, or local program — boxing can give that room structure, purpose, and a reason to keep showing up.",
+      "Whether you bring people together through a nonprofit, faith community, or local program, boxing offers another way to connect, grow and give people a reason to keep showing up.",
       "I help build community boxing clubs with clear coaching, progressive training, and a culture people can trust. If you're exploring a program for your organization, let's talk about what would actually work where you are.",
     ],
     ctaLabel: "Start a conversation",
