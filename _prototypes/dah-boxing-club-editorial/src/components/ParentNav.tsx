@@ -202,7 +202,7 @@ export function ParentNav({ overHero = false }: Props) {
   return (
     <>
       <header
-        className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${
+        className={`parent-nav-bar fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${
           solid
             ? "border-b border-line bg-cream/95 backdrop-blur-sm"
             : "border-b border-transparent bg-transparent"
@@ -304,7 +304,10 @@ export function ParentNav({ overHero = false }: Props) {
                   </p>
                   <ul>
                     {group.links.map((link, index) => (
-                      <li key={`${group.id}-${link.href}-${link.n}`} className="relative overflow-hidden">
+                      <li
+                        key={`${group.id}-${link.href}-${link.n}`}
+                        className="relative overflow-hidden"
+                      >
                         <span
                           className="menu-rule absolute inset-x-0 top-0 h-px origin-left bg-ink/15"
                           aria-hidden
@@ -322,7 +325,6 @@ export function ParentNav({ overHero = false }: Props) {
                             onClick={(e) => {
                               e.preventDefault();
                               closeMenu();
-                              // Let close animation start, then route.
                               window.setTimeout(() => go(link.href), reduceDelay());
                             }}
                           >
@@ -341,7 +343,11 @@ export function ParentNav({ overHero = false }: Props) {
 
             <div className="overflow-hidden border-t border-ink/10 pt-4">
               <div ref={footerRef}>
-                <p className="mt-1 flex justify-center gap-4 text-center text-xs text-ink/45">
+                <p className="text-sm font-medium text-ink">
+                  <span className="mr-2 inline-block h-2 w-2 rounded-full bg-ink align-middle" />
+                  Coach Khalifah
+                </p>
+                <p className="mt-3 flex justify-center gap-4 text-center text-xs text-ink/45">
                   <a
                     href={home.footer.contactHref}
                     onClick={(e) => {

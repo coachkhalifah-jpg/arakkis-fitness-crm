@@ -751,6 +751,22 @@
   outline-color: var(--home-bone);
 }
 
+/*
+ * Parent menu chrome must match DAH Nav type (Switzer), not Archivo Narrow.
+ * Scoped so page editorial fonts stay unchanged.
+ */
+.home-site .parent-nav-bar,
+.home-site .menu-panel {
+  font-family: "Switzer", system-ui, sans-serif;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.home-site .menu-panel {
+  --font-sans: "Switzer", system-ui, sans-serif;
+}
+
 /* —— Nav —— */
 .home-nav {
   position: fixed;
