@@ -1519,9 +1519,7 @@
   color: #1a1612;
   transform: rotate(1.4deg) translate3d(0, -1.15rem, 0);
   opacity: 0;
-  filter:
-    drop-shadow(10px 22px 18px rgba(0, 0, 0, 0.32))
-    drop-shadow(0 3px 6px rgba(0, 0, 0, 0.2));
+  filter: drop-shadow(10px 22px 18px rgba(0, 0, 0, 0.32)) drop-shadow(0 3px 6px rgba(0, 0, 0, 0.2));
   will-change: transform, opacity;
 }
 

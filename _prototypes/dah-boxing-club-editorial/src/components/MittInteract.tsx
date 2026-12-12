@@ -33,12 +33,7 @@ export function MittInteract() {
     <div className="home-mitt">
       <div className="home-mitt__cue" aria-hidden>
         <span className="home-mitt__cue-label">{home.mitt.cue}</span>
-        <svg
-          className="home-mitt__dash"
-          viewBox="0 0 88 96"
-          fill="none"
-          aria-hidden
-        >
+        <svg className="home-mitt__dash" viewBox="0 0 88 96" fill="none" aria-hidden>
           <path
             d="M18 8 C28 28, 48 52, 70 82"
             stroke="currentColor"

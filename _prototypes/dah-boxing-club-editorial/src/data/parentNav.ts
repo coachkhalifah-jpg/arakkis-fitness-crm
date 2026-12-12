@@ -27,12 +27,7 @@ export const parentSiteNavGroup: ParentNavGroup = {
 export const parentExploreNavGroup: ParentNavGroup = {
   id: "explore",
   title: "Explore",
-  links: [
-    { n: "04", href: "mailto:coachkhalifah@gmail.com", label: "Contact" },
-  ],
+  links: [{ n: "04", href: "mailto:coachkhalifah@gmail.com", label: "Contact" }],
 };
 
-export const parentNavGroups: ParentNavGroup[] = [
-  parentSiteNavGroup,
-  parentExploreNavGroup,
-];
+export const parentNavGroups: ParentNavGroup[] = [parentSiteNavGroup, parentExploreNavGroup];
