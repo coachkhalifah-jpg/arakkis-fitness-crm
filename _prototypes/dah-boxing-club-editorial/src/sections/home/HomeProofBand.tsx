@@ -1,7 +1,7 @@
 import { ProofClip } from "../../components/ProofClip";
 import { home } from "../../data/home";
 
-/** Daylight proof band — outdoor clips after The coach. */
+/** Daylight proof band — sits after The coach (bone → outdoor clip). */
 export function HomeProofBand() {
   return (
     <section
@@ -9,11 +9,11 @@ export function HomeProofBand() {
       className="home-proof-band home-proof-band--day"
       aria-label={home.proof.daylight.label}
     >
-      <div className="home-proof-band__row">
-        {home.proof.daylight.clips.map((clip) => (
-          <ProofClip key={clip.src} src={clip.src} label={clip.label} tone="day" />
-        ))}
-      </div>
+      <ProofClip
+        src={home.proof.daylight.src}
+        label={home.proof.daylight.label}
+        tone="day"
+      />
     </section>
   );
 }

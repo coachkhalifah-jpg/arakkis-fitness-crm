@@ -39,29 +39,12 @@ export const home = {
   proof: {
     daylight: {
       id: "home-proof-day",
-      label: "Daylight training",
-      clips: [
-        {
-          src: "/media/proof-coach-shadow.mp4",
-          label: "Coach shadowboxing outdoors",
-        },
-        {
-          src: "/media/proof-ricardo.mp4",
-          label: "Coach holding pads during outdoor mitt work",
-        },
-      ],
+      src: "/media/proof-ricardo.mp4",
+      label: "Coach holding pads during outdoor mitt work",
     },
     approach: {
-      clips: [
-        {
-          src: "/media/proof-laura.mp4",
-          label: "Coach leading indoor mitt work with clear instruction",
-        },
-        {
-          src: "/media/proof-yusuf.mp4",
-          label: "Coach holding pads during indoor mitt work",
-        },
-      ],
+      src: "/media/proof-laura.mp4",
+      label: "Coach leading indoor mitt work with clear instruction",
     },
   },
   community: {

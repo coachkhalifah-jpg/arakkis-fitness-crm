@@ -11,7 +11,7 @@ import { HomeProofBand } from "../sections/home/HomeProofBand";
 
 /**
  * Coach Khalifah parent homepage — lands on The coach.
- * Proof clips: outdoor day pair after intro; indoor pair inside The approach.
+ * Proof clips: daylight after intro; night clip inside The approach.
  * Community section speaks to organizations.
  */
 export function HomePage() {
