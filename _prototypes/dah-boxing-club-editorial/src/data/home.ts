@@ -79,6 +79,27 @@ export const home = {
     ctaLabel: "Start a conversation",
     ctaHref: "mailto:coachkhalifah@gmail.com?subject=Community%20boxing%20program",
   },
+  /** Prototype receipt band — draft quotes for layout exploration only. */
+  receipts: {
+    id: "home-receipts",
+    brand: "Coach Khalifah",
+    heading: "Testimonials:",
+    reviews: [
+      {
+        quote: "I thought I was in shape. The first round disagreed.",
+        name: "Max",
+      },
+      {
+        quote: "It's too hard and the rounds are too short.",
+        name: "Yusuf",
+      },
+      {
+        quote: "The footwork actually slaps.",
+        name: "Hamza",
+      },
+    ],
+    total: "Total: showed up",
+  },
   close: {
     id: "home-close",
     sectionLabel: "04 / Next",

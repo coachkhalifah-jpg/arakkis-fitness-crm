@@ -1470,6 +1470,153 @@
   }
 }
 
+/* —— Receipt testimonials (near footer) —— */
+.home-receipts {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: var(--home-field);
+  padding: clamp(4rem, 12vw, 7rem) var(--spacing-gutter);
+}
+
+.home-receipts__slip {
+  position: relative;
+  width: min(100%, 22rem);
+  padding: 1.65rem 1.35rem 1.85rem;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.55), transparent 18%),
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(10, 10, 10, 0.015) 2px,
+      rgba(10, 10, 10, 0.015) 3px
+    ),
+    #f7f4ef;
+  color: #111;
+  box-shadow:
+    0 18px 40px rgba(0, 0, 0, 0.28),
+    0 2px 0 rgba(255, 255, 255, 0.55) inset;
+  transform: rotate(0.6deg);
+  clip-path: polygon(
+    0 12px,
+    4% 0,
+    8% 12px,
+    12% 0,
+    16% 12px,
+    20% 0,
+    24% 12px,
+    28% 0,
+    32% 12px,
+    36% 0,
+    40% 12px,
+    44% 0,
+    48% 12px,
+    52% 0,
+    56% 12px,
+    60% 0,
+    64% 12px,
+    68% 0,
+    72% 12px,
+    76% 0,
+    80% 12px,
+    84% 0,
+    88% 12px,
+    92% 0,
+    96% 12px,
+    100% 0,
+    100% calc(100% - 12px),
+    96% 100%,
+    92% calc(100% - 12px),
+    88% 100%,
+    84% calc(100% - 12px),
+    80% 100%,
+    76% calc(100% - 12px),
+    72% 100%,
+    68% calc(100% - 12px),
+    64% 100%,
+    60% calc(100% - 12px),
+    56% 100%,
+    52% calc(100% - 12px),
+    48% 100%,
+    44% calc(100% - 12px),
+    40% 100%,
+    36% calc(100% - 12px),
+    32% 100%,
+    28% calc(100% - 12px),
+    24% 100%,
+    20% calc(100% - 12px),
+    16% 100%,
+    12% calc(100% - 12px),
+    8% 100%,
+    4% calc(100% - 12px),
+    0 100%
+  );
+}
+
+.home-receipts__brand {
+  margin: 0.35rem 0 0.85rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.85rem, 8vw, 2.45rem);
+  font-weight: 700;
+  line-height: 0.9;
+  letter-spacing: 0.01em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.home-receipts__heading,
+.home-receipts__quote,
+.home-receipts__name,
+.home-receipts__total,
+.home-receipts__rule {
+  margin: 0;
+  font-family: var(--font-mono), "Courier New", monospace;
+  font-size: 0.72rem;
+  font-weight: 500;
+  line-height: 1.45;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.home-receipts__heading {
+  text-align: center;
+}
+
+.home-receipts__rule {
+  margin: 0.85rem 0;
+  overflow: hidden;
+  white-space: nowrap;
+  color: rgba(10, 10, 10, 0.38);
+  letter-spacing: 0.12em;
+  user-select: none;
+}
+
+.home-receipts__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.home-receipts__quote {
+  text-align: center;
+}
+
+.home-receipts__name {
+  margin-top: 0.55rem;
+  text-align: center;
+  color: rgba(10, 10, 10, 0.55);
+}
+
+.home-receipts__total {
+  margin-top: 0.15rem;
+  text-align: center;
+  font-weight: 700;
+}
+
 /* —— Close —— */
 .home-close {
   position: relative;

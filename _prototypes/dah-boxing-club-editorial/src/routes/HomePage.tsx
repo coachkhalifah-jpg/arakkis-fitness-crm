@@ -8,11 +8,12 @@ import { HomeClose } from "../sections/home/HomeClose";
 import { HomeCommunity } from "../sections/home/HomeCommunity";
 import { HomeIntro } from "../sections/home/HomeIntro";
 import { HomeProofBand } from "../sections/home/HomeProofBand";
+import { HomeReceipts } from "../sections/home/HomeReceipts";
 
 /**
  * Coach Khalifah parent homepage — lands on The coach.
- * Proof clips: daylight after intro; night clip inside The approach.
- * Community section speaks to organizations.
+ * Proof clips: outdoor day after intro; indoor inside The approach.
+ * Community section speaks to organizations. Receipt band sits near close.
  */
 export function HomePage() {
   useLenis();
@@ -30,6 +31,7 @@ export function HomePage() {
         <HomeBelief />
         <ContinuousType />
         <HomeCommunity />
+        <HomeReceipts />
         <HomeClose />
       </main>
       <ParentFooter />
