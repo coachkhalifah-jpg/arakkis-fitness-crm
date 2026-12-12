@@ -115,8 +115,8 @@ export const home = {
     lines: ["Different communities.", "Different goals."],
     commitment: "One commitment to becoming better.",
     invite: "Find a community to train with.",
-    ctaLabel: "Visit the club",
-    ctaHref: "/clubs/dah",
+    ctaLabel: "Get in touch",
+    ctaHref: "mailto:coachkhalifah@gmail.com",
   },
   nav: {
     mark: "Coach Khalifah",
