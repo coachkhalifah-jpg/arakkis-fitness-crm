@@ -26,8 +26,7 @@ export function scrollToTarget(
     return;
   }
 
-  const el =
-    typeof target === "string" ? document.querySelector<HTMLElement>(target) : target;
+  const el = typeof target === "string" ? document.querySelector<HTMLElement>(target) : target;
   if (!el) return;
 
   const top = el.getBoundingClientRect().top + window.scrollY + offset;
