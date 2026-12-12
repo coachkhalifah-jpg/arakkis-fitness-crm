@@ -1,7 +1,7 @@
 # Lemon Bureau — full component inventory
 
 Source: Coach upload assembled into `_prototypes/lemon-bureau-reference/`.  
-Motion implementations (when needed): `_prototypes/dah-boxing-club-boutique/js/`.
+Motion implementations (when needed): `_prototypes/dah-boxing-club-editorial/` (canonical coachkhalifah.com SPA).
 
 Use the **LB-** IDs below when directing changes.
 
