@@ -1,29 +1,54 @@
 import { useEffect, useState } from "react";
 
-function currentPath(): string {
-  if (typeof window === "undefined") return "/";
-  return window.location.pathname || "/";
-}
-
-/** Minimal History API pathname subscription — no router dependency. */
+/** Lightweight pathname for SPA prototype routing (no react-router). */
 export function usePathname(): string {
-  const [pathname, setPathname] = useState(currentPath);
+  const [path, setPath] = useState(() =>
+    typeof window === "undefined" ? "/" : window.location.pathname,
+  );
 
   useEffect(() => {
-    const sync = () => setPathname(currentPath());
+    const sync = () => setPath(window.location.pathname);
     window.addEventListener("popstate", sync);
     return () => window.removeEventListener("popstate", sync);
   }, []);
 
-  return pathname;
+  return path;
 }
 
-export function navigate(to: string, replace = false): void {
-  const url = new URL(to, window.location.origin);
-  if (replace) {
-    window.history.replaceState({}, "", `${url.pathname}${url.search}${url.hash}`);
-  } else {
-    window.history.pushState({}, "", `${url.pathname}${url.search}${url.hash}`);
+function scrollToHash(hash: string) {
+  const id = decodeURIComponent(hash.replace(/^#/, ""));
+  if (!id) return;
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+export function navigate(href: string) {
+  if (href.startsWith("http") || href.startsWith("mailto:")) {
+    window.location.href = href;
+    return;
   }
+
+  const url = new URL(href, window.location.origin);
+  if (url.origin !== window.location.origin) {
+    window.location.href = href;
+    return;
+  }
+
+  const nextPath = url.pathname || "/";
+  const currentPath = window.location.pathname.replace(/\/+$/, "") || "/";
+  const targetPath = nextPath.replace(/\/+$/, "") || "/";
+  const next = `${nextPath}${url.search}${url.hash}`;
+
+  window.history.pushState({}, "", next);
   window.dispatchEvent(new PopStateEvent("popstate"));
+
+  if (url.hash) {
+    // Allow route swap to paint before scrolling to in-page anchors.
+    const delay = currentPath === targetPath ? 0 : 40;
+    window.setTimeout(() => scrollToHash(url.hash), delay);
+    return;
+  }
+
+  window.scrollTo(0, 0);
 }
