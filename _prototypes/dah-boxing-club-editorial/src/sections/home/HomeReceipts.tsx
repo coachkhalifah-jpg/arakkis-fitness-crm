@@ -74,7 +74,9 @@ export function HomeReceipts() {
                 <li key={review.ref} className="home-receipts__item">
                   <p className="home-receipts__ref">{review.ref}</p>
                   <p className="home-receipts__quote">“{review.quote}”</p>
-                  {review.name ? <p className="home-receipts__name">@{review.name}</p> : null}
+                  {"name" in review && review.name ? (
+                    <p className="home-receipts__name">@{review.name}</p>
+                  ) : null}
                   {index < home.receipts.reviews.length - 1 ? (
                     <div className="home-receipts__rule" role="presentation" />
                   ) : null}
