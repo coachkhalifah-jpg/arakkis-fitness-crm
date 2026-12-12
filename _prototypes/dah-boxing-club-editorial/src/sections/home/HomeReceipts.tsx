@@ -58,13 +58,6 @@ export function HomeReceipts() {
           aria-hidden
           draggable={false}
         />
-        <img
-          className="home-receipts__texture"
-          src="/receipt-texture.png"
-          alt=""
-          aria-hidden
-          draggable={false}
-        />
         <div className="home-receipts__ink">
           <h2 className="home-receipts__brand">{home.receipts.brand}</h2>
           <p className="home-receipts__heading">{home.receipts.heading}</p>
