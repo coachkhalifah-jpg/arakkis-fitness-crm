@@ -4,11 +4,11 @@ import { Observer } from "gsap/Observer";
 gsap.registerPlugin(Observer);
 
 const clients = [
-  { name: "Cloudform", logo: "/clients/client-logo-1.png" },
-  { name: "Opal", logo: "/clients/client-logo-2.png" },
-  { name: "Oasis", logo: "/clients/client-logo-3.png" },
-  { name: "Arc", logo: "/clients/client-logo-4.png" },
-  { name: "Mainpoint", logo: "/clients/client-logo-5.png" },
+  { name: "Cloudform", logo: "/clients/client-logo-1.svg" },
+  { name: "Opal", logo: "/clients/client-logo-2.svg" },
+  { name: "Oasis", logo: "/clients/client-logo-3.svg" },
+  { name: "Arc", logo: "/clients/client-logo-4.svg" },
+  { name: "Mainpoint", logo: "/clients/client-logo-5.svg" },
 ];
 
 const RADII = ["0.75rem", "5rem"];

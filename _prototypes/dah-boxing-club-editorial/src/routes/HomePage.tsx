@@ -1,16 +1,19 @@
 import { useEffect } from "react";
+import { ContinuousType } from "../components/ContinuousType";
+import { ParentFooter } from "../components/ParentFooter";
 import { ParentNav } from "../components/ParentNav";
-import { club } from "../data/club";
 import { useLenis } from "../lib/useLenis";
 import { HomeBelief } from "../sections/home/HomeBelief";
 import { HomeClose } from "../sections/home/HomeClose";
-import { HomeHero } from "../sections/home/HomeHero";
+import { HomeCommunity } from "../sections/home/HomeCommunity";
 import { HomeIntro } from "../sections/home/HomeIntro";
-import { HomeTogether } from "../sections/home/HomeTogether";
+import { HomeProofBand } from "../sections/home/HomeProofBand";
+import { HomeReceipts } from "../sections/home/HomeReceipts";
 
 /**
- * Coach Khalifah parent homepage — parent palette (not DAH orange),
- * LB-HOME / LB-SLIDE motion, mobile-first typography.
+ * Coach Khalifah parent homepage — lands on The coach.
+ * Proof clips: outdoor day after intro; indoor inside The approach.
+ * Community section speaks to organizations. Receipt band sits near close.
  */
 export function HomePage() {
   useLenis();
@@ -20,22 +23,18 @@ export function HomePage() {
   }, []);
 
   return (
-    <div className="home-site min-h-svh font-sans antialiased">
-      <ParentNav overHero />
+    <div className="home-site home-site--draft-v2 min-h-svh font-sans antialiased">
+      <ParentNav />
       <main>
-        <HomeHero />
         <HomeIntro />
+        <HomeProofBand />
         <HomeBelief />
-        <HomeTogether />
+        <ContinuousType />
+        <HomeCommunity />
+        <HomeReceipts />
         <HomeClose />
       </main>
-      <footer className="home-footer">
-        <span>Coach Khalifah</span>
-        <span className="home-footer__links">
-          <a href={club.contactHref}>Contact</a>
-          <a href={club.legalHref}>Legal</a>
-        </span>
-      </footer>
+      <ParentFooter />
     </div>
   );
 }

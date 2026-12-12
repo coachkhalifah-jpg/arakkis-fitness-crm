@@ -1,12 +1,19 @@
 import { CodegridSlide } from "../../components/CodegridSlide";
+import { SoftWash } from "../../components/SoftWash";
 import { home } from "../../data/home";
 import { navigate } from "../../lib/usePathname";
 
-/** Closing signature + programs CTA — parent accent (not DAH orange). */
+/**
+ * HOME-05 — Close (draft v2).
+ * Accent 12: soft particle wash on the night close surface.
+ */
 export function HomeClose() {
   return (
-    <section id="programs-cta" className="home-close" aria-label="Explore programs">
-      <div className="home-close__inner">
+    <section id={home.close.id} className="home-close home-close--draft" aria-label="Next">
+      <SoftWash />
+      <p className="home-stack__kicker home-close__kicker">{home.close.sectionLabel}</p>
+
+      <div className="home-close__stage">
         <div className="home-close__lines">
           {home.close.lines.map((line) => (
             <CodegridSlide key={line} as="p" className="home-close__display" start="top 90%">
@@ -18,7 +25,9 @@ export function HomeClose() {
         <CodegridSlide as="p" className="home-close__commitment" start="top 92%">
           {home.close.commitment}
         </CodegridSlide>
+      </div>
 
+      <div className="home-close__footer">
         <CodegridSlide as="p" className="home-close__invite" start="top 92%">
           {home.close.invite}
         </CodegridSlide>

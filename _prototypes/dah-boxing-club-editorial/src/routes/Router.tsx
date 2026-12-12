@@ -1,12 +1,13 @@
 import { usePathname } from "../lib/usePathname";
 import { ClubPage } from "./ClubPage";
+import { ClubsPage } from "./ClubsPage";
 import { HomePage } from "./HomePage";
 
 /**
  * Prototype SPA routes for parent + club:
  * / → Coach Khalifah homepage
- * /clubs/dah → frozen DAH DoR
- * /clubs → redirect to /clubs/dah until directory ships
+ * /clubs → clubs discovery
+ * /clubs/dah → published DAH DoR (unchanged in this prototype)
  */
 export function Router() {
   const pathname = usePathname().replace(/\/+$/, "") || "/";
@@ -15,7 +16,11 @@ export function Router() {
     return <HomePage />;
   }
 
-  if (pathname === "/clubs" || pathname === "/clubs/dah") {
+  if (pathname === "/clubs") {
+    return <ClubsPage />;
+  }
+
+  if (pathname === "/clubs/dah") {
     return <ClubPage />;
   }
 
