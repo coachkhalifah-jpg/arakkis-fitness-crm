@@ -221,17 +221,6 @@ export function ParentNav({ overHero = false }: Props) {
             {home.nav.mark}
           </a>
           <div className="flex shrink-0 items-center gap-4 sm:gap-5">
-            <a
-              href={home.nav.clubsHref}
-              className={`text-[0.65rem] font-semibold uppercase tracking-[0.12em] transition-colors sm:text-[0.7rem] sm:tracking-[0.14em] ${action}`}
-              onClick={(e) => {
-                e.preventDefault();
-                if (openRef.current) closeMenu();
-                go(home.nav.clubsHref);
-              }}
-            >
-              {home.nav.clubsLabel}
-            </a>
             <button
               ref={menuBtnRef}
               type="button"

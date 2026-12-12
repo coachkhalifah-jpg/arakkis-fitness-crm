@@ -39,12 +39,6 @@ export function Router() {
         >
           Open DAH Boxing Club
         </a>
-        <a
-          href="/clubs"
-          className="mt-4 text-sm font-semibold uppercase tracking-[0.12em] text-ink/60"
-        >
-          All clubs
-        </a>
         <a href="/" className="mt-4 text-sm font-semibold uppercase tracking-[0.12em] text-ink/60">
           Coach Khalifah home
         </a>

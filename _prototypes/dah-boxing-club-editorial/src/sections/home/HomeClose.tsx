@@ -12,7 +12,7 @@ export function HomeClose() {
     <section
       id={home.close.id}
       className="home-close home-close--draft"
-      aria-label="Explore our clubs"
+      aria-label="Visit the club"
     >
       <SoftWash />
       <p className="home-stack__kicker home-close__kicker">{home.close.sectionLabel}</p>

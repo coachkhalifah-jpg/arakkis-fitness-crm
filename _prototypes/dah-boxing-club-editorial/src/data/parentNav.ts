@@ -23,7 +23,6 @@ export const parentSiteNavGroup: ParentNavGroup = {
     { n: "01", href: "/#home-intro", label: "The coach" },
     { n: "02", href: "/#home-belief", label: "The approach" },
     { n: "03", href: "/#home-together", label: "Organizations" },
-    { n: "04", href: "/clubs", label: "Clubs" },
   ],
 };
 
@@ -31,13 +30,13 @@ export const parentExploreNavGroup: ParentNavGroup = {
   id: "explore",
   title: "Explore",
   links: [
-    { n: "05", href: "mailto:coachkhalifah@gmail.com", label: "Contact" },
+    { n: "04", href: "mailto:coachkhalifah@gmail.com", label: "Contact" },
     {
-      n: "06",
+      n: "05",
       href: tipDestinations.manageRegistration,
       label: "Manage registration",
     },
-    { n: "07", href: tipDestinations.legal, label: "Legal" },
+    { n: "06", href: tipDestinations.legal, label: "Legal" },
   ],
 };
 

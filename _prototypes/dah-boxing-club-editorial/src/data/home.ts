@@ -115,19 +115,16 @@ export const home = {
     lines: ["Different communities.", "Different goals."],
     commitment: "One commitment to becoming better.",
     invite: "Find a community to train with.",
-    ctaLabel: "Explore our clubs",
-    ctaHref: "/clubs",
+    ctaLabel: "Visit the club",
+    ctaHref: "/clubs/dah",
   },
   nav: {
     mark: "Coach Khalifah",
     markHref: "/",
-    clubsLabel: "Clubs",
-    clubsHref: "/clubs",
     menu: [
       { label: "The coach", href: "/#home-intro" },
       { label: "The approach", href: "/#home-belief" },
       { label: "Organizations", href: "/#home-together" },
-      { label: "Clubs", href: "/clubs" },
       { label: "Contact", href: "mailto:coachkhalifah@gmail.com" },
     ],
     utilities: [

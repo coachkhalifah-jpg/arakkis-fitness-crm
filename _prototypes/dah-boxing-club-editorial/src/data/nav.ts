@@ -47,24 +47,18 @@ export const exploreNavGroup: NavGroup = {
     },
     {
       n: "09",
-      href: club.explore.allClubsHref,
-      label: "All boxing clubs",
-      external: true,
-    },
-    {
-      n: "10",
       href: club.explore.upcomingClassesHref,
       label: "Upcoming classes",
       external: true,
     },
     {
-      n: "11",
+      n: "10",
       href: club.explore.manageRegistrationHref,
       label: "Manage registration",
       external: true,
     },
     {
-      n: "12",
+      n: "11",
       href: club.explore.contactHref,
       label: "Contact",
       external: true,
