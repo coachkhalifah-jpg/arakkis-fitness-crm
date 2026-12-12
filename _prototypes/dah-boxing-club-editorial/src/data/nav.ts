@@ -53,12 +53,6 @@ export const exploreNavGroup: NavGroup = {
     },
     {
       n: "10",
-      href: club.explore.manageRegistrationHref,
-      label: "Manage registration",
-      external: true,
-    },
-    {
-      n: "11",
       href: club.explore.contactHref,
       label: "Contact",
       external: true,

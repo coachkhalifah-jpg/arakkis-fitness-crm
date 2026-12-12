@@ -2,8 +2,6 @@
  * Parent surface nav IA — same full-screen menu pattern as DAH club Nav.
  */
 
-import { tipDestinations } from "./home";
-
 export type ParentNavLink = {
   n: string;
   href: string;
@@ -31,11 +29,6 @@ export const parentExploreNavGroup: ParentNavGroup = {
   title: "Explore",
   links: [
     { n: "04", href: "mailto:coachkhalifah@gmail.com", label: "Contact" },
-    {
-      n: "05",
-      href: tipDestinations.manageRegistration,
-      label: "Manage registration",
-    },
   ],
 };
 

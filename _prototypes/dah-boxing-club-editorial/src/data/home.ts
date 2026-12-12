@@ -127,9 +127,7 @@ export const home = {
       { label: "Organizations", href: "/#home-together" },
       { label: "Contact", href: "mailto:coachkhalifah@gmail.com" },
     ],
-    utilities: [
-      { label: "Manage registration", href: tipDestinations.manageRegistration },
-    ],
+    utilities: [],
   },
   footer: {
     mark: "Coach Khalifah",
