@@ -36,16 +36,27 @@ export const home = {
     emphasis: "You don't need to be in shape to begin.",
     closing: "That's what we're here to work on.",
   },
+  proof: {
+    daylight: {
+      id: "home-proof-day",
+      src: "/media/proof-ricardo.mp4",
+      label: "Coach holding pads during outdoor mitt work",
+    },
+    approach: {
+      src: "/media/proof-laura.mp4",
+      label: "Coach leading indoor mitt work with clear instruction",
+    },
+  },
   community: {
     id: "home-together",
-    sectionLabel: "03 / The community",
-    /** Split for typographic emphasis — approved line remains "Stronger, together." */
-    headlineLead: "Stronger,",
-    headlineResolve: "together.",
+    sectionLabel: "03 / For organizations",
+    headline: "Bring boxing to the places you already serve.",
     paragraphs: [
-      "I believe we get stronger when we train alongside other people — when effort is shared, standards are visible, and progress is something the room can feel.",
-      "That's why we train in community boxing clubs. Local communities brought together through structured coaching, shared accountability and something to work towards.",
+      "I partner with community organizations that want more than a one-off workout. If you already gather people — through a school, nonprofit, faith community, or local program — boxing can give that room structure, purpose, and a reason to keep showing up.",
+      "I help build community boxing clubs with clear coaching, progressive training, and a culture people can trust. If you're exploring a program for your organization, let's talk about what would actually work where you are.",
     ],
+    ctaLabel: "Start a conversation",
+    ctaHref: "mailto:coachkhalifah@gmail.com?subject=Community%20boxing%20program",
   },
   /** Transition band — verbs only, not a sales claim. */
   marquee: {
@@ -54,7 +65,6 @@ export const home = {
   /** Optional Approach interaction chrome (not a conversion CTA). */
   mitt: {
     cue: "Hit here.",
-    hint: "Tap the mitt to try the interaction.",
     src: "/focus-mitts.png",
     alt: "Focus mitts",
   },
@@ -86,7 +96,7 @@ export const home = {
     menu: [
       { label: "The coach", href: "/#home-intro" },
       { label: "The approach", href: "/#home-belief" },
-      { label: "The community", href: "/#home-together" },
+      { label: "Organizations", href: "/#home-together" },
       { label: "Clubs", href: "/clubs" },
       { label: "Contact", href: "mailto:coachkhalifah@gmail.com" },
     ],

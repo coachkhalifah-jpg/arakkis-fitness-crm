@@ -1,10 +1,11 @@
 import { CodegridSlide } from "../../components/CodegridSlide";
+import { SoftWash } from "../../components/SoftWash";
 import { home } from "../../data/home";
 import { navigate } from "../../lib/usePathname";
 
 /**
  * HOME-05 — Close (draft v2).
- * LB sticky-header energy: oversized stacked lines, then invite + CTA.
+ * Accent 12: soft particle wash on the night close surface.
  */
 export function HomeClose() {
   return (
@@ -13,6 +14,7 @@ export function HomeClose() {
       className="home-close home-close--draft"
       aria-label="Explore our clubs"
     >
+      <SoftWash />
       <p className="home-stack__kicker home-close__kicker">{home.close.sectionLabel}</p>
 
       <div className="home-close__stage">

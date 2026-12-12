@@ -3,8 +3,8 @@ import gsap from "gsap";
 import { home } from "../data/home";
 
 /**
- * 04 / Object interaction — optional mitt tap.
- * Reward curiosity only; not a conversion control.
+ * Optional mitt tap — curiosity reward only.
+ * Cue uses a dashed editorial line toward the mitt (no instructional hint).
  */
 export function MittInteract() {
   const rootRef = useRef<HTMLButtonElement | null>(null);
@@ -32,20 +32,19 @@ export function MittInteract() {
   return (
     <div className="home-mitt">
       <div className="home-mitt__cue" aria-hidden>
-        <span>{home.mitt.cue}</span>
-        <svg className="home-mitt__arrow" viewBox="0 0 72 48" fill="none" aria-hidden>
+        <span className="home-mitt__cue-label">{home.mitt.cue}</span>
+        <svg
+          className="home-mitt__dash"
+          viewBox="0 0 88 96"
+          fill="none"
+          aria-hidden
+        >
           <path
-            d="M8 8c18 4 34 14 52 28"
+            d="M18 8 C28 28, 48 52, 70 82"
             stroke="currentColor"
-            strokeWidth="2"
+            strokeWidth="1.5"
+            strokeDasharray="3.5 5.5"
             strokeLinecap="round"
-          />
-          <path
-            d="M48 28l12 8-10 6"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
           />
         </svg>
       </div>
@@ -54,15 +53,14 @@ export function MittInteract() {
         ref={rootRef}
         type="button"
         className="home-mitt__pad"
-        aria-label="Tap the focus mitt"
+        aria-label="Hit the focus mitt"
         onClick={() => setHits((n) => n + 1)}
       >
         <img ref={imgRef} src={home.mitt.src} alt={home.mitt.alt} draggable={false} />
       </button>
 
-      <p className="home-mitt__hint">{home.mitt.hint}</p>
       <span className="sr-only" aria-live="polite">
-        {hits > 0 ? `Mitt tapped ${hits} ${hits === 1 ? "time" : "times"}` : ""}
+        {hits > 0 ? `Mitt hit ${hits} ${hits === 1 ? "time" : "times"}` : ""}
       </span>
     </div>
   );

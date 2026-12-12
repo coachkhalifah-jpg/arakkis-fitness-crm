@@ -1,8 +1,9 @@
 import { CodegridSlide } from "../../components/CodegridSlide";
 import { MittInteract } from "../../components/MittInteract";
+import { ProofClip } from "../../components/ProofClip";
 import { home } from "../../data/home";
 
-/** HOME-03 — The approach + optional mitt interaction. */
+/** HOME-03 — The approach + night proof clip + mitt. */
 export function HomeBelief() {
   return (
     <section id={home.belief.id} className="home-panel home-panel--night" aria-label="The approach">
@@ -35,7 +36,15 @@ export function HomeBelief() {
           </div>
         </div>
 
-        <MittInteract />
+        <div className="home-belief__aside">
+          <ProofClip
+            src={home.proof.approach.src}
+            label={home.proof.approach.label}
+            tone="night"
+            className="home-belief__clip"
+          />
+          <MittInteract />
+        </div>
       </div>
     </section>
   );
