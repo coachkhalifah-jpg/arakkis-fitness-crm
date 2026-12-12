@@ -14,6 +14,7 @@ export function ContinuousType({ className = "" }: Props) {
 
   return (
     <div
+      id="home-marquee"
       className={`home-marquee${className ? ` ${className}` : ""}`}
       role="presentation"
       aria-hidden="true"

@@ -2299,6 +2299,8 @@
 
 /* —— Continuous type —— */
 .home-marquee {
+  /* Clear fixed parent nav when mitt scrolls here */
+  scroll-margin-top: 3.5rem;
   overflow: hidden;
   background: var(--home-night);
   color: var(--home-bone);
