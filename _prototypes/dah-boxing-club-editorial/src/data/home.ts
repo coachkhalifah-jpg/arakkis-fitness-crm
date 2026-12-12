@@ -128,7 +128,6 @@ export const home = {
       { label: "Contact", href: "mailto:coachkhalifah@gmail.com" },
     ],
     utilities: [
-      { label: "Legal", href: tipDestinations.legal },
       { label: "Manage registration", href: tipDestinations.manageRegistration },
     ],
   },

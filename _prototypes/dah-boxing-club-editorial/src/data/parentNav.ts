@@ -36,7 +36,6 @@ export const parentExploreNavGroup: ParentNavGroup = {
       href: tipDestinations.manageRegistration,
       label: "Manage registration",
     },
-    { n: "06", href: tipDestinations.legal, label: "Legal" },
   ],
 };
 

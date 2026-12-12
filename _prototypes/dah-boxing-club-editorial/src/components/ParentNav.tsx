@@ -347,13 +347,6 @@ export function ParentNav({ overHero = false }: Props) {
                   >
                     {home.footer.contactLabel}
                   </a>
-                  <a
-                    href={home.footer.legalHref}
-                    rel="noopener noreferrer"
-                    onClick={() => closeMenu()}
-                  >
-                    {home.footer.legalLabel}
-                  </a>
                 </p>
                 <p className="mt-3 text-center text-xs text-ink/45">© {home.nav.mark}</p>
               </div>
