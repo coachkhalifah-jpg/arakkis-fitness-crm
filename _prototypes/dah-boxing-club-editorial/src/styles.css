@@ -1502,81 +1502,133 @@
   }
 }
 
-/* —— Receipt testimonials (near footer) —— */
+/* —— Receipt testimonials (thermal slip refinement) —— */
 .home-receipts {
   display: flex;
   justify-content: center;
   align-items: center;
   background: var(--home-field);
-  padding: clamp(4.5rem, 13vw, 7.5rem) var(--spacing-gutter);
-  overflow: clip;
+  padding: clamp(3.75rem, 11vw, 6.5rem) var(--spacing-gutter);
+  overflow-x: clip;
 }
 
 .home-receipts__slip {
   position: relative;
-  width: min(100%, 21.5rem);
-  aspect-ratio: 540 / 840;
-  color: #14110e;
-  transform: rotate(1.1deg);
-  filter: drop-shadow(0 22px 28px rgba(0, 0, 0, 0.38)) drop-shadow(0 4px 8px rgba(0, 0, 0, 0.18));
+  width: min(100%, 17.25rem);
+  max-width: 100%;
+  color: #1a1612;
+  transform: rotate(1.4deg) translate3d(0, -1.15rem, 0);
+  opacity: 0;
+  filter:
+    drop-shadow(10px 22px 18px rgba(0, 0, 0, 0.32))
+    drop-shadow(0 3px 6px rgba(0, 0, 0, 0.2));
+  will-change: transform, opacity;
 }
 
-.home-receipts__paper {
-  position: absolute;
-  inset: 0;
+.home-receipts__slip.is-printing,
+.home-receipts__slip.is-settled {
+  opacity: 1;
+  transform: rotate(1.4deg) translate3d(0, 0, 0);
+  transition:
+    transform 0.72s cubic-bezier(0.19, 1, 0.22, 1),
+    opacity 0.45s ease;
+}
+
+.home-receipts__shell {
+  position: relative;
+  overflow: hidden;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(30, 22, 16, 0.07),
+      transparent 12%,
+      transparent 88%,
+      rgba(30, 22, 16, 0.06)
+    ),
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.34),
+      transparent 11%,
+      transparent 90%,
+      rgba(40, 30, 20, 0.05)
+    ),
+    url("/receipt-thermal.jpg") center / cover,
+    #f6f2e9;
+  border-radius: 1px;
+}
+
+.home-receipts__edge {
   display: block;
   width: 100%;
-  height: 100%;
+  height: 0.7rem;
   pointer-events: none;
   user-select: none;
+}
+
+.home-receipts__edge--bottom {
+  transform: scaleY(-1);
 }
 
 .home-receipts__ink {
   position: relative;
   z-index: 1;
-  display: flex;
-  height: 100%;
-  flex-direction: column;
-  justify-content: flex-start;
-  padding: 11% 14% 12%;
+  padding: 0.45rem 0.9rem 0.75rem;
+  font-family: "IBM Plex Mono", "Courier New", Courier, monospace;
 }
 
 .home-receipts__brand {
-  margin: 0 0 0.7rem;
+  margin: 0.1rem 0 0.3rem;
   font-family: var(--font-display);
-  font-size: clamp(1.7rem, 7.2vw, 2.25rem);
+  font-size: clamp(1.45rem, 7vw, 1.85rem);
   font-weight: 700;
-  line-height: 0.88;
+  line-height: 0.9;
   letter-spacing: -0.01em;
   text-align: center;
   text-transform: uppercase;
+  color: #14110e;
 }
 
+.home-receipts__meta,
 .home-receipts__heading,
+.home-receipts__ref,
 .home-receipts__quote,
 .home-receipts__name,
 .home-receipts__total,
-.home-receipts__rule {
+.home-receipts__barcode-caption {
   margin: 0;
-  font-family: "Courier New", Courier, var(--font-mono), monospace;
-  font-size: clamp(0.62rem, 2.4vw, 0.72rem);
-  font-weight: 500;
-  line-height: 1.4;
-  letter-spacing: 0.02em;
+  font-family: inherit;
   text-transform: uppercase;
 }
 
-.home-receipts__heading {
+.home-receipts__meta {
   text-align: center;
+  font-size: 0.58rem;
+  line-height: 1.35;
+  letter-spacing: 0.04em;
+  color: rgba(26, 22, 18, 0.48);
+}
+
+.home-receipts__meta--proposed {
+  /* Visual cue in prototype that this copy is proposed */
+  box-shadow: inset 0 0 0 1px rgba(255, 120, 60, 0.35);
+  background: rgba(255, 120, 60, 0.05);
+  padding: 0.28rem 0.35rem;
+}
+
+.home-receipts__heading {
+  margin-top: 0.5rem;
+  text-align: center;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #1a1612;
 }
 
 .home-receipts__rule {
-  margin: 0.7rem 0;
-  overflow: hidden;
-  white-space: nowrap;
-  color: rgba(20, 17, 14, 0.42);
-  letter-spacing: 0.08em;
-  user-select: none;
+  margin: 0.42rem 0;
+  border: 0;
+  height: 0;
+  border-top: 1px dashed rgba(26, 22, 18, 0.28);
 }
 
 .home-receipts__list {
@@ -1584,30 +1636,79 @@
   margin: 0;
   padding: 0;
   display: flex;
-  flex: 1;
   flex-direction: column;
-  justify-content: space-evenly;
+  gap: 0.15rem;
+}
+
+.home-receipts__ref {
+  margin-bottom: 0.18rem;
+  text-align: center;
+  font-size: 0.55rem;
+  letter-spacing: 0.1em;
+  color: rgba(26, 22, 18, 0.45);
 }
 
 .home-receipts__quote {
   text-align: center;
+  font-size: 0.68rem;
+  font-weight: 500;
+  line-height: 1.32;
+  letter-spacing: 0.01em;
+  color: #1a1612;
 }
 
 .home-receipts__name {
-  margin-top: 0.45rem;
+  margin-top: 0.26rem;
   text-align: center;
-  color: rgba(20, 17, 14, 0.58);
+  font-size: 0.58rem;
+  letter-spacing: 0.06em;
+  color: rgba(26, 22, 18, 0.58);
 }
 
 .home-receipts__total {
-  margin-top: 0.1rem;
   text-align: center;
+  font-size: 0.7rem;
   font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #14110e;
 }
 
-@media (max-width: 420px) {
+.home-receipts__barcode {
+  display: block;
+  width: 78%;
+  max-width: 11.5rem;
+  height: auto;
+  margin: 0.5rem auto 0.18rem;
+  pointer-events: none;
+  user-select: none;
+}
+
+.home-receipts__barcode-caption {
+  text-align: center;
+  font-size: 0.5rem;
+  letter-spacing: 0.14em;
+  color: rgba(26, 22, 18, 0.45);
+}
+
+@media (min-width: 900px) {
   .home-receipts__slip {
-    width: min(100%, 18.75rem);
+    width: min(100%, 18.5rem);
+    transform: rotate(1.15deg) translate3d(0, -1.15rem, 0);
+  }
+
+  .home-receipts__slip.is-printing,
+  .home-receipts__slip.is-settled {
+    transform: rotate(1.15deg) translate3d(0, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-receipts__slip,
+  .home-receipts__slip.is-printing,
+  .home-receipts__slip.is-settled {
+    opacity: 1;
+    transform: rotate(1.15deg);
+    transition: none;
   }
 }
 

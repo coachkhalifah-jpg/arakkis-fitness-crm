@@ -86,19 +86,28 @@ export const home = {
     heading: "Testimonials:",
     reviews: [
       {
+        ref: "#01",
         quote: "I thought I was in shape. The first round disagreed.",
         name: "Max",
       },
       {
+        ref: "#02",
         quote: "It's too hard and the rounds are too short.",
         name: "Yusuf",
       },
       {
+        ref: "#03",
         quote: "The footwork actually slaps.",
         name: "Hamza",
       },
     ],
     total: "Total: showed up",
+    /**
+     * Proposed metadata — needs Coach approval before treating as final copy.
+     * Kept in data so it can be removed in one place.
+     */
+    proposedMeta: ["Session slip", "Reg — local"],
+    proposedBarcodeCaption: "CK-TRAIN-0003",
   },
   close: {
     id: "home-close",

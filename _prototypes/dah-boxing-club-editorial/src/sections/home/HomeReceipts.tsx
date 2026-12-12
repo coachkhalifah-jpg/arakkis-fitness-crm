@@ -1,12 +1,9 @@
 import { useEffect, useRef } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { home } from "../../data/home";
 
-gsap.registerPlugin(ScrollTrigger);
-
 /**
- * Near-footer receipt testimonials — thermal-slip treatment.
+ * Near-footer receipt testimonials — thermal slip refinement.
+ * HTML text stays selectable; edges/barcode are lightweight SVG.
  */
 export function HomeReceipts() {
   const sectionRef = useRef<HTMLElement | null>(null);
@@ -18,29 +15,26 @@ export function HomeReceipts() {
     if (!section || !slip) return;
 
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduce) return;
+    if (reduce) {
+      slip.classList.add("is-settled");
+      return;
+    }
 
-    const tween = gsap.fromTo(
-      slip,
-      { y: 56, rotate: -2.2, opacity: 0.2 },
-      {
-        y: 0,
-        rotate: 1.1,
-        opacity: 1,
-        ease: "none",
-        scrollTrigger: {
-          trigger: section,
-          start: "top 88%",
-          end: "top 38%",
-          scrub: true,
-        },
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry?.isIntersecting) return;
+        slip.classList.add("is-printing");
+        window.setTimeout(() => {
+          slip.classList.add("is-settled");
+          slip.classList.remove("is-printing");
+        }, 780);
+        io.disconnect();
       },
+      { threshold: 0.28 },
     );
 
-    return () => {
-      tween.scrollTrigger?.kill();
-      tween.kill();
-    };
+    io.observe(section);
+    return () => io.disconnect();
   }, []);
 
   return (
@@ -51,38 +45,65 @@ export function HomeReceipts() {
       aria-label="Testimonials"
     >
       <article ref={slipRef} className="home-receipts__slip">
-        <img
-          className="home-receipts__paper"
-          src="/receipt-paper.png"
-          alt=""
-          aria-hidden
-          draggable={false}
-        />
-        <div className="home-receipts__ink">
-          <h2 className="home-receipts__brand">{home.receipts.brand}</h2>
-          <p className="home-receipts__heading">{home.receipts.heading}</p>
-          <div className="home-receipts__rule" aria-hidden>
-            - - - - - - - - - - - - - - - - - -
+        <div className="home-receipts__shell">
+          <img
+            className="home-receipts__edge home-receipts__edge--top"
+            src="/receipt-edge-top.svg"
+            alt=""
+            aria-hidden
+            draggable={false}
+          />
+
+          <div className="home-receipts__ink">
+            <h2 className="home-receipts__brand">{home.receipts.brand}</h2>
+
+            <p className="home-receipts__meta home-receipts__meta--proposed">
+              {home.receipts.proposedMeta.map((line) => (
+                <span key={line}>
+                  {line}
+                  <br />
+                </span>
+              ))}
+            </p>
+
+            <p className="home-receipts__heading">{home.receipts.heading}</p>
+            <div className="home-receipts__rule" role="presentation" />
+
+            <ul className="home-receipts__list">
+              {home.receipts.reviews.map((review, index) => (
+                <li key={review.name} className="home-receipts__item">
+                  <p className="home-receipts__ref">{review.ref}</p>
+                  <p className="home-receipts__quote">“{review.quote}”</p>
+                  <p className="home-receipts__name">@{review.name}</p>
+                  {index < home.receipts.reviews.length - 1 ? (
+                    <div className="home-receipts__rule" role="presentation" />
+                  ) : null}
+                </li>
+              ))}
+            </ul>
+
+            <div className="home-receipts__rule" role="presentation" />
+            <p className="home-receipts__total">{home.receipts.total}</p>
+
+            <img
+              className="home-receipts__barcode"
+              src="/receipt-barcode.svg"
+              alt=""
+              aria-hidden
+              draggable={false}
+            />
+            <p className="home-receipts__barcode-caption home-receipts__meta--proposed">
+              {home.receipts.proposedBarcodeCaption}
+            </p>
           </div>
 
-          <ul className="home-receipts__list">
-            {home.receipts.reviews.map((review, index) => (
-              <li key={review.name} className="home-receipts__item">
-                <p className="home-receipts__quote">“{review.quote}”</p>
-                <p className="home-receipts__name">@{review.name}</p>
-                {index < home.receipts.reviews.length - 1 ? (
-                  <div className="home-receipts__rule" aria-hidden>
-                    - - - - - - - - - - - - - - - - - -
-                  </div>
-                ) : null}
-              </li>
-            ))}
-          </ul>
-
-          <div className="home-receipts__rule" aria-hidden>
-            - - - - - - - - - - - - - - - - - -
-          </div>
-          <p className="home-receipts__total">{home.receipts.total}</p>
+          <img
+            className="home-receipts__edge home-receipts__edge--bottom"
+            src="/receipt-edge-top.svg"
+            alt=""
+            aria-hidden
+            draggable={false}
+          />
         </div>
       </article>
     </section>
