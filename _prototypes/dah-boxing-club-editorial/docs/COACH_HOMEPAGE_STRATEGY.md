@@ -9,7 +9,7 @@
 - `coachkhalifah.com` — parent marketing SPA (this homepage)
 - `coachkhalifah.com/clubs/dah` — frozen DAH club page
 - Future `/clubs/<slug>` — same SPA + content packs
-- `arakkis.com` — registration / participant ops (absolute CTAs only)
+- `arakkis.coachkhalifah.com` — registration / participant ops (absolute CTAs only)
 
 ---
 
@@ -61,7 +61,7 @@ The parent homepage is not a second “club landing.” It is the **network fron
 | Primary (participant) | Reach a club page | “Explore clubs” → `/clubs` or `/clubs/dah` |
 | Primary (org) | Start partnership conversation | “Partner with us” → mailto / contact form (approved channel only) |
 | Secondary | Coach credibility depth | Scroll / “About the coach” |
-| Secondary | Tip ops | “Manage registration” → absolute `arakkis.com` URL |
+| Secondary | Tip ops | “Manage registration” → absolute `arakkis.coachkhalifah.com` URL |
 | Deferred | Multi-club comparison, events calendar, blog | Post-January |
 
 ### Trust requirements (must earn without fabricating)
@@ -117,7 +117,7 @@ Land /  →  Scan credibility (coach + community model)
 
 ```
 Land / or bookmark  →  Nav: Clubs / Manage registration
-      →  Club page or arakkis.com/manage-bookings
+      →  Club page or arakkis.coachkhalifah.com/manage-bookings
 ```
 
 **Minimum chrome:** Clubs + Contact + Manage registration. No account wall on marketing.

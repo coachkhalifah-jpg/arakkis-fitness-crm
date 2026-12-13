@@ -2,7 +2,7 @@
 
 **Audience:** AI agents, developers, Sheets register operators  
 **Design-of-record:** [`DESIGN_SYSTEM.md`](./DESIGN_SYSTEM.md)  
-**Domains:** Marketing = `coachkhalifah.com`; booking tip = `arakkis.com` (absolute CTAs only).  
+**Domains:** Marketing = `coachkhalifah.com`; booking tip = `arakkis.coachkhalifah.com` (absolute CTAs only).  
 **Stack:** Keep Vite + React + Tailwind + GSAP + Lenis. **No** Next.js migration, **no** CMS for launch.  
 **Pareto:** One marketing SPA → content pack + `/clubs/<slug>` route. Do not redesign DAH.
 
@@ -21,7 +21,7 @@ Future boxing clubs belong on the **same** marketing website:
 | 1 | Keep one Vite marketing app (`_prototypes/dah-boxing-club-editorial` → production SPA). |
 | 2 | Add a content pack: `src/data/*` (or Sheets → codegen) + `public/` assets for the slug. |
 | 3 | Expose the page at `/clubs/<slug>` (DAH ships at `/clubs/dah`). Soft-launch SPA router is on the deployment branch / PR #100. |
-| 4 | Wire tip CTAs with absolute `arakkis.com` URLs; gate hard registration until legal + live slug. |
+| 4 | Wire tip CTAs with absolute `arakkis.coachkhalifah.com` URLs; gate hard registration until legal + live slug. |
 | 5 | Update the Google Sheets Website Content & Publishing Register to match the freeze. |
 
 **Do not** create a separate production application per club.  

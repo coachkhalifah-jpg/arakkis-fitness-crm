@@ -2,7 +2,7 @@
 
 Vite + React + Tailwind + GSAP + Lenis marketing site for **coachkhalifah.com**. This is the reviewed, canonical prototype; earlier athletic/boutique DAH drafts were retired.
 
-- **Does not** change Arakkis tip `src/` (`arakkis.com`).  
+- **Does not** change Arakkis tip `src/` (`arakkis.coachkhalifah.com`).  
 - **Does not** migrate into Next.js.  
 - Routes: **`/`** (Coach Khalifah homepage) · **`/clubs`** (clubs discovery) · **`/clubs/dah`** (DAH club DoR, soft-launch gated CTAs).  
 - Content ops: Google Sheets Website Content & Publishing Register + `src/data/*` freeze.

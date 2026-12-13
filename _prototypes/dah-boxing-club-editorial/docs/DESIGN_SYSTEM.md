@@ -2,7 +2,7 @@
 
 **Status:** Frozen design-of-record. Quiet/Intimate Challenge **approved**.  
 **Source app:** `_prototypes/dah-boxing-club-editorial`  
-**Marketing site:** `coachkhalifah.com` (separate from Arakkis tip at `arakkis.com`)  
+**Marketing site:** `coachkhalifah.com` (separate from Arakkis tip at `arakkis.coachkhalifah.com`)  
 **Production route:** `/clubs/dah`  
 **Stack (preserve):** Vite + React + Tailwind + GSAP + Lenis — **do not** migrate into Arakkis or Next.js.  
 **Content ops:** External Google Sheets Website Content & Publishing Register (no CMS required for launch).  
@@ -232,7 +232,7 @@ From post-publish UAT on tip `6d0b7e0` / soft-launch validation:
 ## 9. What not to do
 
 - Do not restyle DAH without a brief.
-- Do not migrate this app into Arakkis (`arakkis.com`) or Next.js.
+- Do not migrate this app into Arakkis (`arakkis.coachkhalifah.com`) or Next.js.
 - Do not add a CMS or unnecessary architecture for launch.
 - Do not invent testimonials, credentials, register slugs, or live tip URLs.
 - Do not ship PrototypeChrome or placeholder emails (`example.com`).

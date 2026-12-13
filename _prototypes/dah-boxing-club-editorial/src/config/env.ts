@@ -7,10 +7,10 @@ function stripTrailingSlash(origin: string): string {
   return origin.replace(/\/+$/, "");
 }
 
-/** Tip booking origin. Prod expected: https://arakkis.com */
+/** Tip booking origin. Prod expected: https://arakkis.coachkhalifah.com */
 export function arakkisOrigin(): string {
   const raw = String(import.meta.env.VITE_ARAKKIS_ORIGIN ?? "").trim();
-  return stripTrailingSlash(raw || "https://arakkis.com");
+  return stripTrailingSlash(raw || "https://arakkis.coachkhalifah.com");
 }
 
 /**

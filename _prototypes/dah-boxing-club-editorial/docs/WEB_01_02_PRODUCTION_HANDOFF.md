@@ -45,7 +45,7 @@ npm run dev     # http://127.0.0.1:5176
 2. **Clubs discovery** route is live; parent menus intentionally omit a multi-club “Clubs” item (single published club). Discovery remains at `/clubs` and from listing cards.
 3. **Receipt testimonials** include draft quotes and proposed metadata marked in UI/data — Product may clear proposed meta before public launch.
 4. Humane webfonts load from `/fonts/humane/*`; ensure CDN/host serves `public/`.
-5. This handoff does **not** change Arakkis tip Next.js (`arakkis.com`) or DNS cutover.
+5. This handoff does **not** change Arakkis tip Next.js (`arakkis.coachkhalifah.com`) or tip DNS.
 
 ## Changed surfaces (summary)
 
