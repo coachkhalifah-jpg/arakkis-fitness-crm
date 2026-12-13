@@ -1,0 +1,183 @@
+/* Local-only desktop intro lab. Production HomeIntro styles are untouched. */
+
+.intro-lab {
+  min-height: 100svh;
+  background: var(--home-bone, #f4f1ec);
+  color: var(--home-night, #0a0a0a);
+}
+
+.intro-lab__chrome {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  border-bottom: 1px solid rgba(10, 10, 10, 0.12);
+  background: rgba(244, 241, 236, 0.94);
+  backdrop-filter: blur(8px);
+}
+
+.intro-lab__chrome-inner {
+  max-width: 72rem;
+  margin-inline: auto;
+  padding: 0.85rem var(--spacing-gutter, 1.25rem) 1rem;
+}
+
+.intro-lab__eyebrow {
+  margin: 0 0 0.55rem;
+  font-family: var(--font-narrow);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(10, 10, 10, 0.5);
+}
+
+.intro-lab__tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.intro-lab__tab {
+  min-height: 2.15rem;
+  padding: 0 0.85rem;
+  border: 1px solid rgba(10, 10, 10, 0.18);
+  background: transparent;
+  color: var(--home-night, #0a0a0a);
+  font-family: var(--font-narrow);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.intro-lab__tab.is-active {
+  background: var(--home-night, #0a0a0a);
+  border-color: var(--home-night, #0a0a0a);
+  color: var(--home-bone, #f4f1ec);
+}
+
+.intro-lab__note,
+.intro-lab__hint {
+  margin: 0.65rem 0 0;
+  max-width: 62ch;
+  font-family: var(--font-narrow);
+  font-size: 0.78rem;
+  line-height: 1.4;
+  letter-spacing: 0.02em;
+  color: rgba(10, 10, 10, 0.62);
+}
+
+.intro-lab__hint {
+  margin-top: 0.25rem;
+  color: rgba(10, 10, 10, 0.45);
+}
+
+.intro-lab__stage {
+  /* Extra top padding so sticky chrome doesn't cover the section */
+  padding-bottom: 4rem;
+}
+
+.intro-lab__stage .home-about--landing {
+  padding-top: 2.5rem;
+}
+
+/* —— Variant A: stack both paragraphs beside the portrait (desktop) —— */
+.intro-lab-a__body {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+  width: 100%;
+}
+
+.intro-lab-a__copy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.intro-lab-a__ghost {
+  margin-top: 0.5rem;
+}
+
+@media (min-width: 900px) {
+  .intro-lab-a__body {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    gap: 3rem;
+    align-items: start;
+  }
+
+  .intro-lab-a__copy {
+    align-items: flex-start;
+    justify-content: center;
+    min-height: 100%;
+    padding-top: 0.5rem;
+    gap: 2rem;
+  }
+
+  .intro-lab-a__copy .home-about__copy {
+    text-align: left;
+    max-width: 32ch;
+  }
+
+  .intro-lab-a .home-about__media {
+    max-width: 26rem;
+    justify-self: end;
+    width: 100%;
+  }
+
+  .intro-lab-a__ghost {
+    margin-top: auto;
+    text-align: left;
+  }
+}
+
+/* —— Variant B: full-width second paragraph band (desktop) —— */
+.intro-lab-b__band {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+  width: 100%;
+}
+
+@media (min-width: 900px) {
+  .intro-lab-b__split {
+    align-items: start;
+  }
+
+  .intro-lab-b__split .home-about__media {
+    max-width: 24rem;
+  }
+
+  .intro-lab-b__band {
+    position: relative;
+    margin-top: 0.75rem;
+    padding-top: 2.25rem;
+    align-items: center;
+  }
+
+  .intro-lab-b__copy {
+    max-width: 42ch;
+    text-align: center;
+  }
+
+  .intro-lab-b__ghost {
+    position: absolute;
+    left: 0;
+    bottom: -0.35rem;
+    opacity: 0.9;
+    pointer-events: none;
+  }
+}
+
+/* Below 900px, both lab variants intentionally fall back to a simple stack
+   that mirrors the live mobile rhythm (no under-portrait squeeze). */
+@media (max-width: 899px) {
+  .intro-lab-a .home-about__media,
+  .intro-lab-b .home-about__media {
+    max-width: 22rem;
+  }
+}
