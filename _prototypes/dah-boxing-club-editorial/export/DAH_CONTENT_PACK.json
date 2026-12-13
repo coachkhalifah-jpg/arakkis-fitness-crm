@@ -1,0 +1,1107 @@
+{
+  "meta": {
+    "title": "DAH Boxing Club — Website Content Pack",
+    "clubSlug": "dah",
+    "designOfRecord": true,
+    "frozenCommit": "1b6f8c7c16fc265db75a6de5fcdced904e5dedb6",
+    "frozenAt": "2026-12-09T20:09:00Z",
+    "liveProgramCountDefault": 1,
+    "livePrimaryProgramId": "the-fight-within",
+    "sourceRoot": "_prototypes/dah-boxing-club-editorial",
+    "note": "Copy is frozen as shipped. Do not rewrite approved editorial language without Product approval. Commercial price/venue/registerHref remain provisional.",
+    "marketingDomain": "coachkhalifah.com",
+    "tipDomain": "arakkis.com",
+    "productionRoute": "/clubs/dah",
+    "stack": "Vite + React + Tailwind + GSAP + Lenis (do not migrate to Next.js / Arakkis tip)",
+    "contentOps": "Google Sheets Website Content & Publishing Register",
+    "prettierCommit": "b254ca72f12ac4852719e91b404ea3b4a75c1a9e",
+    "visualDorTipCommit": "6d0b7e0bbdc0ec0d0f06a95986fdc148359c5eff",
+    "challengeTreatment": "quiet-intimate-approved",
+    "softLaunchPr": "https://github.com/coachkhalifah-jpg/arakkis-fitness-crm/pull/100",
+    "deploymentDocs": "Deployment agent store docs (dah-soft-launch-deploy.md + infrastructure/) — do not invent hosting here",
+    "prototypeChrome": "Must be off in production"
+  },
+  "document": {
+    "title": "DAH Boxing Club",
+    "description": "Mobile-first editorial landing for DAH Boxing Club — Winter 2027.",
+    "themeColor": "#F3EDE3",
+    "lang": "en",
+    "source": "index.html"
+  },
+  "club": {
+    "slug": "dah",
+    "shortName": "DAH",
+    "formalName": "Dar Al-Hijrah",
+    "name": "DAH Boxing Club",
+    "organization": "Dar Al-Hijrah",
+    "tagline": "Community boxing & fitness",
+    "locationLabel": "Falls Church, VA",
+    "seasonLabel": "Winter 2027",
+    "accent": "orange",
+    "campaignArtSrc": "/flyer-art.jpg",
+    "campaignArtAlt": "",
+    "contactEmail": "coachkhalifah@gmail.com",
+    "contactHref": "mailto:coachkhalifah@gmail.com",
+    "legalHref": "/legal",
+    "explore": {
+      "coachProfileHref": "#coach",
+      "allClubsHref": "/clubs",
+      "upcomingClassesHref": "/events",
+      "manageRegistrationHref": "/account",
+      "contactHref": "mailto:coachkhalifah@gmail.com"
+    },
+    "purpose": {
+      "lines": ["Learn To Box.", "Move Better.", "Grow Stronger."],
+      "copy": "We work together to develop our skills, build discipline and hold each other accountable."
+    },
+    "culture": {
+      "stack": [
+        {
+          "kind": "display",
+          "text": "Everyone Starts",
+          "emphasize": true
+        },
+        {
+          "kind": "display",
+          "text": "Somewhere."
+        },
+        {
+          "kind": "copy",
+          "text": "Where you begin matters less than your willingness to learn."
+        },
+        {
+          "kind": "copy",
+          "text": "We ask three things of everyone who trains with us."
+        },
+        {
+          "kind": "display",
+          "text": "Respect."
+        },
+        {
+          "kind": "display",
+          "text": "Kindness."
+        },
+        {
+          "kind": "display",
+          "text": "Humility."
+        }
+      ]
+    },
+    "challenge": {
+      "headlineLines": ["It won't always", "be easy."],
+      "body": [
+        "Nor should it be.",
+        "But you don't have to be strong, fit or experienced to begin.",
+        "We'll meet you where you are and challenge you to go a little further each week.",
+        "Keep showing up.",
+        "Keep putting in the work.",
+        "You'll develop more than strength and endurance."
+      ],
+      "culminationLead": "You will develop"
+    },
+    "seasons": {
+      "headlineLines": ["Something to", "work towards."],
+      "body": [
+        "There's a difference between working out and training.",
+        "Training means having a purpose. A direction. Something you're working towards.",
+        "That's why we train in seasons. Each one presents a new opportunity to learn, refine our skills and discover what we're capable of."
+      ],
+      "signatureLines": ["Different seasons.", "Different challenges.", "One community."]
+    },
+    "finalCta": {
+      "lines": ["Come here.", "Get stronger.", "Together."]
+    }
+  },
+  "coach": {
+    "displayName": "Coach Khalifah",
+    "nameLines": ["Coach", "Khalifah."],
+    "role": "Boxing coach & personal trainer",
+    "tagline": "Meeting you where you are. Challenging you to go further.",
+    "biography": [
+      "Good coaching is more than telling you what to do. It's helping you understand how to do it, why it matters and how to get better at it.",
+      "With years of experience in personal training and group coaching, my approach is built around clear instruction, purposeful practice and progressive challenges.",
+      "I'll meet you where you are and challenge you to go further."
+    ],
+    "qualifications": [],
+    "methodology": "Technique first, then applied drills, then conditioning — intensity scales to the room so everyone can train hard without being left behind.",
+    "beginnerReassurance": "You do not need to arrive fit, experienced, or fearless. Showing up with intent is enough to begin.",
+    "portraitSrc": "/coach-portrait.jpg",
+    "portraitAlt": "Coach Khalifah, boxing coach and personal trainer"
+  },
+  "programs": {
+    "shipDefault": [
+      {
+        "id": "the-fight-within",
+        "indexLabel": "01",
+        "meta": "Adult boxing",
+        "name": "The Fight Within",
+        "titleLines": ["The fight", "within."],
+        "lede": "Learn boxing fundamentals, refine your technique and improve your physical conditioning over 12 weeks.",
+        "seasonLabel": "Winter 2027",
+        "seasonStart": "Jan 14, 2027",
+        "seasonEnd": "Apr 1, 2027",
+        "audience": "Adult men",
+        "experience": "All levels",
+        "location": "Falls Church, VA — venue TBD*",
+        "scheduleSummary": "Thu · 6:20–7:20 PM",
+        "scheduleFull": [
+          {
+            "label": "Regular sessions",
+            "detail": "Thursdays, 6:20–7:20 PM"
+          },
+          {
+            "label": "Season window",
+            "detail": "Jan 14 – Apr 1, 2027 (12 weeks)"
+          },
+          {
+            "label": "Ramadan adjustment",
+            "detail": "Pre-suhoor training 4:00–5:00 AM"
+          },
+          {
+            "label": "Make-up / holidays",
+            "detail": "Confirm holiday and make-up handling with your coach before enrollment"
+          }
+        ],
+        "capacityPaid": 10,
+        "commercial": {
+          "seasonWeeks": 12,
+          "totalPriceLabel": "$207",
+          "installmentAmountLabel": "$69",
+          "installmentCount": 3,
+          "installmentDates": ["January 14", "February 11", "March 11"],
+          "trialSessionCount": 2,
+          "ramadanTraining": {
+            "scheduleLabel": "4:00–5:00 AM"
+          }
+        },
+        "pricingInstallments": "3 × $69",
+        "pricingTotal": "$207",
+        "trialOffer": "Two complimentary classes",
+        "howToBegin": {
+          "title": "How to begin",
+          "body": "Experience two complimentary training sessions before committing."
+        },
+        "seasonalNote": {
+          "title": "Training through Ramadan",
+          "body": "Adjusted pre-suhoor schedule (4:00–5:00 AM)."
+        },
+        "whatYoullLearn": [
+          "Boxing fundamentals with progressive coaching",
+          "Defense, footwork, and movement",
+          "Physical conditioning and defensive awareness",
+          "Weekly accountability and discipline",
+          "Respectful community environment"
+        ],
+        "seasonIncluded": [
+          {
+            "title": "Learn",
+            "items": [
+              "12 coached training sessions",
+              "Progressive boxing curriculum",
+              "Individual coaching feedback"
+            ]
+          },
+          {
+            "title": "Practice",
+            "items": [
+              "Take-home workouts",
+              "Boxing technique videos",
+              "General nutrition education"
+            ]
+          },
+          {
+            "title": "Progress",
+            "items": ["Weekly accountability messages", "End-of-season progress summary"]
+          }
+        ],
+        "trainingMethod": [
+          {
+            "id": "prepare",
+            "title": "Prepare",
+            "summary": "Warm-up and mobility to arrive ready to train."
+          },
+          {
+            "id": "learn",
+            "title": "Learn",
+            "summary": "Guided technique and shadowboxing with progressive coaching."
+          },
+          {
+            "id": "apply",
+            "title": "Apply",
+            "summary": "Coached drills and mittwork that put skills under pressure."
+          },
+          {
+            "id": "condition",
+            "title": "Condition",
+            "summary": "Physical conditioning that builds capacity over the season."
+          }
+        ],
+        "registerHref": "/register/the-fight-within-trial",
+        "ctaLabel": "Book your free trial",
+        "pricingDisclaimer": "*Illustrative price and venue pending approval."
+      }
+    ],
+    "prototypeAlternates": [
+      {
+        "id": "open-floor-conditioning",
+        "indexLabel": "02",
+        "meta": "Conditioning",
+        "name": "Open Floor Conditioning",
+        "titleLines": ["Open floor", "conditioning."],
+        "lede": "A shorter conditioning track that can run alongside the flagship season — work capacity, footwork, and stay connected between peaks.",
+        "seasonLabel": "Winter 2027",
+        "seasonStart": "Jan 10, 2027",
+        "seasonEnd": "Mar 6, 2027",
+        "audience": "Adult men",
+        "experience": "All levels",
+        "location": "Falls Church, VA — venue TBD*",
+        "scheduleSummary": "Sat · 9:00–10:00 AM",
+        "scheduleFull": [
+          {
+            "label": "Regular sessions",
+            "detail": "Saturdays, 9:00–10:00 AM"
+          },
+          {
+            "label": "Season window",
+            "detail": "Jan 10 – Mar 6, 2027 (8 weeks)"
+          },
+          {
+            "label": "Holidays",
+            "detail": "Confirm holiday handling with your coach before enrollment"
+          }
+        ],
+        "capacityPaid": 12,
+        "commercial": {
+          "seasonWeeks": 8,
+          "totalPriceLabel": "$158",
+          "installmentAmountLabel": "$79",
+          "installmentCount": 2,
+          "installmentDates": ["January 17", "February 14"],
+          "trialSessionCount": 1
+        },
+        "pricingInstallments": "2 × $79",
+        "pricingTotal": "$158",
+        "trialOffer": "One complimentary class",
+        "howToBegin": {
+          "title": "How to begin",
+          "body": "Experience one complimentary training session before committing."
+        },
+        "whatYoullLearn": [
+          "Raise work capacity and movement quality",
+          "Conditioning, footwork, and mobility",
+          "Reinforce footwork under fatigue",
+          "Stay connected to the club between seasons"
+        ],
+        "seasonIncluded": [
+          {
+            "title": "Learn",
+            "items": [
+              "8 coached training sessions",
+              "Progressive conditioning curriculum",
+              "Individual coaching feedback"
+            ]
+          },
+          {
+            "title": "Practice",
+            "items": [
+              "Take-home workouts",
+              "Boxing technique videos",
+              "General nutrition education"
+            ]
+          },
+          {
+            "title": "Progress",
+            "items": ["Weekly accountability messages", "End-of-season progress summary"]
+          }
+        ],
+        "trainingMethod": [
+          {
+            "id": "prepare",
+            "title": "Prepare",
+            "summary": "Warm-up and mobility to arrive ready to train."
+          },
+          {
+            "id": "learn",
+            "title": "Learn",
+            "summary": "Guided technique and shadowboxing with progressive coaching."
+          },
+          {
+            "id": "apply",
+            "title": "Apply",
+            "summary": "Coached drills and mittwork that put skills under pressure."
+          },
+          {
+            "id": "condition",
+            "title": "Condition",
+            "summary": "Physical conditioning that builds capacity over the season."
+          }
+        ],
+        "registerHref": "/register/open-floor-conditioning-trial",
+        "ctaLabel": "Book your free trial",
+        "pricingDisclaimer": "*Illustrative price and venue pending approval."
+      },
+      {
+        "id": "footwork-lab",
+        "indexLabel": "03",
+        "meta": "Movement",
+        "name": "Footwork Lab",
+        "titleLines": ["Footwork", "lab."],
+        "lede": "A focused movement block for athletes who want cleaner footwork, balance, and ring awareness alongside the main season.",
+        "seasonLabel": "Winter 2027",
+        "seasonStart": "Feb 3, 2027",
+        "seasonEnd": "Mar 24, 2027",
+        "audience": "Adult men",
+        "experience": "Some boxing preferred",
+        "location": "Falls Church, VA — venue TBD*",
+        "scheduleSummary": "Wed · 7:30–8:30 PM",
+        "scheduleFull": [
+          {
+            "label": "Regular sessions",
+            "detail": "Wednesdays, 7:30–8:30 PM"
+          },
+          {
+            "label": "Season window",
+            "detail": "Feb 3 – Mar 24, 2027 (8 weeks)"
+          },
+          {
+            "label": "Holidays",
+            "detail": "Confirm holiday handling with your coach before enrollment"
+          }
+        ],
+        "capacityPaid": 8,
+        "commercial": {
+          "seasonWeeks": 8,
+          "totalPriceLabel": "$118",
+          "installmentAmountLabel": "$59",
+          "installmentCount": 2,
+          "installmentDates": ["February 10", "March 10"],
+          "trialSessionCount": 1
+        },
+        "pricingInstallments": "2 × $59",
+        "pricingTotal": "$118",
+        "trialOffer": "One complimentary class",
+        "howToBegin": {
+          "title": "How to begin",
+          "body": "Experience one complimentary training session before committing."
+        },
+        "whatYoullLearn": [
+          "Improve balance, angles, and exit footwork",
+          "Footwork, balance, and ring angles",
+          "Build ring awareness under fatigue",
+          "Carry cleaner movement into seasonal sparring prep"
+        ],
+        "seasonIncluded": [
+          {
+            "title": "Learn",
+            "items": [
+              "8 coached training sessions",
+              "Progressive footwork curriculum",
+              "Individual coaching feedback"
+            ]
+          },
+          {
+            "title": "Practice",
+            "items": [
+              "Take-home workouts",
+              "Boxing technique videos",
+              "General nutrition education"
+            ]
+          },
+          {
+            "title": "Progress",
+            "items": ["Weekly accountability messages", "End-of-season progress summary"]
+          }
+        ],
+        "trainingMethod": [
+          {
+            "id": "prepare",
+            "title": "Prepare",
+            "summary": "Warm-up and mobility to arrive ready to train."
+          },
+          {
+            "id": "learn",
+            "title": "Learn",
+            "summary": "Guided technique and shadowboxing with progressive coaching."
+          },
+          {
+            "id": "apply",
+            "title": "Apply",
+            "summary": "Coached drills and mittwork that put skills under pressure."
+          },
+          {
+            "id": "condition",
+            "title": "Condition",
+            "summary": "Physical conditioning that builds capacity over the season."
+          }
+        ],
+        "registerHref": "/register/footwork-lab-trial",
+        "ctaLabel": "Book your free trial",
+        "pricingDisclaimer": "*Illustrative price and venue pending approval."
+      }
+    ],
+    "sharedDefaults": {
+      "trainingMethodDefault": [
+        {
+          "id": "prepare",
+          "title": "Prepare",
+          "summary": "Warm-up and mobility to arrive ready to train."
+        },
+        {
+          "id": "learn",
+          "title": "Learn",
+          "summary": "Guided technique and shadowboxing with progressive coaching."
+        },
+        {
+          "id": "apply",
+          "title": "Apply",
+          "summary": "Coached drills and mittwork that put skills under pressure."
+        },
+        {
+          "id": "condition",
+          "title": "Condition",
+          "summary": "Physical conditioning that builds capacity over the season."
+        }
+      ],
+      "note": "trainingMethodDefault and seasonIncluded defaults live in programs.ts; Fight Within uses seasonIncludedDefault."
+    }
+  },
+  "faqs": {
+    "shipDefault": [
+      {
+        "id": "experience",
+        "scope": "shared",
+        "question": "Do I need boxing experience?",
+        "answer": "No. Whether you've never thrown a punch or have boxed before, you're welcome to join. Our training is structured to help you develop sound fundamentals and progressively refine your technique, regardless of your starting point."
+      },
+      {
+        "id": "fitness",
+        "scope": "shared",
+        "question": "Do I need to get in shape before joining?",
+        "answer": "No. That's part of what we're here to work on together. Your coach will help you train at an appropriate level while gradually challenging you as your conditioning and confidence develop."
+      },
+      {
+        "id": "sparring",
+        "scope": "shared",
+        "question": "Will I have to fight or spar?",
+        "answer": "No. Our training focuses on boxing technique, defensive movement and physical conditioning through non-contact exercises, structured drills and mittwork. There is no sparring."
+      },
+      {
+        "id": "trial",
+        "scope": "program",
+        "question": "Can I try a class before committing?",
+        "answer": "Absolutely. You're welcome to experience two complimentary training sessions before deciding whether to enroll in the season. Get to know your coach, experience our approach to training and meet the community. There is no obligation to join."
+      },
+      {
+        "id": "equipment",
+        "scope": "shared",
+        "question": "What equipment do I need?",
+        "answer": "Bring comfortable training clothes, water, boxing gloves, hand wraps and a jump rope. Gloves and wraps are required from your first session, including complimentary trials. Loaner jump ropes are available. If you're unsure what equipment to purchase, contact your coach for guidance."
+      },
+      {
+        "id": "late-join",
+        "scope": "shared",
+        "question": "Can I join after the season has started?",
+        "answer": "Yes, subject to availability. Your coach will help you get started, and your season price will be adjusted according to the number of training sessions remaining."
+      },
+      {
+        "id": "payment",
+        "scope": "program",
+        "question": "How does payment work?",
+        "answer": "Enrollment in The Fight Within covers the complete 12-week season at $207, payable in three installments of $69. This is a seasonal commitment rather than a monthly membership. Installments are due January 14, February 11 and March 11."
+      },
+      {
+        "id": "missed",
+        "scope": "shared",
+        "question": "What if I miss a class?",
+        "answer": "We understand that life doesn't always go according to plan. Let your coach know whenever possible. You'll have access to take-home workouts and boxing technique videos to support your training between sessions. Individual absences do not qualify for refunds or credits."
+      },
+      {
+        "id": "withdraw",
+        "scope": "shared",
+        "legalReviewRequired": true,
+        "question": "What if I need to withdraw?",
+        "answer": "You may withdraw for a full refund before your paid training begins. During the first seven days of paid enrollment, your financial commitment is adjusted according to the sessions already delivered. After this period, the remaining seasonal commitment ordinarily applies. Significant hardship or material program schedule changes may be considered individually. Full details will be provided in the enrollment agreement."
+      },
+      {
+        "id": "ramadan",
+        "scope": "seasonal",
+        "question": "Will training continue during Ramadan?",
+        "answer": "Yes. We plan to continue training during Ramadan with an adjusted pre-suhoor schedule from 4:00–5:00 AM. Confirmed dates and any further adjustments will be communicated to participants."
+      },
+      {
+        "id": "nutrition",
+        "scope": "shared",
+        "question": "Will I receive nutrition advice?",
+        "answer": "Yes. Throughout the season, you'll receive general nutrition education to help you make informed decisions about fueling your training, supporting recovery and developing healthier habits. Individualized meal plans and nutrition coaching are not included."
+      },
+      {
+        "id": "season-end",
+        "scope": "shared",
+        "question": "What happens when the season ends?",
+        "answer": "You'll receive a progress summary reflecting your development throughout the season, along with guidance on what to continue working on. You'll also have the opportunity to explore future seasonal programs and continue training with the community."
+      }
+    ],
+    "contactBlock": {
+      "title": "Still have questions?",
+      "body": "Whether it's about training, equipment or finding the right program, you're welcome to reach out.",
+      "actionLabel": "Contact your coach",
+      "href": "mailto:coachkhalifah@gmail.com"
+    }
+  },
+  "nav": [
+    {
+      "id": "club",
+      "title": "DAH Boxing Club",
+      "links": [
+        {
+          "n": "01",
+          "href": "#programs",
+          "label": "Current programs"
+        },
+        {
+          "n": "02",
+          "href": "#purpose",
+          "label": "Our purpose"
+        },
+        {
+          "n": "03",
+          "href": "#culture",
+          "label": "Our culture"
+        },
+        {
+          "n": "04",
+          "href": "#challenge",
+          "label": "The challenge"
+        },
+        {
+          "n": "05",
+          "href": "#coach",
+          "label": "Your coach"
+        },
+        {
+          "n": "06",
+          "href": "#seasons",
+          "label": "Our seasons"
+        },
+        {
+          "n": "07",
+          "href": "#faq",
+          "label": "Questions"
+        }
+      ]
+    },
+    {
+      "id": "explore",
+      "title": "Explore",
+      "links": [
+        {
+          "n": "08",
+          "href": "#coach",
+          "label": "Coach profile",
+          "external": false
+        },
+        {
+          "n": "09",
+          "href": "/clubs",
+          "label": "All boxing clubs",
+          "external": true
+        },
+        {
+          "n": "10",
+          "href": "/events",
+          "label": "Upcoming classes",
+          "external": true
+        },
+        {
+          "n": "11",
+          "href": "/account",
+          "label": "Manage registration",
+          "external": true
+        },
+        {
+          "n": "12",
+          "href": "mailto:coachkhalifah@gmail.com",
+          "label": "Contact",
+          "external": true
+        }
+      ]
+    }
+  ],
+  "derivedAtShip": {
+    "primaryCtaHref": "/register/the-fight-within-trial",
+    "primaryCtaLabel": "Book your free trial",
+    "pricingInstallments": "3 × $69",
+    "pricingTotal": "$207",
+    "trialOffer": "Two complimentary classes",
+    "howToBegin": {
+      "title": "How to begin",
+      "body": "Experience two complimentary training sessions before committing."
+    },
+    "seasonalNote": {
+      "title": "Training through Ramadan",
+      "body": "Adjusted pre-suhoor schedule (4:00–5:00 AM)."
+    }
+  },
+  "hardcodedUiCopy": {
+    "note": "Customer-facing strings not in src/data modules; change requires component edit.",
+    "hero": {
+      "source": "src/sections/Hero.tsx",
+      "bismillah": "﷽",
+      "bismillahNote": "U+FDFD ARABIC LIGATURE BISMILLAH AR-RAHMAN AR-RAHEEM",
+      "eyebrow": "You've made it.",
+      "titleLine1Pattern": "{shortName} Boxing",
+      "titleLine1Resolved": "DAH Boxing",
+      "titleLine2": "Club.",
+      "ctaLabel": "Explore current programs",
+      "ctaHref": "#programs"
+    },
+    "sectionKickers": {
+      "source": "various sections via SectionLabel",
+      "01": "Current programs",
+      "02": "Our purpose",
+      "03": "Our culture",
+      "04": "The challenge",
+      "05": "Your coach",
+      "06": "Our seasons",
+      "07": "Before you begin"
+    },
+    "challenge": {
+      "source": "src/sections/Challenge.tsx",
+      "resilienceWord": "Resilience."
+    },
+    "faq": {
+      "source": "src/sections/Faq.tsx",
+      "sectionHeadline": "Your questions.",
+      "legalPendingBadge": "Withdrawal language — legal review pending",
+      "contactPendingNote": "Contact destination pending verification"
+    },
+    "programChrome": {
+      "source": "src/sections/Program.tsx",
+      "factLabels": [
+        "Season dates",
+        "Training schedule",
+        "Location",
+        "Who can join",
+        "Experience level",
+        "Group size",
+        "Season price",
+        "Complimentary trial"
+      ],
+      "groupSizeTemplate": "Limited to {capacityPaid} enrolled participants for individual coaching attention.",
+      "scheduleToggle": "Full-season schedule",
+      "detailsToggle": "Program details",
+      "detailHeadings": ["What we build", "What's included", "How we train"],
+      "mediaPlaceholder": "Media optional",
+      "multiDisclaimer": "*Illustrative prices and venues pending approval."
+    },
+    "coachLabels": {
+      "source": "src/components/CoachCredibility.tsx",
+      "defaultSectionTitle": "Your coach",
+      "qualificationsHeading": "Experience & focus",
+      "methodologyHeading": "Methodology",
+      "beginnersHeading": "Beginners"
+    },
+    "finalCta": {
+      "source": "src/sections/FinalCta.tsx",
+      "questionsPrefix": "Questions?",
+      "contactLinkPattern": "Contact {shortName}",
+      "contactLinkResolved": "Contact DAH"
+    },
+    "footer": {
+      "source": "src/App.tsx",
+      "contactLabel": "Contact",
+      "legalLabel": "Legal"
+    },
+    "navChrome": {
+      "source": "src/components/Nav.tsx",
+      "menuOpenLabel": "Open menu",
+      "menuCloseLabel": "Close menu",
+      "programsHeaderLink": "Programs",
+      "menuButton": "Menu",
+      "wordmarkPattern": "{formalName} / Boxing Club",
+      "wordmarkResolved": "Dar Al-Hijrah / Boxing Club"
+    }
+  },
+  "fieldCatalog": [
+    {
+      "path": "club.slug",
+      "required": true,
+      "shared": false,
+      "editable": "manual",
+      "status": "verified",
+      "notes": "URL / pack id"
+    },
+    {
+      "path": "club.shortName",
+      "required": true,
+      "shared": false,
+      "editable": "manual",
+      "status": "verified"
+    },
+    {
+      "path": "club.formalName",
+      "required": true,
+      "shared": false,
+      "editable": "manual",
+      "status": "verified"
+    },
+    {
+      "path": "club.name",
+      "required": true,
+      "shared": false,
+      "editable": "manual",
+      "status": "verified"
+    },
+    {
+      "path": "club.organization",
+      "required": true,
+      "shared": false,
+      "editable": "manual",
+      "status": "verified"
+    },
+    {
+      "path": "club.tagline",
+      "required": true,
+      "shared": false,
+      "editable": "manual",
+      "status": "verified"
+    },
+    {
+      "path": "club.locationLabel",
+      "required": true,
+      "shared": false,
+      "editable": "manual",
+      "status": "verified"
+    },
+    {
+      "path": "club.seasonLabel",
+      "required": true,
+      "shared": false,
+      "editable": "manual",
+      "status": "provisional"
+    },
+    {
+      "path": "club.accent",
+      "required": true,
+      "shared": true,
+      "editable": "manual",
+      "status": "locked",
+      "notes": "orange only in design system"
+    },
+    {
+      "path": "club.campaignArtSrc",
+      "required": true,
+      "shared": false,
+      "editable": "manual",
+      "status": "verified"
+    },
+    {
+      "path": "club.campaignArtAlt",
+      "required": false,
+      "shared": false,
+      "editable": "manual",
+      "status": "empty",
+      "notes": "Currently empty string"
+    },
+    {
+      "path": "club.contactEmail",
+      "required": true,
+      "shared": false,
+      "editable": "manual",
+      "status": "verified"
+    },
+    {
+      "path": "club.contactHref",
+      "required": true,
+      "shared": false,
+      "editable": "manual",
+      "status": "verified"
+    },
+    {
+      "path": "club.legalHref",
+      "required": true,
+      "shared": false,
+      "editable": "manual",
+      "status": "placeholder",
+      "notes": "/legal stub until real policy URL"
+    },
+    {
+      "path": "club.explore.*",
+      "required": true,
+      "shared": false,
+      "editable": "manual",
+      "status": "mixed",
+      "notes": "coach=#coach verified in-page; /clubs /events /account are stubs"
+    },
+    {
+      "path": "club.purpose.*",
+      "required": true,
+      "shared": false,
+      "editable": "manual",
+      "status": "approved"
+    },
+    {
+      "path": "club.culture.stack",
+      "required": true,
+      "shared": false,
+      "editable": "manual",
+      "status": "approved"
+    },
+    {
+      "path": "club.challenge.*",
+      "required": true,
+      "shared": false,
+      "editable": "manual",
+      "status": "approved"
+    },
+    {
+      "path": "club.seasons.*",
+      "required": true,
+      "shared": true,
+      "editable": "manual",
+      "status": "approved",
+      "notes": "Org-agnostic journey copy; reusable across clubs"
+    },
+    {
+      "path": "club.finalCta.lines",
+      "required": true,
+      "shared": false,
+      "editable": "manual",
+      "status": "approved"
+    },
+    {
+      "path": "coach.*",
+      "required": true,
+      "shared": true,
+      "editable": "manual",
+      "status": "approved",
+      "notes": "Shared Coach Khalifah content; qualifications empty"
+    },
+    {
+      "path": "coach.portraitSrc",
+      "required": false,
+      "shared": true,
+      "editable": "manual",
+      "status": "verified"
+    },
+    {
+      "path": "coach.qualifications",
+      "required": false,
+      "shared": true,
+      "editable": "manual",
+      "status": "empty"
+    },
+    {
+      "path": "programs[].commercial.*",
+      "required": true,
+      "shared": false,
+      "editable": "manual",
+      "status": "provisional",
+      "notes": "Source of truth; pricing pending approval"
+    },
+    {
+      "path": "programs[].pricingInstallments",
+      "required": true,
+      "shared": false,
+      "editable": "derived",
+      "status": "derived",
+      "notes": "from commercial via formatInstallmentsLabel"
+    },
+    {
+      "path": "programs[].pricingTotal",
+      "required": true,
+      "shared": false,
+      "editable": "derived",
+      "status": "derived"
+    },
+    {
+      "path": "programs[].trialOffer",
+      "required": true,
+      "shared": false,
+      "editable": "derived",
+      "status": "derived"
+    },
+    {
+      "path": "programs[].howToBegin",
+      "required": true,
+      "shared": false,
+      "editable": "derived",
+      "status": "derived"
+    },
+    {
+      "path": "programs[].seasonalNote",
+      "required": false,
+      "shared": false,
+      "editable": "derived",
+      "status": "derived",
+      "notes": "When ramadanTraining present"
+    },
+    {
+      "path": "programs[].registerHref",
+      "required": true,
+      "shared": false,
+      "editable": "manual",
+      "status": "placeholder",
+      "notes": "Arakkis registration gated by legal Participation acknowledgment"
+    },
+    {
+      "path": "programs[].pricingDisclaimer",
+      "required": true,
+      "shared": false,
+      "editable": "manual",
+      "status": "provisional"
+    },
+    {
+      "path": "programs[].location",
+      "required": true,
+      "shared": false,
+      "editable": "manual",
+      "status": "placeholder",
+      "notes": "venue TBD*"
+    },
+    {
+      "path": "programs[].trainingMethod",
+      "required": true,
+      "shared": true,
+      "editable": "manual",
+      "status": "approved",
+      "notes": "Shared default stages"
+    },
+    {
+      "path": "faqs shared",
+      "required": true,
+      "shared": true,
+      "editable": "manual",
+      "status": "approved"
+    },
+    {
+      "path": "faqs payment/trial/ramadan",
+      "required": true,
+      "shared": false,
+      "editable": "derived",
+      "status": "derived",
+      "notes": "faqsForPrograms()"
+    },
+    {
+      "path": "faqs.withdraw",
+      "required": true,
+      "shared": true,
+      "editable": "manual",
+      "status": "legal-sensitive",
+      "legalReviewRequired": true
+    },
+    {
+      "path": "faqContactBlock",
+      "required": true,
+      "shared": true,
+      "editable": "manual",
+      "status": "approved",
+      "notes": "title/body/actionLabel fixed in faqs.ts; href from club"
+    },
+    {
+      "path": "nav.club links",
+      "required": true,
+      "shared": true,
+      "editable": "manual",
+      "status": "approved",
+      "notes": "In-page hashes; labels shared IA"
+    },
+    {
+      "path": "nav.explore links",
+      "required": true,
+      "shared": false,
+      "editable": "manual",
+      "status": "placeholder",
+      "notes": "External stubs until product routing"
+    },
+    {
+      "path": "hardcodedUiCopy.*",
+      "required": true,
+      "shared": true,
+      "editable": "component",
+      "status": "approved",
+      "notes": "Not in data modules today"
+    },
+    {
+      "path": "document.title/description",
+      "required": true,
+      "shared": false,
+      "editable": "manual",
+      "status": "verified"
+    }
+  ],
+  "assets": [
+    {
+      "path": "public/flyer-art.jpg",
+      "role": "campaignArt",
+      "referencedBy": "club.campaignArtSrc"
+    },
+    {
+      "path": "public/flyer-hero.jpg",
+      "role": "alternateHeroArt",
+      "referencedBy": "unused in current ship (file present)"
+    },
+    {
+      "path": "public/coach-portrait.jpg",
+      "role": "coachPortrait",
+      "referencedBy": "coach.portraitSrc"
+    }
+  ],
+  "legalSensitive": [
+    {
+      "id": "withdraw",
+      "path": "faqs.withdraw",
+      "question": "What if I need to withdraw?",
+      "legalReviewRequired": true,
+      "note": "Enrollment / refund language — legal review pending before marketing reliance"
+    },
+    {
+      "id": "pricing",
+      "path": "programs[].commercial + pricingDisclaimer",
+      "note": "Prices and venue marked illustrative pending approval"
+    },
+    {
+      "id": "registration",
+      "path": "programs[].registerHref",
+      "note": "Production registration blocked until Participation acknowledgment legally approved"
+    }
+  ],
+  "placeholdersUnverified": [
+    {
+      "path": "club.legalHref",
+      "value": "/legal"
+    },
+    {
+      "path": "club.explore.allClubsHref",
+      "value": "/clubs"
+    },
+    {
+      "path": "club.explore.upcomingClassesHref",
+      "value": "/events"
+    },
+    {
+      "path": "club.explore.manageRegistrationHref",
+      "value": "/account"
+    },
+    {
+      "path": "club.campaignArtAlt",
+      "value": ""
+    },
+    {
+      "path": "fightWithin.location",
+      "value": "Falls Church, VA — venue TBD*"
+    },
+    {
+      "path": "fightWithin.registerHref",
+      "value": "/register/the-fight-within-trial"
+    },
+    {
+      "path": "fightWithin.pricingDisclaimer",
+      "value": "*Illustrative price and venue pending approval."
+    },
+    {
+      "path": "openFloor / footworkLab",
+      "value": "Prototype chrome alternates only — not ship default"
+    }
+  ]
+}
