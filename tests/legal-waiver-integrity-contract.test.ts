@@ -1,10 +1,7 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
-import {
-  legalDocumentBySlug,
-  legalDocumentPresentedText,
-} from "@/lib/legal/documents";
+import { legalDocumentBySlug, legalDocumentPresentedText } from "@/lib/legal/documents";
 import {
   EOKE_PARTICIPATION_WAIVER_EFFECTIVE_AT,
   EOKE_PARTICIPATION_WAIVER_EFFECTIVE_DATE_LABEL,
