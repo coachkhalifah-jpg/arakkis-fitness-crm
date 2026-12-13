@@ -4,7 +4,7 @@ Local-only exploration for coachkhalifah.com **The coach** section.
 
 ## Why
 
-Mobile composition works. On desktop, the live layout places the second paragraph under the portrait column, which compresses the type. Desktop and mobile can share copy while using different layout rules (`min-width: 900px`).
+Mobile composition works. On desktop, the live layout spreads elements across separate rows — empty field between type and portrait scatters attention (breaks **proximity** / gestalt grouping). Desktop and mobile can share copy with different layout rules (`min-width: 900px`).
 
 ## Open locally
 
@@ -17,13 +17,13 @@ Then open: [http://127.0.0.1:5176/__lab/intro-desktop](http://127.0.0.1:5176/__l
 
 ## Variants
 
-| Tab                | Intent                                                                       |
-| ------------------ | ---------------------------------------------------------------------------- |
-| **Live**           | Current production structure (control)                                       |
-| **A · Stack left** | Both paragraphs stack beside the portrait; ghost stays in the copy column    |
-| **B · Wide band**  | First paragraph + portrait, then a full-width second paragraph with more air |
+| Tab | Intent |
+| --- | --- |
+| **Live** | Current production (control) — spread rows |
+| **A · Tight cluster** | One compact frame: name + both paragraphs + portrait as a single unit |
+| **B · Type lockup** | Denser: copy rail flush beside a shorter portrait column |
 
-Narrow the browser below 900px to confirm mobile still reads like live.
+Narrow the browser below 900px to confirm mobile still reads cleanly.
 
 ## Scope
 
