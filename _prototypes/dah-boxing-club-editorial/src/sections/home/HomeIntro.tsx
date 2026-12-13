@@ -9,22 +9,24 @@ gsap.registerPlugin(ScrollTrigger);
 
 /**
  * HOME landing — The coach.
- * Desktop: type lockup (copy rail flush beside portrait).
- * Mobile: stacked composition (unchanged rhythm).
- * Accent 11: portrait parallax vs type (desktop).
- * Accent 6: cursor tilt on the name headline only.
+ * Mobile: kicker + name, first paragraph, portrait, second paragraph.
+ * Desktop (≥900px): type lockup — copy rail flush beside portrait.
  */
 export function HomeIntro() {
   const [first, second] = home.intro.paragraphs;
   const sectionRef = useRef<HTMLElement | null>(null);
   const mediaRef = useRef<HTMLElement | null>(null);
-  const railRef = useRef<HTMLDivElement | null>(null);
+  const typeARef = useRef<HTMLDivElement | null>(null);
+  const typeBRef = useRef<HTMLDivElement | null>(null);
+  const typeCRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     const section = sectionRef.current;
     const media = mediaRef.current;
-    const rail = railRef.current;
-    if (!section || !media || !rail) return;
+    const typeNodes = [typeARef.current, typeBRef.current, typeCRef.current].filter(
+      Boolean,
+    ) as HTMLElement[];
+    if (!section || !media || typeNodes.length === 0) return;
 
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduce) return;
@@ -47,7 +49,7 @@ export function HomeIntro() {
       tweens.push(portrait);
       if (portrait.scrollTrigger) triggers.push(portrait.scrollTrigger);
 
-      const copy = gsap.to(rail, {
+      const copy = gsap.to(typeNodes, {
         yPercent: -4,
         ease: "none",
         scrollTrigger: {
@@ -77,7 +79,7 @@ export function HomeIntro() {
       aria-label="The coach"
     >
       <div className="home-about__lockup">
-        <div ref={railRef} className="home-about__rail">
+        <div ref={typeARef} className="home-about__rail">
           <p className="home-stack__kicker">{home.intro.sectionLabel}</p>
 
           <TiltDisplay className="home-about__tilt home-about__tilt--lockup">
@@ -91,15 +93,10 @@ export function HomeIntro() {
             </CodegridSlide>
           </TiltDisplay>
 
-          <div className="home-about__copy-stack">
+          <div ref={typeBRef} className="home-about__copy-stack">
             <CodegridSlide as="p" className="home-about__copy" start="top 95%" delay={0.28}>
               {first}
             </CodegridSlide>
-            {second ? (
-              <CodegridSlide as="p" className="home-about__copy" start="top 92%" delay={0.1}>
-                {second}
-              </CodegridSlide>
-            ) : null}
           </div>
         </div>
 
@@ -113,6 +110,14 @@ export function HomeIntro() {
             fetchPriority="high"
           />
         </figure>
+
+        {second ? (
+          <div ref={typeCRef} className="home-about__after">
+            <CodegridSlide as="p" className="home-about__copy" start="top 92%" delay={0.1}>
+              {second}
+            </CodegridSlide>
+          </div>
+        ) : null}
       </div>
     </section>
   );
