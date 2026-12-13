@@ -74,110 +74,185 @@
 }
 
 .intro-lab__stage {
-  /* Extra top padding so sticky chrome doesn't cover the section */
-  padding-bottom: 4rem;
+  padding-bottom: 3rem;
 }
 
-.intro-lab__stage .home-about--landing {
-  padding-top: 2.5rem;
+/* —— A · Tight cluster —— */
+.intro-lab-cluster {
+  display: flex;
+  justify-content: center;
+  padding-top: calc(3.5rem + 1.25rem);
+  padding-bottom: 3rem;
+  /* Don't stretch to full viewport height — that invents empty space */
+  min-height: 0;
 }
 
-/* —— Variant A: stack both paragraphs beside the portrait (desktop) —— */
-.intro-lab-a__body {
+.intro-lab-cluster__frame {
+  position: relative;
+  width: min(100%, 58rem);
   display: flex;
   flex-direction: column;
-  gap: 1.75rem;
-  width: 100%;
+  gap: 1rem;
 }
 
-.intro-lab-a__copy {
+.intro-lab-cluster__kicker {
+  margin-bottom: 0;
+}
+
+.intro-lab-cluster__name {
+  margin: 0;
+  max-width: 14ch;
+}
+
+.intro-lab-cluster__body {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 1.5rem;
-}
-
-.intro-lab-a__ghost {
-  margin-top: 0.5rem;
-}
-
-@media (min-width: 900px) {
-  .intro-lab-a__body {
-    display: grid;
-    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-    gap: 3rem;
-    align-items: start;
-  }
-
-  .intro-lab-a__copy {
-    align-items: flex-start;
-    justify-content: center;
-    min-height: 100%;
-    padding-top: 0.5rem;
-    gap: 2rem;
-  }
-
-  .intro-lab-a__copy .home-about__copy {
-    text-align: left;
-    max-width: 32ch;
-  }
-
-  .intro-lab-a .home-about__media {
-    max-width: 26rem;
-    justify-self: end;
-    width: 100%;
-  }
-
-  .intro-lab-a__ghost {
-    margin-top: auto;
-    text-align: left;
-  }
-}
-
-/* —— Variant B: full-width second paragraph band (desktop) —— */
-.intro-lab-b__band {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
   gap: 1.25rem;
-  width: 100%;
+  margin-top: 0.35rem;
+}
+
+.intro-lab-cluster__copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  align-items: center;
+}
+
+.intro-lab-cluster__ghost {
+  display: none;
 }
 
 @media (min-width: 900px) {
-  .intro-lab-b__split {
+  .intro-lab-cluster__frame {
+    gap: 0.85rem;
+  }
+
+  .intro-lab-cluster__body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(14rem, 20rem);
+    gap: 1.5rem 1.75rem;
     align-items: start;
+    margin-top: 0.15rem;
   }
 
-  .intro-lab-b__split .home-about__media {
-    max-width: 24rem;
+  .intro-lab-cluster__copy {
+    align-items: flex-start;
+    gap: 0.95rem;
+    padding-top: 0.15rem;
   }
 
-  .intro-lab-b__band {
-    position: relative;
-    margin-top: 0.75rem;
-    padding-top: 2.25rem;
-    align-items: center;
+  .intro-lab-cluster__copy .home-about__copy {
+    text-align: left;
+    max-width: 30ch;
   }
 
-  .intro-lab-b__copy {
-    max-width: 42ch;
-    text-align: center;
+  .intro-lab-cluster__media {
+    max-width: none;
+    width: 100%;
+    justify-self: stretch;
   }
 
-  .intro-lab-b__ghost {
+  .intro-lab-cluster__ghost {
+    display: block;
     position: absolute;
-    left: 0;
-    bottom: -0.35rem;
-    opacity: 0.9;
+    left: -0.15rem;
+    bottom: -0.4rem;
+    margin: 0;
+    font-size: clamp(3.5rem, 8vw, 5.5rem);
+    opacity: 0.55;
     pointer-events: none;
+    z-index: 0;
+  }
+
+  .intro-lab-cluster__body {
+    position: relative;
+    z-index: 1;
   }
 }
 
-/* Below 900px, both lab variants intentionally fall back to a simple stack
-   that mirrors the live mobile rhythm (no under-portrait squeeze). */
+/* —— B · Type lockup (denser) —— */
+.intro-lab-lockup {
+  display: flex;
+  justify-content: center;
+  padding-top: calc(3.5rem + 1.25rem);
+  padding-bottom: 3rem;
+  min-height: 0;
+}
+
+.intro-lab-lockup__frame {
+  width: min(100%, 52rem);
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.intro-lab-lockup__rail {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.intro-lab-lockup__name {
+  margin: 0;
+  max-width: 12ch;
+  font-size: clamp(2.2rem, 7vw, 4.25rem);
+}
+
+.intro-lab-lockup__copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+@media (min-width: 900px) {
+  .intro-lab-lockup__frame {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(15rem, 19rem);
+    gap: 1.35rem;
+    align-items: end;
+  }
+
+  .intro-lab-lockup__rail {
+    gap: 0.65rem;
+    padding-bottom: 0.35rem;
+  }
+
+  .intro-lab-lockup__copy {
+    align-items: flex-start;
+    gap: 0.7rem;
+    margin-top: 0.35rem;
+  }
+
+  .intro-lab-lockup__copy .home-about__copy {
+    text-align: left;
+    max-width: 28ch;
+    font-size: 0.95rem;
+    line-height: 1.28;
+  }
+
+  .intro-lab-lockup__media {
+    max-width: none;
+    width: 100%;
+    margin: 0;
+  }
+}
+
 @media (max-width: 899px) {
-  .intro-lab-a .home-about__media,
-  .intro-lab-b .home-about__media {
-    max-width: 22rem;
+  .intro-lab-cluster .home-about__media,
+  .intro-lab-lockup .home-about__media {
+    max-width: 20rem;
+    margin-inline: auto;
+  }
+
+  .intro-lab-cluster__name,
+  .intro-lab-lockup__name {
+    text-align: center;
+    margin-inline: auto;
+  }
+
+  .intro-lab-cluster__kicker,
+  .intro-lab-lockup .home-stack__kicker {
+    text-align: center;
   }
 }

@@ -2,23 +2,23 @@ import { useState } from "react";
 import { home } from "../data/home";
 import "./introDesktopLab.css";
 
-type Variant = "live" | "stack-left" | "wide-band";
+type Variant = "live" | "cluster" | "lockup";
 
 const VARIANTS: { id: Variant; label: string; note: string }[] = [
   {
     id: "live",
     label: "Live",
-    note: "Current production: second paragraph sits under the portrait column.",
+    note: "Current production — elements spread across rows; second paragraph lands under the portrait.",
   },
   {
-    id: "stack-left",
-    label: "A · Stack left",
-    note: "Desktop: both paragraphs stack beside the portrait. Mobile unchanged.",
+    id: "cluster",
+    label: "A · Tight cluster",
+    note: "Proximity fix: one compact group — name, both paragraphs, and portrait locked together. Less empty field.",
   },
   {
-    id: "wide-band",
-    label: "B · Wide band",
-    note: "Desktop: first paragraph + portrait, then a full-width second paragraph with room to breathe.",
+    id: "lockup",
+    label: "B · Type lockup",
+    note: "Even denser: copy hugs the portrait edge; paragraphs share one short column beside the image.",
   },
 ];
 
@@ -27,7 +27,7 @@ const VARIANTS: { id: Variant; label: string; note: string }[] = [
  * Route: /__lab/intro-desktop — not linked from production nav.
  */
 export function IntroDesktopLab() {
-  const [variant, setVariant] = useState<Variant>("stack-left");
+  const [variant, setVariant] = useState<Variant>("cluster");
   const [first, second] = home.intro.paragraphs;
 
   return (
@@ -51,8 +51,8 @@ export function IntroDesktopLab() {
           </div>
           <p className="intro-lab__note">{VARIANTS.find((v) => v.id === variant)?.note}</p>
           <p className="intro-lab__hint">
-            View at ≥900px for desktop differences. Narrow the window to confirm mobile still
-            matches live.
+            Desktop lab (≥900px). Empty space between related elements breaks proximity — these
+            options pull type and portrait into one reading unit.
           </p>
         </div>
       </header>
@@ -60,10 +60,10 @@ export function IntroDesktopLab() {
       <main className="intro-lab__stage">
         {variant === "live" ? (
           <LiveIntro first={first} second={second} />
-        ) : variant === "stack-left" ? (
-          <StackLeftIntro first={first} second={second} />
+        ) : variant === "cluster" ? (
+          <ClusterIntro first={first} second={second} />
         ) : (
-          <WideBandIntro first={first} second={second} />
+          <LockupIntro first={first} second={second} />
         )}
       </main>
     </div>
@@ -111,74 +111,58 @@ function LiveIntro({ first, second }: CopyProps) {
   );
 }
 
-/** Desktop: copy column stacks both paragraphs; portrait stands alone. */
-function StackLeftIntro({ first, second }: CopyProps) {
+/** One compact composition: heading + body + portrait as a single cluster. */
+function ClusterIntro({ first, second }: CopyProps) {
   return (
     <section
-      className="home-panel home-panel--bone home-about home-about--landing intro-lab-a"
+      className="home-panel home-panel--bone home-about intro-lab-cluster"
       aria-label="The coach"
     >
-      <div className="home-about__type-block">
-        <p className="home-stack__kicker">{home.intro.sectionLabel}</p>
-        <div className="home-about__row">
-          <div className="home-about__col">
-            <h2 className="home-about__display">{home.intro.nameLine}</h2>
-          </div>
-        </div>
-      </div>
+      <div className="intro-lab-cluster__frame">
+        <p className="home-stack__kicker intro-lab-cluster__kicker">{home.intro.sectionLabel}</p>
+        <h2 className="home-about__display intro-lab-cluster__name">{home.intro.nameLine}</h2>
 
-      <div className="intro-lab-a__body">
-        <div className="intro-lab-a__copy">
-          <p className="home-about__copy">{first}</p>
-          {second ? <p className="home-about__copy">{second}</p> : null}
-          <p className="home-about__ghost intro-lab-a__ghost" aria-hidden>
-            Coach
-          </p>
+        <div className="intro-lab-cluster__body">
+          <div className="intro-lab-cluster__copy">
+            <p className="home-about__copy">{first}</p>
+            {second ? <p className="home-about__copy">{second}</p> : null}
+          </div>
+          <Portrait className="intro-lab-cluster__media" />
         </div>
-        <Portrait />
+
+        <p className="home-about__ghost intro-lab-cluster__ghost" aria-hidden>
+          Coach
+        </p>
       </div>
     </section>
   );
 }
 
-/** Desktop: keep the first split, give the second paragraph a full-width band. */
-function WideBandIntro({ first, second }: CopyProps) {
+/** Denser lockup — copy column flush to the portrait. */
+function LockupIntro({ first, second }: CopyProps) {
   return (
     <section
-      className="home-panel home-panel--bone home-about home-about--landing intro-lab-b"
+      className="home-panel home-panel--bone home-about intro-lab-lockup"
       aria-label="The coach"
     >
-      <div className="home-about__type-block">
-        <p className="home-stack__kicker">{home.intro.sectionLabel}</p>
-        <div className="home-about__row">
-          <div className="home-about__col">
-            <h2 className="home-about__display">{home.intro.nameLine}</h2>
+      <div className="intro-lab-lockup__frame">
+        <div className="intro-lab-lockup__rail">
+          <p className="home-stack__kicker">{home.intro.sectionLabel}</p>
+          <h2 className="home-about__display intro-lab-lockup__name">{home.intro.nameLine}</h2>
+          <div className="intro-lab-lockup__copy">
+            <p className="home-about__copy">{first}</p>
+            {second ? <p className="home-about__copy">{second}</p> : null}
           </div>
         </div>
+        <Portrait className="intro-lab-lockup__media" />
       </div>
-
-      <div className="home-about__row home-about__row--split intro-lab-b__split">
-        <div className="home-about__col home-about__col--copy">
-          <p className="home-about__copy">{first}</p>
-        </div>
-        <Portrait />
-      </div>
-
-      {second ? (
-        <div className="intro-lab-b__band">
-          <p className="home-about__copy intro-lab-b__copy">{second}</p>
-          <p className="home-about__ghost intro-lab-b__ghost" aria-hidden>
-            Coach
-          </p>
-        </div>
-      ) : null}
     </section>
   );
 }
 
-function Portrait() {
+function Portrait({ className = "" }: { className?: string }) {
   return (
-    <figure className="home-about__media">
+    <figure className={`home-about__media${className ? ` ${className}` : ""}`}>
       <img
         src={home.intro.portraitSrc}
         alt={home.intro.portraitAlt}
