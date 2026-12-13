@@ -2355,11 +2355,40 @@
   }
 }
 
-/* —— Approach + mitt —— */
+/* —— Approach + mitt ——
+   Trial: LB-ABOUT-STACK denser rows (`home-belief--about-stack`).
+   Undo snapshot: saved/home-belief-pre-about-stack/ */
 .home-belief {
   display: grid;
   gap: 2.75rem;
   align-items: start;
+}
+
+.home-belief__stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  min-width: 0;
+}
+
+.home-belief__row {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1.5rem;
+  width: 100%;
+}
+
+.home-belief__col {
+  min-width: 0;
+  flex: 2;
+}
+
+.home-belief__col--copy {
+  display: flex;
+  flex: 1;
+  justify-content: center;
+  align-items: center;
 }
 
 .home-belief__copy,
@@ -2379,47 +2408,89 @@
   width: min(100%, 18rem);
 }
 
+/* Mobile: stack rows tight — keep the phone rhythm that already works */
+.home-belief--about-stack .home-belief__row {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+}
+
+.home-belief--about-stack .home-belief__col--copy {
+  justify-content: flex-start;
+  padding-block: 0.85rem;
+}
+
+.home-belief--about-stack .home-stack__emphasis {
+  margin-top: 0.35rem;
+}
+
 @media (min-width: 900px) {
-  /* Pull type + media into one cluster — no empty mid-field */
   .home-panel--night:has(.home-belief) {
-    padding-block: clamp(3rem, 6vw, 4.5rem);
+    padding-block: clamp(2.75rem, 5.5vw, 4rem);
   }
 
-  .home-belief {
+  .home-belief--about-stack {
     width: max-content;
-    max-width: 100%;
+    max-width: min(100%, 58rem);
     margin-inline: auto;
-    grid-template-columns: minmax(18rem, 28rem) minmax(15rem, 18rem);
-    gap: 1.35rem 1.5rem;
-    align-items: start;
+    grid-template-columns: minmax(20rem, 30rem) minmax(15rem, 17.5rem);
+    gap: 1.25rem 1.35rem;
+    align-items: center;
   }
 
-  .home-stack--belief {
-    gap: 0.95rem;
-    max-width: none;
+  /* LB-ABOUT-STACK: centered rows, short vertical cadence between display ↔ copy */
+  .home-belief--about-stack .home-belief__stack {
+    gap: 0.15rem;
   }
 
-  .home-stack--belief .home-stack__display--belief {
-    max-width: 13ch;
-    font-size: clamp(2.6rem, 5vw, 4.25rem);
+  .home-belief--about-stack .home-belief__row {
+    flex-direction: row;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 1.75rem;
+    min-height: 0;
   }
 
-  .home-belief__aside {
-    gap: 1.25rem;
+  .home-belief--about-stack .home-belief__col--copy {
+    justify-content: flex-start;
+    padding-block: 0.35rem 0.55rem;
+  }
+
+  .home-belief--about-stack .home-belief__col--copy .home-belief__copy {
+    width: auto;
+    max-width: 28ch;
+    text-align: left;
+  }
+
+  .home-belief--about-stack .home-stack__display--belief {
+    max-width: 12ch;
+    font-size: clamp(2.5rem, 4.8vw, 4rem);
+    line-height: 0.8;
+  }
+
+  .home-belief--about-stack .home-stack__emphasis {
+    margin: 0.15rem 0 0;
+    max-width: 11ch;
+    font-size: clamp(2rem, 3.8vw, 3rem);
+    line-height: 0.82;
+  }
+
+  .home-belief--about-stack .home-stack__kicker {
+    margin-bottom: 0.65rem;
+  }
+
+  .home-belief--about-stack .home-belief__aside {
+    gap: 1.1rem;
     align-items: stretch;
   }
 
-  .home-belief__clip {
+  .home-belief--about-stack .home-belief__clip {
     width: 100%;
     max-width: none;
   }
 
-  .home-stack--belief .home-stack__emphasis {
-    margin-top: 0.35rem;
-  }
-
-  .home-mitt {
-    padding-top: 2rem;
+  .home-belief--about-stack .home-mitt {
+    padding-top: 1.5rem;
   }
 }
 
