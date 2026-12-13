@@ -22,14 +22,18 @@ export default async function LegalDocumentPage({ params }: { params: Promise<{ 
           Version {document.version} · Effective {document.effectiveDate} · Owner approved
         </p>
         <div className="mt-8 space-y-7 text-base leading-7 text-slate-700">
-          {document.sections.map((section) => (
-            <section key={`${document.slug}-${section.heading ?? "intro"}`}>
-              {section.heading ? (
-                <h2 className="text-xl font-semibold text-ink">{section.heading}</h2>
-              ) : null}
-              <p className={section.heading ? "mt-2" : ""}>{section.text}</p>
-            </section>
-          ))}
+          {document.bodyText !== undefined ? (
+            <div className="whitespace-pre-wrap">{document.bodyText}</div>
+          ) : (
+            document.sections.map((section) => (
+              <section key={`${document.slug}-${section.heading ?? "intro"}`}>
+                {section.heading ? (
+                  <h2 className="text-xl font-semibold text-ink">{section.heading}</h2>
+                ) : null}
+                <p className={section.heading ? "mt-2" : ""}>{section.text}</p>
+              </section>
+            ))
+          )}
         </div>
       </Card>
     </main>
