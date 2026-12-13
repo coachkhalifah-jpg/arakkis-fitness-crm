@@ -2173,28 +2173,78 @@
   background: var(--home-bone);
 }
 
-/* Accent 7 — diamond → full-bleed open (day proof only).
-   Cap height: vertical source video must not inflate the band via intrinsic ratio. */
+/* Accent 7 — diamond → framed open (day proof).
+   Source is ~720×1280; avoid full-bleed upscale on desktop (pixelation).
+   Atmosphere + grain carry the band; the sharp stage stays near native scale. */
 .home-proof-reveal {
   --home-proof-reveal-h: min(72svh, 38rem);
   position: relative;
   height: var(--home-proof-reveal-h);
   min-height: var(--home-proof-reveal-h);
   max-height: var(--home-proof-reveal-h);
-  align-items: stretch;
+  align-items: center;
+  justify-content: center;
   padding: 0;
   overflow: hidden;
+  background: #141014;
+}
+
+.home-proof-reveal__atmosphere {
+  position: absolute;
+  inset: -8%;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.home-proof-reveal__atmosphere-video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: blur(28px) saturate(0.85) brightness(0.55);
+  transform: scale(1.12);
+}
+
+.home-proof-reveal__grain,
+.home-proof-reveal__vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.home-proof-reveal__grain {
+  opacity: 0.22;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+}
+
+.home-proof-reveal__vignette {
+  background: radial-gradient(
+    70% 65% at 50% 45%,
+    transparent 35%,
+    rgba(10, 8, 10, 0.35) 70%,
+    rgba(10, 8, 10, 0.72) 100%
+  );
 }
 
 .home-proof-reveal__stage {
   position: relative;
-  width: 100%;
-  height: 100%;
+  z-index: 1;
+  width: min(100% - 2.5rem, 22rem);
+  height: auto;
+  aspect-ratio: 9 / 16;
+  max-height: calc(var(--home-proof-reveal-h) - 2.5rem);
   min-height: 0;
   display: flex;
-  align-items: center;
+  align-items: stretch;
   justify-content: center;
   will-change: clip-path, transform;
+  box-shadow:
+    0 0 0 1px rgba(244, 241, 236, 0.08),
+    0 18px 40px rgba(0, 0, 0, 0.45);
 }
 
 .home-proof-reveal .home-proof-reveal__clip,
@@ -2258,7 +2308,14 @@
 
   .home-proof-reveal,
   .home-proof-reveal.home-proof-band {
+    --home-proof-reveal-h: min(78svh, 42rem);
     padding-block: 0;
+  }
+
+  /* Keep sharp stage ≤ ~source width so we don't invent pixels */
+  .home-proof-reveal__stage {
+    width: min(28rem, 42vw);
+    max-height: calc(var(--home-proof-reveal-h) - 3.5rem);
   }
 
   .home-proof-reveal .home-proof-band--day .home-proof-clip,
@@ -2271,8 +2328,16 @@
   }
 }
 
+@media (max-width: 899px) {
+  /* Phone width ≈ source width — atmosphere still helps, stage can be larger */
+  .home-proof-reveal__stage {
+    width: min(100% - 2rem, 24rem);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .home-proof-clip__video {
+  .home-proof-clip__video,
+  .home-proof-reveal__atmosphere-video {
     display: none;
   }
 
@@ -2283,6 +2348,10 @@
 
   .home-proof-clip--night .home-proof-clip__frame {
     background: rgba(244, 241, 236, 0.06);
+  }
+
+  .home-proof-reveal__atmosphere {
+    background: #1a1214;
   }
 }
 
