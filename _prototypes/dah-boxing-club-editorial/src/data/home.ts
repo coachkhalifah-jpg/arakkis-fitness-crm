@@ -101,6 +101,7 @@ export const home = {
       {
         ref: "#03",
         quote: "The footwork actually slaps.",
+        name: "Hamza",
       },
     ],
     total: "Total: showed up",

@@ -6,12 +6,14 @@ import { home } from "../../data/home";
 
 gsap.registerPlugin(ScrollTrigger);
 
-/** Soft diamond → full-bleed open (accent 7). */
+/** Soft diamond → frame open (accent 7). */
 const DIAMOND = "polygon(50% 28%, 72% 50%, 50% 72%, 28% 50%)";
 const FULL = "polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)";
 
 /**
- * Daylight proof band — accent 7: one-time clip-path open into full bleed.
+ * Daylight proof band — accent 7.
+ * Desktop: cinema gate — source stays near native scale inside a framed stage;
+ * blurred atmosphere + grain fill the band so we don't upscale pixels full-bleed.
  */
 export function HomeProofBand() {
   const sectionRef = useRef<HTMLElement | null>(null);
@@ -63,6 +65,19 @@ export function HomeProofBand() {
       className="home-proof-band home-proof-band--day home-proof-reveal"
       aria-label={home.proof.daylight.label}
     >
+      {/* Soft fill — same clip, heavily blurred; never the focal plane */}
+      <div className="home-proof-reveal__atmosphere" aria-hidden>
+        <video
+          className="home-proof-reveal__atmosphere-video"
+          src={home.proof.daylight.src}
+          muted
+          playsInline
+          autoPlay
+          loop
+          preload="metadata"
+        />
+      </div>
+
       <div ref={stageRef} className="home-proof-reveal__stage">
         <ProofClip
           src={home.proof.daylight.src}
@@ -71,6 +86,9 @@ export function HomeProofBand() {
           className="home-proof-reveal__clip"
         />
       </div>
+
+      <div className="home-proof-reveal__grain" aria-hidden />
+      <div className="home-proof-reveal__vignette" aria-hidden />
     </section>
   );
 }

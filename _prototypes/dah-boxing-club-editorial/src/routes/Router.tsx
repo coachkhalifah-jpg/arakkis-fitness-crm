@@ -1,4 +1,5 @@
 import { marketingPaths } from "../config/urls";
+import { IntroDesktopLab } from "../lab/IntroDesktopLab";
 import { usePathname } from "../lib/usePathname";
 import { ClubPage } from "./ClubPage";
 import { ClubsPage } from "./ClubsPage";
@@ -10,10 +11,15 @@ import { NotFound } from "./NotFound";
  * `/` → Coach Khalifah homepage
  * `/clubs` → clubs discovery
  * `/clubs/dah` → accepted DAH DoR (soft-launch gated CTAs)
+ * `/__lab/intro-desktop` → local desktop intro layout lab (not production nav)
  * other `/clubs/:slug` → not available
  */
 export function Router() {
   const pathname = usePathname().replace(/\/+$/, "") || "/";
+
+  if (pathname === "/__lab/intro-desktop") {
+    return <IntroDesktopLab />;
+  }
 
   if (pathname === marketingPaths.home || pathname === "") {
     return <HomePage />;

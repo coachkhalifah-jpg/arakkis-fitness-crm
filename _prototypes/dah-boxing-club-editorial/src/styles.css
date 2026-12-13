@@ -1272,6 +1272,53 @@
   padding-bottom: var(--spacing-section);
 }
 
+/* Type lockup — accepted desktop composition (B). Mobile stacks. */
+.home-about--lockup {
+  align-items: center;
+}
+
+.home-about__lockup {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  width: min(100%, 52rem);
+  margin-inline: auto;
+}
+
+.home-about__rail {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  min-width: 0;
+  will-change: transform;
+}
+
+.home-about__copy-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  align-items: center;
+}
+
+.home-about__tilt--lockup {
+  justify-content: center;
+}
+
+.home-about__display--lockup {
+  max-width: 12ch;
+  margin-inline: auto;
+}
+
+.home-about__media--lockup {
+  margin-inline: auto;
+}
+
+@media (max-width: 899px) {
+  .home-about--lockup .home-stack__kicker {
+    text-align: center;
+  }
+}
+
 .home-about__type-block {
   display: flex;
   flex-direction: column;
@@ -1482,6 +1529,64 @@
 }
 
 @media (min-width: 900px) {
+  .home-about--lockup.home-about--landing {
+    /* Tighter vertical packing — avoid inventing empty field */
+    min-height: auto;
+    justify-content: flex-start;
+    padding-top: calc(3.5rem + 2.5rem);
+    padding-bottom: clamp(3rem, 8vw, 5rem);
+  }
+
+  .home-about__lockup {
+    display: grid;
+    /* Fixed tracks — avoid a wide empty fr column beside short copy */
+    width: max-content;
+    max-width: 100%;
+    margin-inline: auto;
+    grid-template-columns: minmax(16rem, 24rem) minmax(16rem, 21rem);
+    gap: 1.1rem;
+    align-items: end;
+  }
+
+  .home-about__rail {
+    gap: 0.65rem;
+    padding-bottom: 0.35rem;
+  }
+
+  .home-about__tilt--lockup {
+    justify-content: flex-start;
+  }
+
+  .home-about__display--lockup {
+    margin-inline: 0;
+    font-size: clamp(2.2rem, 5.5vw, 4.25rem);
+    text-align: left;
+  }
+
+  .home-about--lockup .home-stack__kicker {
+    text-align: left;
+  }
+
+  .home-about__copy-stack {
+    align-items: flex-start;
+    gap: 0.7rem;
+    margin-top: 0.35rem;
+  }
+
+  .home-about__copy-stack .home-about__copy {
+    text-align: left;
+    max-width: 28ch;
+    font-size: 0.95rem;
+    line-height: 1.28;
+  }
+
+  .home-about__media--lockup {
+    max-width: none;
+    width: 100%;
+    margin-inline: 0;
+    justify-self: stretch;
+  }
+
   .home-about__row--split {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     gap: 2.5rem;
@@ -1725,6 +1830,40 @@
   flex-direction: column;
   justify-content: space-between;
   gap: 3rem;
+}
+
+@media (min-width: 900px) {
+  .home-close--draft {
+    /* Proximity: keep headline, commitment, invite, and CTA as one unit */
+    min-height: min(70svh, 36rem);
+    justify-content: flex-start;
+    gap: 1.75rem;
+    padding-block: clamp(3rem, 6vw, 4.5rem);
+  }
+
+  .home-close__stage {
+    flex: 0 0 auto;
+    gap: 1.1rem;
+    max-width: 40rem;
+  }
+
+  .home-close__display {
+    font-size: clamp(3.25rem, 7vw, 5.75rem);
+  }
+
+  .home-close__footer {
+    margin-top: 0.5rem;
+    max-width: 40rem;
+    padding-top: 1.15rem;
+    gap: 1.25rem;
+  }
+
+  .home-close__cta {
+    width: auto;
+    min-width: 12rem;
+    max-width: none;
+    padding-inline: 1.35rem;
+  }
 }
 
 .home-close > *:not(.home-soft-wash) {
@@ -2034,23 +2173,78 @@
   background: var(--home-bone);
 }
 
-/* Accent 7 — diamond → full-bleed open (day proof only) */
+/* Accent 7 — diamond → framed open (day proof).
+   Source is ~720×1280; avoid full-bleed upscale on desktop (pixelation).
+   Atmosphere + grain carry the band; the sharp stage stays near native scale. */
 .home-proof-reveal {
+  --home-proof-reveal-h: min(72svh, 38rem);
   position: relative;
-  min-height: min(78svh, 42rem);
-  align-items: stretch;
+  height: var(--home-proof-reveal-h);
+  min-height: var(--home-proof-reveal-h);
+  max-height: var(--home-proof-reveal-h);
+  align-items: center;
+  justify-content: center;
   padding: 0;
   overflow: hidden;
+  background: #141014;
+}
+
+.home-proof-reveal__atmosphere {
+  position: absolute;
+  inset: -8%;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.home-proof-reveal__atmosphere-video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: blur(28px) saturate(0.85) brightness(0.55);
+  transform: scale(1.12);
+}
+
+.home-proof-reveal__grain,
+.home-proof-reveal__vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.home-proof-reveal__grain {
+  opacity: 0.22;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+}
+
+.home-proof-reveal__vignette {
+  background: radial-gradient(
+    70% 65% at 50% 45%,
+    transparent 35%,
+    rgba(10, 8, 10, 0.35) 70%,
+    rgba(10, 8, 10, 0.72) 100%
+  );
 }
 
 .home-proof-reveal__stage {
   position: relative;
-  width: 100%;
-  min-height: inherit;
+  z-index: 1;
+  width: min(100% - 2.5rem, 22rem);
+  height: auto;
+  aspect-ratio: 9 / 16;
+  max-height: calc(var(--home-proof-reveal-h) - 2.5rem);
+  min-height: 0;
   display: flex;
-  align-items: center;
+  align-items: stretch;
   justify-content: center;
   will-change: clip-path, transform;
+  box-shadow:
+    0 0 0 1px rgba(244, 241, 236, 0.08),
+    0 18px 40px rgba(0, 0, 0, 0.45);
 }
 
 .home-proof-reveal .home-proof-reveal__clip,
@@ -2058,18 +2252,23 @@
   margin: 0;
   width: 100%;
   height: 100%;
-  min-height: inherit;
+  min-height: 0;
 }
 
 .home-proof-reveal .home-proof-clip__frame {
+  position: relative;
   width: 100%;
   height: 100%;
-  min-height: inherit;
+  min-height: 0;
   aspect-ratio: auto;
   box-shadow: none;
 }
 
 .home-proof-reveal .home-proof-clip__video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   object-fit: cover;
 }
 
@@ -2109,7 +2308,14 @@
 
   .home-proof-reveal,
   .home-proof-reveal.home-proof-band {
+    --home-proof-reveal-h: min(78svh, 42rem);
     padding-block: 0;
+  }
+
+  /* Keep sharp stage ≤ ~source width so we don't invent pixels */
+  .home-proof-reveal__stage {
+    width: min(28rem, 42vw);
+    max-height: calc(var(--home-proof-reveal-h) - 3.5rem);
   }
 
   .home-proof-reveal .home-proof-band--day .home-proof-clip,
@@ -2122,8 +2328,16 @@
   }
 }
 
+@media (max-width: 899px) {
+  /* Phone width ≈ source width — atmosphere still helps, stage can be larger */
+  .home-proof-reveal__stage {
+    width: min(100% - 2rem, 24rem);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .home-proof-clip__video {
+  .home-proof-clip__video,
+  .home-proof-reveal__atmosphere-video {
     display: none;
   }
 
@@ -2135,13 +2349,46 @@
   .home-proof-clip--night .home-proof-clip__frame {
     background: rgba(244, 241, 236, 0.06);
   }
+
+  .home-proof-reveal__atmosphere {
+    background: #1a1214;
+  }
 }
 
-/* —— Approach + mitt —— */
+/* —— Approach + mitt ——
+   Trial: LB-ABOUT-STACK denser rows (`home-belief--about-stack`).
+   Undo snapshot: saved/home-belief-pre-about-stack/ */
 .home-belief {
   display: grid;
   gap: 2.75rem;
   align-items: start;
+}
+
+.home-belief__stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  min-width: 0;
+}
+
+.home-belief__row {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1.5rem;
+  width: 100%;
+}
+
+.home-belief__col {
+  min-width: 0;
+  flex: 2;
+}
+
+.home-belief__col--copy {
+  display: flex;
+  flex: 1;
+  justify-content: center;
+  align-items: center;
 }
 
 .home-belief__copy,
@@ -2161,15 +2408,89 @@
   width: min(100%, 18rem);
 }
 
+/* Mobile: stack rows tight — keep the phone rhythm that already works */
+.home-belief--about-stack .home-belief__row {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+}
+
+.home-belief--about-stack .home-belief__col--copy {
+  justify-content: flex-start;
+  padding-block: 0.85rem;
+}
+
+.home-belief--about-stack .home-stack__emphasis {
+  margin-top: 0.35rem;
+}
+
 @media (min-width: 900px) {
-  .home-belief {
-    grid-template-columns: minmax(0, 1.1fr) minmax(16rem, 0.9fr);
-    gap: 3rem;
+  .home-panel--night:has(.home-belief) {
+    padding-block: clamp(2.75rem, 5.5vw, 4rem);
+  }
+
+  .home-belief--about-stack {
+    width: max-content;
+    max-width: min(100%, 58rem);
+    margin-inline: auto;
+    grid-template-columns: minmax(20rem, 30rem) minmax(15rem, 17.5rem);
+    gap: 1.25rem 1.35rem;
     align-items: center;
   }
 
-  .home-belief__clip {
-    width: min(100%, 20rem);
+  /* LB-ABOUT-STACK: centered rows, short vertical cadence between display ↔ copy */
+  .home-belief--about-stack .home-belief__stack {
+    gap: 0.15rem;
+  }
+
+  .home-belief--about-stack .home-belief__row {
+    flex-direction: row;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 1.75rem;
+    min-height: 0;
+  }
+
+  .home-belief--about-stack .home-belief__col--copy {
+    justify-content: flex-start;
+    padding-block: 0.35rem 0.55rem;
+  }
+
+  .home-belief--about-stack .home-belief__col--copy .home-belief__copy {
+    width: auto;
+    max-width: 28ch;
+    text-align: left;
+  }
+
+  .home-belief--about-stack .home-stack__display--belief {
+    max-width: 12ch;
+    font-size: clamp(2.5rem, 4.8vw, 4rem);
+    line-height: 0.8;
+  }
+
+  .home-belief--about-stack .home-stack__emphasis {
+    margin: 0.15rem 0 0;
+    max-width: 11ch;
+    font-size: clamp(2rem, 3.8vw, 3rem);
+    line-height: 0.82;
+  }
+
+  .home-belief--about-stack .home-stack__kicker {
+    margin-bottom: 0.65rem;
+  }
+
+  .home-belief--about-stack .home-belief__aside {
+    gap: 1.1rem;
+    align-items: stretch;
+  }
+
+  .home-belief--about-stack .home-belief__clip {
+    width: 100%;
+    max-width: none;
+  }
+
+  .home-belief--about-stack .home-mitt {
+    padding-top: 1.5rem;
   }
 }
 
@@ -2242,6 +2563,26 @@
   transform: scale(0.96);
 }
 
+.home-community-copy__lockup {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  width: 100%;
+}
+
+.home-community-copy__lead {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.home-community-copy__rail {
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+  align-items: flex-start;
+}
+
 .home-community-copy__body {
   text-transform: none;
   letter-spacing: 0.01em;
@@ -2252,7 +2593,7 @@
 
 .home-community-copy__cta {
   display: inline-flex;
-  margin-top: 1.25rem;
+  margin-top: 0.35rem;
   align-items: center;
   justify-content: center;
   min-height: 2.85rem;
@@ -2271,6 +2612,40 @@
 
 .home-community-copy__cta:hover {
   background: var(--home-night);
+}
+
+@media (min-width: 900px) {
+  .home-community-copy--lockup.home-panel {
+    padding-block: clamp(3rem, 6vw, 4.5rem);
+  }
+
+  .home-community-copy__lockup {
+    width: max-content;
+    max-width: 100%;
+    margin-inline: auto;
+    display: grid;
+    grid-template-columns: minmax(16rem, 26rem) minmax(16rem, 24rem);
+    gap: 1.25rem 1.5rem;
+    align-items: end;
+  }
+
+  .home-community-copy__lead {
+    gap: 0.75rem;
+  }
+
+  .home-community-copy__lead .home-stack__display {
+    max-width: 11ch;
+    font-size: clamp(2.6rem, 5.5vw, 4.5rem);
+  }
+
+  .home-community-copy__rail {
+    gap: 0.85rem;
+    padding-bottom: 0.2rem;
+  }
+
+  .home-community-copy__body {
+    max-width: 34ch;
+  }
 }
 
 @media (max-width: 700px) {

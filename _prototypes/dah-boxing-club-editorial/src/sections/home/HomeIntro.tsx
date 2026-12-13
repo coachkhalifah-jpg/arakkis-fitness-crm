@@ -9,6 +9,8 @@ gsap.registerPlugin(ScrollTrigger);
 
 /**
  * HOME landing — The coach.
+ * Desktop: type lockup (copy rail flush beside portrait).
+ * Mobile: stacked composition (unchanged rhythm).
  * Accent 11: portrait parallax vs type (desktop).
  * Accent 6: cursor tilt on the name headline only.
  */
@@ -16,17 +18,13 @@ export function HomeIntro() {
   const [first, second] = home.intro.paragraphs;
   const sectionRef = useRef<HTMLElement | null>(null);
   const mediaRef = useRef<HTMLElement | null>(null);
-  const typeARef = useRef<HTMLDivElement | null>(null);
-  const typeBRef = useRef<HTMLDivElement | null>(null);
-  const typeCRef = useRef<HTMLDivElement | null>(null);
+  const railRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     const section = sectionRef.current;
     const media = mediaRef.current;
-    const typeNodes = [typeARef.current, typeBRef.current, typeCRef.current].filter(
-      Boolean,
-    ) as HTMLElement[];
-    if (!section || !media || typeNodes.length === 0) return;
+    const rail = railRef.current;
+    if (!section || !media || !rail) return;
 
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduce) return;
@@ -37,7 +35,7 @@ export function HomeIntro() {
       const tweens: gsap.core.Tween[] = [];
 
       const portrait = gsap.to(media, {
-        yPercent: 14,
+        yPercent: 8,
         ease: "none",
         scrollTrigger: {
           trigger: section,
@@ -49,8 +47,8 @@ export function HomeIntro() {
       tweens.push(portrait);
       if (portrait.scrollTrigger) triggers.push(portrait.scrollTrigger);
 
-      const copy = gsap.to(typeNodes, {
-        yPercent: -7,
+      const copy = gsap.to(rail, {
+        yPercent: -4,
         ease: "none",
         scrollTrigger: {
           trigger: section,
@@ -75,30 +73,37 @@ export function HomeIntro() {
     <section
       id={home.intro.id}
       ref={sectionRef}
-      className="home-panel home-panel--bone home-about home-about--landing"
+      className="home-panel home-panel--bone home-about home-about--landing home-about--lockup"
       aria-label="The coach"
     >
-      <div ref={typeARef} className="home-about__type-block">
-        <p className="home-stack__kicker">{home.intro.sectionLabel}</p>
+      <div className="home-about__lockup">
+        <div ref={railRef} className="home-about__rail">
+          <p className="home-stack__kicker">{home.intro.sectionLabel}</p>
 
-        <div className="home-about__row">
-          <div className="home-about__col">
-            <TiltDisplay className="home-about__tilt">
-              <CodegridSlide as="h2" className="home-about__display" start="top 95%" delay={0.15}>
-                {home.intro.nameLine}
+          <TiltDisplay className="home-about__tilt home-about__tilt--lockup">
+            <CodegridSlide
+              as="h2"
+              className="home-about__display home-about__display--lockup"
+              start="top 95%"
+              delay={0.15}
+            >
+              {home.intro.nameLine}
+            </CodegridSlide>
+          </TiltDisplay>
+
+          <div className="home-about__copy-stack">
+            <CodegridSlide as="p" className="home-about__copy" start="top 95%" delay={0.28}>
+              {first}
+            </CodegridSlide>
+            {second ? (
+              <CodegridSlide as="p" className="home-about__copy" start="top 92%" delay={0.1}>
+                {second}
               </CodegridSlide>
-            </TiltDisplay>
+            ) : null}
           </div>
         </div>
-      </div>
 
-      <div className="home-about__row home-about__row--split">
-        <div ref={typeBRef} className="home-about__col home-about__col--copy">
-          <CodegridSlide as="p" className="home-about__copy" start="top 95%" delay={0.28}>
-            {first}
-          </CodegridSlide>
-        </div>
-        <figure ref={mediaRef} className="home-about__media">
+        <figure ref={mediaRef} className="home-about__media home-about__media--lockup">
           <img
             src={home.intro.portraitSrc}
             alt={home.intro.portraitAlt}
@@ -109,19 +114,6 @@ export function HomeIntro() {
           />
         </figure>
       </div>
-
-      {second ? (
-        <div className="home-about__row home-about__row--split home-about__row--reverse">
-          <div ref={typeCRef} className="home-about__col home-about__col--copy">
-            <CodegridSlide as="p" className="home-about__copy" start="top 92%" delay={0.1}>
-              {second}
-            </CodegridSlide>
-          </div>
-          <div className="home-about__col" aria-hidden>
-            <p className="home-about__ghost">Coach</p>
-          </div>
-        </div>
-      ) : null}
     </section>
   );
 }
