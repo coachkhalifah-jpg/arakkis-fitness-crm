@@ -1,3 +1,10 @@
+import {
+  EOKE_PARTICIPATION_WAIVER_EFFECTIVE_DATE_LABEL,
+  EOKE_PARTICIPATION_WAIVER_EXACT_TEXT,
+  EOKE_PARTICIPATION_WAIVER_VERSION_ID,
+  EOKE_PARTICIPATION_WAIVER_VERSION_LABEL,
+} from "@/lib/legal/eoke-participation-waiver";
+
 export type LegalDocument = {
   slug: string;
   type: string;
@@ -6,8 +13,18 @@ export type LegalDocument = {
   effectiveDate: string;
   required: "EVERY_BOOKING" | "VERSION_CHANGE" | "INFORMATIONAL" | "OPTIONAL";
   versionId: string;
+  /** When set, published page renders this verbatim (preferred for booking-required instruments). */
+  bodyText?: string;
   sections: Array<{ heading?: string; text: string }>;
 };
+
+/** Reconstruct the text participants can read for a published legal document. */
+export function legalDocumentPresentedText(document: LegalDocument): string {
+  if (document.bodyText !== undefined) return document.bodyText;
+  return document.sections
+    .map((section) => (section.heading ? `${section.heading}\n\n${section.text}` : section.text))
+    .join("\n\n");
+}
 
 export const legalDocuments: LegalDocument[] = [
   {
@@ -41,36 +58,13 @@ export const legalDocuments: LegalDocument[] = [
     slug: "liability-waiver",
     type: "EOKE_PARTICIPATION_WAIVER",
     title: "Eoke LLC Participation Liability Waiver",
-    version: "1.0.0",
-    effectiveDate: "August 3, 2026",
+    version: EOKE_PARTICIPATION_WAIVER_VERSION_LABEL,
+    effectiveDate: EOKE_PARTICIPATION_WAIVER_EFFECTIVE_DATE_LABEL,
     required: "EVERY_BOOKING",
-    versionId: "06400000-0000-0000-0000-000000000001",
-    sections: [
-      {
-        text: "The individual accepting this Waiver desires to participate in boxing, boxing fitness, group fitness, strength and conditioning, personal training, and related physical activities sponsored, organized, or instructed by Eoke LLC, including Activities conducted at third-party Host Facilities or partner locations.",
-      },
-      {
-        text: "I am aware and understand that the Activity is potentially dangerous and involves the risk of serious injury, disability, death, and/or property damage, including risks arising from the actions, omissions, or negligence of Eoke or the applicable Host Facility.",
-      },
-      {
-        text: "I warrant that I am physically fit to participate, and that my participation is voluntary and taken with knowledge of the dangers involved.",
-      },
-      {
-        text: "I HEREBY AGREE TO ACCEPT AND ASSUME ANY AND ALL RISKS OF INJURY, DISABILITY, DEATH, AND/OR PROPERTY DAMAGE ARISING FROM MY PARTICIPATION IN THE ACTIVITY, WHETHER CAUSED BY THE ORDINARY NEGLIGENCE OF EOKE AND/OR THE APPLICABLE HOST FACILITY, OR OTHERWISE.",
-      },
-      {
-        heading: "Release and Indemnification",
-        text: "I expressly waive and release claims against Eoke, the applicable Host Facility, and their respective owners, officers, directors, managers, members, employees, coaches, trainers, contractors, agents, affiliates, successors, and assigns. I shall defend, indemnify, and hold harmless those Releasees against third-party claims related to my participation, including claims related to my own negligence or the ordinary negligence of Eoke and/or the applicable Host Facility.",
-      },
-      {
-        heading: "Medical Treatment",
-        text: "I consent to necessary medical treatment if injured or requiring medical attention during participation. I am solely responsible for related costs, transportation, and evacuation, and release Eoke and the applicable Host Facility from claims based on that treatment or medical service.",
-      },
-      {
-        heading: "Electronic Acknowledgment",
-        text: "By affirmatively accepting this Waiver through Arakkis, I acknowledge that I have read it, understand that I am giving up substantial legal rights, including the right to sue to the extent stated above, and accept it freely and voluntarily.",
-      },
-    ],
+    versionId: EOKE_PARTICIPATION_WAIVER_VERSION_ID,
+    // Verbatim acceptance-recorded instrument (migration 0064). Do not paraphrase.
+    bodyText: EOKE_PARTICIPATION_WAIVER_EXACT_TEXT,
+    sections: [],
   },
   {
     slug: "cancellation",
@@ -78,7 +72,8 @@ export const legalDocuments: LegalDocument[] = [
     title: "Cancellation & Refund Policy",
     version: "1.0.0",
     effectiveDate: "August 3, 2026",
-    required: "EVERY_BOOKING",
+    // Pilot package requires only EOKE_PARTICIPATION_WAIVER; not a booking checkbox today.
+    required: "INFORMATIONAL",
     versionId: "03500000-0000-0000-0000-000000000003",
     sections: [
       {
