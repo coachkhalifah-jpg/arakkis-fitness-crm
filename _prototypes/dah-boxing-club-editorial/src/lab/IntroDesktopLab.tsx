@@ -17,8 +17,8 @@ const VARIANTS: { id: Variant; label: string; note: string }[] = [
   },
   {
     id: "lockup",
-    label: "B · Type lockup",
-    note: "Even denser: copy hugs the portrait edge; paragraphs share one short column beside the image.",
+    label: "B · Type lockup ✓",
+    note: "Accepted — promoted to production HomeIntro (desktop). Mobile stays stacked.",
   },
 ];
 
@@ -27,7 +27,7 @@ const VARIANTS: { id: Variant; label: string; note: string }[] = [
  * Route: /__lab/intro-desktop — not linked from production nav.
  */
 export function IntroDesktopLab() {
-  const [variant, setVariant] = useState<Variant>("cluster");
+  const [variant, setVariant] = useState<Variant>("lockup");
   const [first, second] = home.intro.paragraphs;
 
   return (
