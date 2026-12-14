@@ -1,0 +1,3 @@
+// From HomePage.tsx — order under <main>:
+        <HomeBelief />
+        <ContinuousType />

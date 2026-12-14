@@ -1,7 +1,10 @@
 /**
  * Configurable club page content — organization / season / destinations.
- * Prototype values are provisional until Product/Legal approve.
+ * Visual/content baseline: tip DoR. Destinations: absolute tip + marketing paths.
  */
+
+import { contactHref as contactHrefFromEnv } from "../config/env";
+import { marketingPaths, tipEventsUrl, tipLegalUrl, tipManageBookingsUrl } from "../config/urls";
 
 export type Accent = "orange";
 
@@ -56,6 +59,11 @@ export type ClubContent = {
   };
 };
 
+/** Tip DoR verified contact; optional env override for deploy-time swaps. */
+const tipContactEmail = "coachkhalifah@gmail.com";
+const tipContactHref = "mailto:coachkhalifah@gmail.com";
+const approvedContact = contactHrefFromEnv() || tipContactHref;
+
 export const club: ClubContent = {
   slug: "dah",
   shortName: "DAH",
@@ -68,15 +76,15 @@ export const club: ClubContent = {
   accent: "orange",
   campaignArtSrc: "/flyer-art.jpg",
   campaignArtAlt: "",
-  contactEmail: "coachkhalifah@gmail.com",
-  contactHref: "mailto:coachkhalifah@gmail.com",
-  legalHref: "/legal",
+  contactEmail: tipContactEmail,
+  contactHref: approvedContact,
+  legalHref: tipLegalUrl("participation-agreement"),
   explore: {
     coachProfileHref: "#coach",
-    allClubsHref: "/clubs",
-    upcomingClassesHref: "/events",
-    manageRegistrationHref: "/account",
-    contactHref: "mailto:coachkhalifah@gmail.com",
+    allClubsHref: marketingPaths.clubsIndex,
+    upcomingClassesHref: tipEventsUrl(),
+    manageRegistrationHref: tipManageBookingsUrl(),
+    contactHref: approvedContact,
   },
   purpose: {
     lines: ["Learn To Box.", "Move Better.", "Grow Stronger."],

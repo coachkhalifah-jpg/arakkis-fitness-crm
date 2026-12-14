@@ -1,12 +1,16 @@
 import { RevealText } from "../components/RevealText";
+import { RegisterCta } from "../components/RegisterCta";
+import { primaryLaunchCta } from "../config/launch";
 import { club } from "../data/club";
-import { primaryCtaHref, primaryCtaLabel, type ProgramOffer } from "../data/programs";
+import type { ProgramOffer } from "../data/programs";
 
 type Props = {
   programs: ProgramOffer[];
 };
 
 export function FinalCta({ programs }: Props) {
+  const cta = primaryLaunchCta(programs);
+
   return (
     <section className="bg-orange px-[var(--spacing-gutter)] py-[var(--spacing-section)] text-ink">
       <div className="mx-auto max-w-lg">
@@ -17,18 +21,21 @@ export function FinalCta({ programs }: Props) {
           stagger={0.12}
         />
 
-        <a
-          href={primaryCtaHref(programs)}
+        <RegisterCta
+          cta={cta}
           className="mt-10 flex h-14 w-full items-center justify-center bg-ink text-sm font-semibold uppercase tracking-[0.12em] text-cream"
-        >
-          {primaryCtaLabel(programs)}
-        </a>
+          softClassName="mt-10 flex h-14 w-full items-center justify-center bg-ink/70 text-sm font-semibold uppercase tracking-[0.12em] text-cream/85"
+        />
 
         <p className="mt-8 text-center text-xs font-medium text-ink/75">
           Questions?{" "}
-          <a href={club.contactHref} className="underline underline-offset-2">
-            Contact {club.shortName}
-          </a>
+          {club.contactHref ? (
+            <a href={club.contactHref} className="underline underline-offset-2">
+              Contact {club.shortName}
+            </a>
+          ) : (
+            <span>Contact channel pending verification</span>
+          )}
         </p>
       </div>
     </section>

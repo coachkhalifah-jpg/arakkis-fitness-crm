@@ -1,0 +1,1 @@
+Frozen snapshot of homepage section 02 / The approach (HomeBelief + MittInteract) before template-informed draft v2. Live component remains src/sections/home/HomeBelief.tsx — restore from these .txt copies if a later draft regresses it.

@@ -8,12 +8,13 @@ export default defineConfig({
     react(),
     tailwindcss(),
     {
-      name: "clubs-path-alias",
+      name: "spa-clubs-fallback",
       configureServer(server) {
         server.middlewares.use((req, _res, next) => {
-          // Bookmark/CRM-style /clubs URLs should land on the editorial SPA.
-          if (req.url && /^\/clubs\/?(\?.*)?$/.test(req.url.split("#")[0])) {
-            const q = req.url.includes("?") ? req.url.slice(req.url.indexOf("?")) : "";
+          // Serve index.html for parent + club SPA paths; keep browser pathname.
+          const path = req.url?.split("?")[0] ?? "";
+          if (path === "/clubs" || path === "/clubs/" || /^\/clubs\/[^/]+\/?$/.test(path)) {
+            const q = req.url?.includes("?") ? req.url.slice(req.url.indexOf("?")) : "";
             req.url = `/${q}`;
           }
           next();

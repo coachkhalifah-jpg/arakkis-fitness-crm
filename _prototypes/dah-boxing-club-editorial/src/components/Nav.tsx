@@ -325,8 +325,8 @@ export function Nav() {
                   {club.locationLabel}
                 </p>
                 <p className="mt-3 flex justify-center gap-4 text-center text-xs text-ink/45">
-                  <a href={club.contactHref}>Contact</a>
-                  <a href={club.legalHref}>Legal</a>
+                  {club.contactHref ? <a href={club.contactHref}>Contact</a> : null}
+                  <a href={club.legalHref || "#"}>Legal</a>
                 </p>
                 <p className="mt-3 text-center text-xs text-ink/45">© {club.name}</p>
               </div>

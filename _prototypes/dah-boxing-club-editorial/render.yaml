@@ -1,0 +1,20 @@
+# Marketing Static Site only — does NOT define the Arakkis tip Web Service.
+# Prefer connecting this Blueprint to a marketing-only Render service, or
+# configure the same settings in the Render Dashboard without a Blueprint.
+# Do not apply this file as a monorepo Blueprint that replaces tip infra.
+
+# When using Dashboard (preferred): set Root Directory to
+# `_prototypes/dah-boxing-club-editorial` on the Git-connected service.
+# This file is a reference Blueprint for the marketing app folder only.
+
+services:
+  - type: web
+    name: coachkhalifah-marketing
+    runtime: static
+    buildCommand: npm ci && npm run build
+    staticPublishPath: dist
+    pullRequestPreviewsEnabled: false
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html

@@ -1,0 +1,258 @@
+/* Local-only desktop intro lab. Production HomeIntro styles are untouched. */
+
+.intro-lab {
+  min-height: 100svh;
+  background: var(--home-bone, #f4f1ec);
+  color: var(--home-night, #0a0a0a);
+}
+
+.intro-lab__chrome {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  border-bottom: 1px solid rgba(10, 10, 10, 0.12);
+  background: rgba(244, 241, 236, 0.94);
+  backdrop-filter: blur(8px);
+}
+
+.intro-lab__chrome-inner {
+  max-width: 72rem;
+  margin-inline: auto;
+  padding: 0.85rem var(--spacing-gutter, 1.25rem) 1rem;
+}
+
+.intro-lab__eyebrow {
+  margin: 0 0 0.55rem;
+  font-family: var(--font-narrow);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(10, 10, 10, 0.5);
+}
+
+.intro-lab__tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.intro-lab__tab {
+  min-height: 2.15rem;
+  padding: 0 0.85rem;
+  border: 1px solid rgba(10, 10, 10, 0.18);
+  background: transparent;
+  color: var(--home-night, #0a0a0a);
+  font-family: var(--font-narrow);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.intro-lab__tab.is-active {
+  background: var(--home-night, #0a0a0a);
+  border-color: var(--home-night, #0a0a0a);
+  color: var(--home-bone, #f4f1ec);
+}
+
+.intro-lab__note,
+.intro-lab__hint {
+  margin: 0.65rem 0 0;
+  max-width: 62ch;
+  font-family: var(--font-narrow);
+  font-size: 0.78rem;
+  line-height: 1.4;
+  letter-spacing: 0.02em;
+  color: rgba(10, 10, 10, 0.62);
+}
+
+.intro-lab__hint {
+  margin-top: 0.25rem;
+  color: rgba(10, 10, 10, 0.45);
+}
+
+.intro-lab__stage {
+  padding-bottom: 3rem;
+}
+
+/* —— A · Tight cluster —— */
+.intro-lab-cluster {
+  display: flex;
+  justify-content: center;
+  padding-top: calc(3.5rem + 1.25rem);
+  padding-bottom: 3rem;
+  /* Don't stretch to full viewport height — that invents empty space */
+  min-height: 0;
+}
+
+.intro-lab-cluster__frame {
+  position: relative;
+  width: min(100%, 58rem);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.intro-lab-cluster__kicker {
+  margin-bottom: 0;
+}
+
+.intro-lab-cluster__name {
+  margin: 0;
+  max-width: 14ch;
+}
+
+.intro-lab-cluster__body {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  margin-top: 0.35rem;
+}
+
+.intro-lab-cluster__copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  align-items: center;
+}
+
+.intro-lab-cluster__ghost {
+  display: none;
+}
+
+@media (min-width: 900px) {
+  .intro-lab-cluster__frame {
+    gap: 0.85rem;
+  }
+
+  .intro-lab-cluster__body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(14rem, 20rem);
+    gap: 1.5rem 1.75rem;
+    align-items: start;
+    margin-top: 0.15rem;
+  }
+
+  .intro-lab-cluster__copy {
+    align-items: flex-start;
+    gap: 0.95rem;
+    padding-top: 0.15rem;
+  }
+
+  .intro-lab-cluster__copy .home-about__copy {
+    text-align: left;
+    max-width: 30ch;
+  }
+
+  .intro-lab-cluster__media {
+    max-width: none;
+    width: 100%;
+    justify-self: stretch;
+  }
+
+  .intro-lab-cluster__ghost {
+    display: block;
+    position: absolute;
+    left: -0.15rem;
+    bottom: -0.4rem;
+    margin: 0;
+    font-size: clamp(3.5rem, 8vw, 5.5rem);
+    opacity: 0.55;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .intro-lab-cluster__body {
+    position: relative;
+    z-index: 1;
+  }
+}
+
+/* —— B · Type lockup (denser) —— */
+.intro-lab-lockup {
+  display: flex;
+  justify-content: center;
+  padding-top: calc(3.5rem + 1.25rem);
+  padding-bottom: 3rem;
+  min-height: 0;
+}
+
+.intro-lab-lockup__frame {
+  width: min(100%, 52rem);
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.intro-lab-lockup__rail {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.intro-lab-lockup__name {
+  margin: 0;
+  max-width: 12ch;
+  font-size: clamp(2.2rem, 7vw, 4.25rem);
+}
+
+.intro-lab-lockup__copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+@media (min-width: 900px) {
+  .intro-lab-lockup__frame {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(15rem, 19rem);
+    gap: 1.35rem;
+    align-items: end;
+  }
+
+  .intro-lab-lockup__rail {
+    gap: 0.65rem;
+    padding-bottom: 0.35rem;
+  }
+
+  .intro-lab-lockup__copy {
+    align-items: flex-start;
+    gap: 0.7rem;
+    margin-top: 0.35rem;
+  }
+
+  .intro-lab-lockup__copy .home-about__copy {
+    text-align: left;
+    max-width: 28ch;
+    font-size: 0.95rem;
+    line-height: 1.28;
+  }
+
+  .intro-lab-lockup__media {
+    max-width: none;
+    width: 100%;
+    margin: 0;
+  }
+}
+
+@media (max-width: 899px) {
+  .intro-lab-cluster .home-about__media,
+  .intro-lab-lockup .home-about__media {
+    max-width: 20rem;
+    margin-inline: auto;
+  }
+
+  .intro-lab-cluster__name,
+  .intro-lab-lockup__name {
+    text-align: center;
+    margin-inline: auto;
+  }
+
+  .intro-lab-cluster__kicker,
+  .intro-lab-lockup .home-stack__kicker {
+    text-align: center;
+  }
+}
