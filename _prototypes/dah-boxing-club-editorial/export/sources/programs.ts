@@ -34,6 +34,7 @@ export type ProgramCommercial = {
   /** When present, Ramadan FAQ + seasonal note apply for this program */
   ramadanTraining?: {
     scheduleLabel: string;
+    windowLabel: "pre-suhoor" | "post-taraweeh";
   };
 };
 
@@ -115,7 +116,7 @@ function deriveOfferFields(
   const seasonalNote = commercial.ramadanTraining
     ? {
         title: "Training through Ramadan",
-        body: `Adjusted pre-suhoor schedule (${commercial.ramadanTraining.scheduleLabel}).`,
+        body: `Adjusted ${commercial.ramadanTraining.windowLabel} schedule (${commercial.ramadanTraining.scheduleLabel}).`,
       }
     : undefined;
   return {
@@ -177,7 +178,8 @@ const fightWithinCommercial: ProgramCommercial = {
   installmentDates: ["January 14", "February 11", "March 11"],
   trialSessionCount: 2,
   ramadanTraining: {
-    scheduleLabel: "4:00–5:00 AM",
+    scheduleLabel: "10:00–11:00 PM",
+    windowLabel: "post-taraweeh",
   },
 };
 
@@ -205,7 +207,7 @@ export const fightWithin: ProgramOffer = {
     },
     {
       label: "Ramadan adjustment",
-      detail: `Pre-suhoor training ${fightWithinCommercial.ramadanTraining!.scheduleLabel}`,
+      detail: `Post-taraweeh training ${fightWithinCommercial.ramadanTraining!.scheduleLabel}`,
     },
     {
       label: "Make-up / holidays",

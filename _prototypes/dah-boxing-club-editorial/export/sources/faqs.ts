@@ -151,24 +151,27 @@ function ramadanAnswer(programs: ProgramOffer[]): FaqItem | null {
   if (withRamadan.length === 0) return null;
 
   if (withRamadan.length === 1) {
-    const schedule = withRamadan[0].commercial.ramadanTraining!.scheduleLabel;
+    const ramadan = withRamadan[0].commercial.ramadanTraining!;
     return {
       id: "ramadan",
       scope: "seasonal",
       question: "Will training continue during Ramadan?",
-      answer: `Yes. We plan to continue training during Ramadan with an adjusted pre-suhoor schedule from ${schedule}. Confirmed dates and any further adjustments will be communicated to participants.`,
+      answer: `Yes. We plan to continue training during Ramadan with an adjusted ${ramadan.windowLabel} schedule from ${ramadan.scheduleLabel}. Confirmed dates and any further adjustments will be communicated to participants.`,
     };
   }
 
   const detail = withRamadan
-    .map((p) => `${p.name}: pre-suhoor ${p.commercial.ramadanTraining!.scheduleLabel}`)
+    .map((p) => {
+      const ramadan = p.commercial.ramadanTraining!;
+      return `${p.name}: ${ramadan.windowLabel} ${ramadan.scheduleLabel}`;
+    })
     .join("; ");
 
   return {
     id: "ramadan",
     scope: "seasonal",
     question: "Will training continue during Ramadan?",
-    answer: `Yes. Programs with Ramadan adjustments plan to continue training on a pre-suhoor schedule (${detail}). Confirmed dates and any further adjustments will be communicated to participants.`,
+    answer: `Yes. Programs with Ramadan adjustments plan to continue training on an adjusted schedule (${detail}). Confirmed dates and any further adjustments will be communicated to participants.`,
   };
 }
 

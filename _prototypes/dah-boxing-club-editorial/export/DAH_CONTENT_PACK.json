@@ -155,7 +155,7 @@
           },
           {
             "label": "Ramadan adjustment",
-            "detail": "Pre-suhoor training 4:00–5:00 AM"
+            "detail": "Post-taraweeh training 10:00–11:00 PM"
           },
           {
             "label": "Make-up / holidays",
@@ -171,7 +171,8 @@
           "installmentDates": ["January 14", "February 11", "March 11"],
           "trialSessionCount": 2,
           "ramadanTraining": {
-            "scheduleLabel": "4:00–5:00 AM"
+            "scheduleLabel": "10:00–11:00 PM",
+            "windowLabel": "post-taraweeh"
           }
         },
         "pricingInstallments": "3 × $69",
@@ -183,7 +184,7 @@
         },
         "seasonalNote": {
           "title": "Training through Ramadan",
-          "body": "Adjusted pre-suhoor schedule (4:00–5:00 AM)."
+          "body": "Adjusted post-taraweeh schedule (10:00–11:00 PM)."
         },
         "whatYoullLearn": [
           "Boxing fundamentals with progressive coaching",
@@ -526,7 +527,7 @@
         "id": "ramadan",
         "scope": "seasonal",
         "question": "Will training continue during Ramadan?",
-        "answer": "Yes. We plan to continue training during Ramadan with an adjusted pre-suhoor schedule from 4:00–5:00 AM. Confirmed dates and any further adjustments will be communicated to participants."
+        "answer": "Yes. We plan to continue training during Ramadan with an adjusted post-taraweeh schedule from 10:00–11:00 PM. Confirmed dates and any further adjustments will be communicated to participants."
       },
       {
         "id": "nutrition",
@@ -639,7 +640,7 @@
     },
     "seasonalNote": {
       "title": "Training through Ramadan",
-      "body": "Adjusted pre-suhoor schedule (4:00–5:00 AM)."
+      "body": "Adjusted post-taraweeh schedule (10:00–11:00 PM)."
     }
   },
   "hardcodedUiCopy": {
