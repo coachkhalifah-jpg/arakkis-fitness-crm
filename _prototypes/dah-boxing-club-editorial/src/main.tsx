@@ -3,12 +3,12 @@ import { createRoot } from "react-dom/client";
 import App from "./App";
 import "./styles.css";
 
-// Support CRM-style bookmarks like /clubs#programs on this SPA.
+// Legacy DAH bookmarks used /clubs#programs before the club page moved to /clubs/dah.
+// Keep /clubs as the clubs discovery route; only rewrite hashed DAH section bookmarks.
 if (typeof window !== "undefined") {
   const { pathname, hash, search } = window.location;
-  if (pathname === "/clubs" || pathname === "/clubs/") {
-    const nextHash = hash && hash !== "#" ? hash : "#programs";
-    window.history.replaceState(null, "", `/${search}${nextHash}`);
+  if ((pathname === "/clubs" || pathname === "/clubs/") && hash && hash !== "#") {
+    window.history.replaceState(null, "", `/clubs/dah${search}${hash}`);
   }
 }
 
