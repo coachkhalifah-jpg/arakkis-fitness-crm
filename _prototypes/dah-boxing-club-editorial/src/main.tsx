@@ -43,18 +43,17 @@ function watchLegacyHashUserScroll(token: number) {
   const cleanup = () => {
     window.removeEventListener("wheel", stop);
     window.removeEventListener("touchmove", stop);
-    window.removeEventListener("pointerdown", stop);
     window.removeEventListener("keydown", onKeyDown);
   };
 
   window.addEventListener("wheel", stop, { passive: true });
   window.addEventListener("touchmove", stop, { passive: true });
-  window.addEventListener("pointerdown", stop);
   window.addEventListener("keydown", onKeyDown);
-  window.setTimeout(cleanup, 1200);
+  return cleanup;
 }
 
 function realignLegacyHashAfterPinLayout(hash: string, token: number) {
+  const stopWatching = watchLegacyHashUserScroll(token);
   const realign = () => {
     if (token !== legacyHashScrollToken) return;
     if (window.location.hash !== hash) return;
@@ -67,11 +66,12 @@ function realignLegacyHashAfterPinLayout(hash: string, token: number) {
       realign();
       // Culture/Challenge pins boot after fonts.ready; Lenis refreshes again at 250/800ms.
       window.setTimeout(realign, 300);
-      window.setTimeout(realign, 900);
+      window.setTimeout(() => {
+        realign();
+        stopWatching();
+      }, 900);
     });
   };
-
-  watchLegacyHashUserScroll(token);
 
   const fontsReady = document.fonts?.ready;
   if (fontsReady && typeof fontsReady.then === "function") {
