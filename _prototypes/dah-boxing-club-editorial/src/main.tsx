@@ -6,12 +6,60 @@ import "./styles.css";
 
 let legacyHashScrollToken = 0;
 
+const SCROLL_INTENT_KEYS = new Set([
+  "ArrowUp",
+  "ArrowDown",
+  "PageUp",
+  "PageDown",
+  "Home",
+  "End",
+  " ",
+  "Spacebar",
+]);
+
+function hashScrollTarget(hash: string): HTMLElement | null {
+  const id = decodeURIComponent(hash.replace(/^#/, ""));
+  const el = document.getElementById(id);
+  if (!el) return null;
+  const spacer = el.closest(".pin-spacer");
+  return spacer instanceof HTMLElement ? spacer : el;
+}
+
+function scrollLegacyHashTarget(hash: string) {
+  const target = hashScrollTarget(hash);
+  if (!target) return;
+  scrollToTarget(target, { immediate: true });
+}
+
+function watchLegacyHashUserScroll(token: number) {
+  const stop = () => {
+    if (token !== legacyHashScrollToken) return;
+    legacyHashScrollToken += 1;
+    cleanup();
+  };
+  const onKeyDown = (event: KeyboardEvent) => {
+    if (SCROLL_INTENT_KEYS.has(event.key)) stop();
+  };
+  const cleanup = () => {
+    window.removeEventListener("wheel", stop);
+    window.removeEventListener("touchmove", stop);
+    window.removeEventListener("pointerdown", stop);
+    window.removeEventListener("keydown", onKeyDown);
+  };
+
+  window.addEventListener("wheel", stop, { passive: true });
+  window.addEventListener("touchmove", stop, { passive: true });
+  window.addEventListener("pointerdown", stop);
+  window.addEventListener("keydown", onKeyDown);
+  window.setTimeout(cleanup, 1200);
+}
+
 function realignLegacyHashAfterPinLayout(hash: string, token: number) {
   const realign = () => {
     if (token !== legacyHashScrollToken) return;
     if (window.location.hash !== hash) return;
-    if (!document.getElementById(decodeURIComponent(hash.replace(/^#/, "")))) return;
-    scrollToTarget(hash, { immediate: true });
+    if (!hashScrollTarget(hash)) return;
+    scrollLegacyHashTarget(hash);
   };
 
   const afterLayout = () => {
@@ -22,6 +70,8 @@ function realignLegacyHashAfterPinLayout(hash: string, token: number) {
       window.setTimeout(realign, 900);
     });
   };
+
+  watchLegacyHashUserScroll(token);
 
   const fontsReady = document.fonts?.ready;
   if (fontsReady && typeof fontsReady.then === "function") {
@@ -35,7 +85,7 @@ function scrollLegacyHashWhenReady(hash: string, attempt = 0, token = ++legacyHa
   const id = decodeURIComponent(hash.replace(/^#/, ""));
   if (!id || token !== legacyHashScrollToken) return;
   if (document.getElementById(id)) {
-    scrollToTarget(hash, { immediate: true });
+    scrollLegacyHashTarget(hash);
     realignLegacyHashAfterPinLayout(hash, token);
     return;
   }
