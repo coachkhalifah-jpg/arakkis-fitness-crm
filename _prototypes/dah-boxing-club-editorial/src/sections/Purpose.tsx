@@ -16,7 +16,11 @@ export function Purpose() {
               <div className="codegrid-about__col">
                 <CodegridSlide
                   as="h2"
-                  className="codegrid-about__display codegrid-about__display--long"
+                  className={`codegrid-about__display codegrid-about__display--long${
+                    phrase.replace(/\.$/, "").length > 14
+                      ? " codegrid-about__display--long-fit"
+                      : ""
+                  }`}
                   start="top 88%"
                 >
                   {phrase}

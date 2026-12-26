@@ -279,6 +279,12 @@
   letter-spacing: -0.02em;
 }
 
+/* Center DC purpose line “Move With Purpose.” — keep one line on phones */
+.codegrid-about__display--long-fit {
+  font-size: clamp(1.85rem, 8.4vw, 6.4rem);
+  letter-spacing: -0.03em;
+}
+
 /* Parent homepage sentences that must wrap (not DAH short punches) */
 .codegrid-about__display--wrap {
   white-space: normal;
@@ -469,6 +475,11 @@
 
   .codegrid-about__display--long {
     font-size: clamp(3.15rem, 13.5vw, 6.5rem);
+  }
+
+  .codegrid-about__display--long-fit {
+    font-size: clamp(1.85rem, 10.2vw, 6.4rem);
+    letter-spacing: -0.03em;
   }
 
   .codegrid-about__display--lead {

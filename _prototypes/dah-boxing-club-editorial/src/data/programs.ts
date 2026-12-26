@@ -400,6 +400,7 @@ export const centerDcFightWithin: ProgramOffer = {
   capacityPaid: 10,
   commercial: centerDcCommercial,
   ...centerDcDerived,
+  trialOffer: "Trial details TBD*",
   seasonalNote: {
     title: "Training through Ramadan",
     body: "Post-taraweeh training — time TBD*",
@@ -435,7 +436,7 @@ export const centerDcFightWithin: ProgramOffer = {
     },
   ],
   registerHref: "",
-  ctaLabel: "Registration opening soon",
+  ctaLabel: "Book your free trial",
   pricingDisclaimer: "*Pricing, schedule and venue pending approval.",
 };
 
