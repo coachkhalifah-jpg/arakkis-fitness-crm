@@ -14,7 +14,9 @@ gsap.registerPlugin(ScrollTrigger, SplitText);
  */
 export function Challenge() {
   const club = useClub();
-  const { headlineLines, body, culminationLead } = club.challenge;
+  const { headlineLines, body, culminationLead, resilienceWord } = club.challenge;
+  const culminationWord = resilienceWord ?? "Resilience.";
+  const culminationFitsLongWord = culminationWord.replace(/\.$/, "").length > 11;
   const culminationRef = useRef<HTMLDivElement | null>(null);
   const resilienceRef = useRef<HTMLHeadingElement | null>(null);
 
@@ -158,7 +160,7 @@ export function Challenge() {
             ref={culminationRef}
             id="resilience"
             className="challenge-culmination"
-            aria-label="Resilience"
+            aria-label={culminationWord.replace(/\.$/, "")}
           >
             <div className="challenge-culmination__inner">
               <p
@@ -168,9 +170,11 @@ export function Challenge() {
               </p>
               <h2
                 ref={resilienceRef}
-                className="codegrid-about__display codegrid-about__display--resilience"
+                className={`codegrid-about__display codegrid-about__display--resilience${
+                  culminationFitsLongWord ? " codegrid-about__display--resilience-fit" : ""
+                }`}
               >
-                Resilience.
+                {culminationWord}
               </h2>
             </div>
           </div>

@@ -32,7 +32,7 @@ export function FinalCta({ programs }: Props) {
           Questions?{" "}
           {club.contactHref ? (
             <a href={club.contactHref} className="underline underline-offset-2">
-              Contact {club.shortName}
+              {club.contactCtaLabel ?? `Contact ${club.shortName}`}
             </a>
           ) : (
             <span>Contact channel pending verification</span>

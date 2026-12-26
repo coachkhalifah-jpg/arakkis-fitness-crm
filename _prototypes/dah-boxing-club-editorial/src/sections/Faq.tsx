@@ -10,7 +10,7 @@ type Props = {
 
 export function Faq({ programs }: Props) {
   const club = useClub();
-  const items = faqsForPrograms(programs);
+  const items = faqsForPrograms(programs, club.faqAnswerOverrides);
   const contact = faqContactBlock({ contactHref: club.contactHref });
 
   return (

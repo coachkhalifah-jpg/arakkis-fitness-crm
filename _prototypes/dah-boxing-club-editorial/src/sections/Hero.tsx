@@ -174,7 +174,7 @@ export function Hero() {
             {"\uFDFD"}
           </p>
           <p className="hero-eyebrow mt-2 text-[0.95rem] font-medium text-cream/80">
-            You&apos;ve made it.
+            {club.heroEyebrow ?? "You've made it."}
           </p>
         </div>
         <h1 className="flex w-full flex-col">
@@ -191,7 +191,7 @@ export function Hero() {
             href="#programs"
             className="inline-flex h-12 items-center bg-orange px-5 text-[0.78rem] font-semibold uppercase tracking-[0.14em] text-ink"
           >
-            Explore current programs
+            {club.heroCtaLabel ?? "Explore current programs"}
           </a>
         </div>
       </div>

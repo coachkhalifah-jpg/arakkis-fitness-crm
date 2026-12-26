@@ -32,8 +32,14 @@ function ClubPageBody() {
   const legalHref = club.legalHref || tipLegalUrl();
 
   useEffect(() => {
-    document.title = `${club.name} — Coach Khalifah`;
-  }, [club.name]);
+    document.title = club.documentTitle ?? `${club.name} — Coach Khalifah`;
+    const meta = document.querySelector('meta[name="description"]');
+    meta?.setAttribute(
+      "content",
+      club.documentDescription ??
+        "Community boxing and fitness programs with Coach Khalifah — meet you where you are.",
+    );
+  }, [club.documentDescription, club.documentTitle, club.name]);
 
   return (
     <div className="min-h-svh bg-cream font-sans text-ink antialiased">

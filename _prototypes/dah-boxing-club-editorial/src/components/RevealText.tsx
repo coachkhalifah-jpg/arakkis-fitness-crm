@@ -23,11 +23,20 @@ export function RevealText({
   const ref = useRef<HTMLElement | null>(null);
   useScrollReveal(ref, { start, stagger });
 
-  const content = lines?.map((line, i) => (
-    <span key={i} className="reveal-mask">
-      <span className={`reveal-line ${lineClassName}`}>{line}</span>
-    </span>
-  )) ?? (
+  const content = lines?.map((line, i) => {
+    const arabic = /[\u0600-\u06FF]/.test(line);
+    return (
+      <span key={i} className="reveal-mask">
+        <span
+          className={`reveal-line ${lineClassName}`}
+          lang={arabic ? "ar" : undefined}
+          dir={arabic ? "rtl" : undefined}
+        >
+          {line}
+        </span>
+      </span>
+    );
+  }) ?? (
     <span className="reveal-mask">
       <span className={`reveal-line ${lineClassName}`}>{children}</span>
     </span>
