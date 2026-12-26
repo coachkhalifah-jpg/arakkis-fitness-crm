@@ -82,6 +82,14 @@
   font-family: var(--font-editorial);
 }
 
+.font-editorial .reveal-line[lang="ar"] {
+  display: inline-block;
+  font-family: var(--font-arabic);
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
 .hero-bismillah {
   font-family: var(--font-arabic);
   font-size: clamp(1.55rem, 5.5vw, 1.85rem);
@@ -271,6 +279,12 @@
   letter-spacing: -0.02em;
 }
 
+/* Center DC purpose line “Move With Purpose.” — keep one line on phones */
+.codegrid-about__display--long-fit {
+  font-size: clamp(1.85rem, 8.4vw, 6.4rem);
+  letter-spacing: -0.03em;
+}
+
 /* Parent homepage sentences that must wrap (not DAH short punches) */
 .codegrid-about__display--wrap {
   white-space: normal;
@@ -427,6 +441,11 @@
   font-size: clamp(3.75rem, 16vw, 7.5rem);
 }
 
+.challenge-intimate .challenge-culmination .codegrid-about__display--resilience-fit {
+  font-size: clamp(3.05rem, 12.6vw, 6.05rem);
+  letter-spacing: -0.03em;
+}
+
 .codegrid-about__display .line-mask,
 .codegrid-about__copy .line-mask,
 .codegrid-coach__title .line-mask,
@@ -458,6 +477,11 @@
     font-size: clamp(3.15rem, 13.5vw, 6.5rem);
   }
 
+  .codegrid-about__display--long-fit {
+    font-size: clamp(1.85rem, 10.2vw, 6.4rem);
+    letter-spacing: -0.03em;
+  }
+
   .codegrid-about__display--lead {
     /* Prefer fitting “Everyone Starts” over max mass on narrow phones */
     font-size: clamp(2.75rem, 11.2vw, 8.5rem);
@@ -470,6 +494,10 @@
 
   .challenge-intimate .codegrid-about__display--resilience {
     font-size: clamp(4.25rem, 18vw, 7.5rem);
+  }
+
+  .challenge-intimate .codegrid-about__display--resilience-fit {
+    font-size: clamp(2.85rem, 11.4vw, 6.05rem);
   }
 }
 

@@ -179,7 +179,10 @@ function ramadanAnswer(programs: ProgramOffer[]): FaqItem | null {
  * Ordered FAQ for the active program set.
  * Shared policies stay static; commercial / trial / Ramadan answers derive from program config.
  */
-export function faqsForPrograms(programs: ProgramOffer[]): FaqItem[] {
+export function faqsForPrograms(
+  programs: ProgramOffer[],
+  answerOverrides?: Partial<Record<"trial" | "payment" | "ramadan", string>>,
+): FaqItem[] {
   const byId = new Map(sharedFaqs.map((item) => [item.id, item]));
 
   const orderedIds = [
@@ -202,17 +205,24 @@ export function faqsForPrograms(programs: ProgramOffer[]): FaqItem[] {
       id: "trial",
       scope: "program",
       question: "Can I try a class before committing?",
-      answer: trialAnswer(programs),
+      answer: answerOverrides?.trial ?? trialAnswer(programs),
     },
     payment: {
       id: "payment",
       scope: "program",
       question: "How does payment work?",
-      answer: paymentAnswer(programs),
+      answer: answerOverrides?.payment ?? paymentAnswer(programs),
     },
   };
 
-  const ramadan = ramadanAnswer(programs);
+  const ramadan = answerOverrides?.ramadan
+    ? {
+        id: "ramadan",
+        scope: "seasonal" as const,
+        question: "Will training continue during Ramadan?",
+        answer: answerOverrides.ramadan,
+      }
+    : ramadanAnswer(programs);
   const items: FaqItem[] = [];
 
   for (const id of orderedIds) {

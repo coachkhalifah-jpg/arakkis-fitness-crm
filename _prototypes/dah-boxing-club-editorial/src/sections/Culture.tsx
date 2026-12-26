@@ -2,7 +2,7 @@ import { useLayoutEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText";
-import { club } from "../data/club";
+import { useClub } from "../lib/clubContext";
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
 
@@ -11,12 +11,12 @@ gsap.registerPlugin(ScrollTrigger, SplitText);
  * Keep pin distance compact (≈1 viewport) so Programs / Challenge
  * ScrollTriggers stay stable. Stack builds downward under the header.
  */
-const STACK = club.culture.stack;
-
 /** Nav h-14 + air — px only (rem in ST start can mis-pin). */
 const navOffsetPx = () => Math.round(3.5 * 16 + 28);
 
 export function Culture() {
+  const club = useClub();
+  const STACK = club.culture.stack;
   const sectionRef = useRef<HTMLElement | null>(null);
   const rowsRef = useRef<HTMLDivElement | null>(null);
   const windowRef = useRef<HTMLDivElement | null>(null);

@@ -1,5 +1,5 @@
 import { RevealText, SectionLabel } from "../components/RevealText";
-import { club } from "../data/club";
+import { useClub } from "../lib/clubContext";
 
 /**
  * Section 06 — Our seasons.
@@ -8,6 +8,7 @@ import { club } from "../data/club";
  * Content is data-driven for reuse across organizations / programs.
  */
 export function Seasons() {
+  const club = useClub();
   const { headlineLines, body, signatureLines } = club.seasons;
   const progressionMarks = 4;
 

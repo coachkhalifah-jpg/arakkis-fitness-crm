@@ -35,4 +35,5 @@ export const marketingPaths = {
   home: "/",
   clubsIndex: "/clubs",
   dah: "/clubs/dah",
+  centerDc: "/clubs/centerdc",
 } as const;

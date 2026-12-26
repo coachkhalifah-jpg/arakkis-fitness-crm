@@ -1,12 +1,14 @@
 import { useEffect, useId, useRef, useState } from "react";
 import gsap from "gsap";
-import { club } from "../data/club";
-import { navGroups } from "../data/nav";
+import { navGroupsForClub } from "../data/nav";
+import { useClub } from "../lib/clubContext";
 
 /** Closest free GSAP stand-in for Zajno --o6 (.19,1,.22,1) */
 const O6 = "expo.out";
 
 export function Nav() {
+  const club = useClub();
+  const navGroups = navGroupsForClub(club);
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [rendered, setRendered] = useState(false);

@@ -15,6 +15,12 @@ export function ClubsPage() {
 
   useEffect(() => {
     document.title = "Boxing clubs — Coach Khalifah";
+    document
+      .querySelector('meta[name="description"]')
+      ?.setAttribute(
+        "content",
+        "Community boxing and fitness programs with Coach Khalifah — meet you where you are.",
+      );
   }, []);
 
   return (
