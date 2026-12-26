@@ -138,7 +138,7 @@ export const club: ClubContent = {
  * Campaign art, venue, season facts, and register slug stay provisional until Coach supplies them.
  */
 export const centerDcClub: ClubContent = {
-  slug: "center-dc",
+  slug: "centerdc",
   shortName: "Center DC",
   formalName: "Center DC",
   name: "Center DC Boxing Club",
@@ -168,7 +168,7 @@ export const centerDcClub: ClubContent = {
 
 export const clubPages: Record<string, ClubContent> = {
   dah: club,
-  "center-dc": centerDcClub,
+  centerdc: centerDcClub,
 };
 
 export function clubPageForSlug(slug: string): ClubContent | undefined {

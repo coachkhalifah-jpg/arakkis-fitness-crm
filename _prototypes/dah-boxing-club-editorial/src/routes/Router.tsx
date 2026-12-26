@@ -12,7 +12,7 @@ import { NotFound } from "./NotFound";
  * `/` → Coach Khalifah homepage
  * `/clubs` → clubs discovery
  * `/clubs/dah` → accepted DAH DoR (soft-launch gated CTAs)
- * `/clubs/center-dc` → Center DC Boxing Club (DAH template; assets/register pending)
+ * `/clubs/centerdc` → Center DC Boxing Club (DAH template; assets/register pending)
  * `/__lab/intro-desktop` → local desktop intro layout lab (not production nav)
  * other `/clubs/:slug` → not available
  */

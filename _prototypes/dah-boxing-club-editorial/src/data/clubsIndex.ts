@@ -67,7 +67,7 @@ export const clubListings: ClubListing[] = [
   {
     clubName: "Center DC Boxing Club",
     organizationName: "Center DC",
-    clubSlug: "center-dc",
+    clubSlug: "centerdc",
     location: "Location TBD",
     tagline: "Community boxing & fitness",
     description: "Seasonal boxing and fitness training for adult men of all experience levels.",
@@ -75,7 +75,7 @@ export const clubListings: ClubListing[] = [
     programName: "The Fight Within",
     registrationStatus: "Registration opening soon",
     ctaLabel: "Explore club",
-    ctaDestination: "/clubs/center-dc",
+    ctaDestination: "/clubs/centerdc",
     artSrc: "/flyer-art.jpg",
     artAlt: "Center DC Boxing Club",
   },

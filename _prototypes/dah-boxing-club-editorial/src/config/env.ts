@@ -31,7 +31,7 @@ export function centerDcRegisterSlug(): string {
 
 /** Register slug for a marketing club page. Empty = soft CTA. */
 export function registerSlugForClub(clubSlug: string): string {
-  if (clubSlug === "center-dc") return centerDcRegisterSlug();
+  if (clubSlug === "centerdc") return centerDcRegisterSlug();
   if (clubSlug === "dah") return dahRegisterSlug();
   return "";
 }

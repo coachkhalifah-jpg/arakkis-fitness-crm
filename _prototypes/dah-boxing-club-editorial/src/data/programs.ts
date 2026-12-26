@@ -375,7 +375,7 @@ const centerDcCommercial: ProgramCommercial = {
 const centerDcDerived = deriveOfferFields(centerDcCommercial);
 
 export const centerDcFightWithin: ProgramOffer = {
-  id: "center-dc-the-fight-within",
+  id: "centerdc-the-fight-within",
   indexLabel: "01",
   meta: "Adult boxing",
   name: "The Fight Within",
@@ -411,7 +411,7 @@ export const allPrograms = [fightWithin, openFloor, footworkLab] as const;
 
 export const programsByClubSlug: Record<string, readonly ProgramOffer[]> = {
   dah: allPrograms,
-  "center-dc": [centerDcFightWithin],
+  centerdc: [centerDcFightWithin],
 };
 
 export function programsForClub(slug: string): ProgramOffer[] {
