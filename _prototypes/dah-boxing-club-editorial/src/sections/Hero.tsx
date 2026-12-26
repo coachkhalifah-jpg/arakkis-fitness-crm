@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { club } from "../data/club";
+import { useClub } from "../lib/clubContext";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -10,7 +10,12 @@ gsap.registerPlugin(ScrollTrigger);
  * Pin distance ~50% of prior; explore CTA in-hero.
  */
 export function Hero() {
+  const club = useClub();
   const rootRef = useRef<HTMLElement | null>(null);
+  const longMark = club.shortName.length > 6;
+  const titleClass = longMark
+    ? "hero-line block font-[family-name:var(--font-display)] text-[clamp(3.15rem,13.5vw,6.25rem)] font-normal uppercase leading-[0.84] tracking-[0.01em] text-cream"
+    : "hero-line block font-[family-name:var(--font-display)] text-[clamp(4.75rem,24vw,8rem)] font-normal uppercase leading-[0.84] tracking-[0.01em] text-cream";
 
   useEffect(() => {
     const root = rootRef.current;
@@ -174,14 +179,10 @@ export function Hero() {
         </div>
         <h1 className="flex w-full flex-col">
           <span className="hero-title-a block w-full overflow-hidden">
-            <span className="hero-line block font-[family-name:var(--font-display)] text-[clamp(4.75rem,24vw,8rem)] font-normal uppercase leading-[0.84] tracking-[0.01em] text-cream">
-              {club.shortName} Boxing
-            </span>
+            <span className={titleClass}>{club.shortName} Boxing</span>
           </span>
           <span className="hero-title-b mt-1 block w-full overflow-hidden">
-            <span className="hero-line block font-[family-name:var(--font-display)] text-[clamp(4.75rem,24vw,8rem)] font-normal uppercase leading-[0.84] tracking-[0.01em] text-cream">
-              Club.
-            </span>
+            <span className={titleClass}>Club.</span>
           </span>
         </h1>
 

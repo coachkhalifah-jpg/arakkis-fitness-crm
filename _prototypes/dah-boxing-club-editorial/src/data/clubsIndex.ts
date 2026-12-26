@@ -1,6 +1,6 @@
 /**
  * Clubs discovery page — approved copy (Homepage & Clubs Implementation Brief v1.0).
- * DAH is the only established club. Do not invent listings.
+ * Established clubs only. Do not invent unverified club facts.
  */
 
 export type ClubListing = {
@@ -63,5 +63,20 @@ export const clubListings: ClubListing[] = [
     ctaDestination: "/clubs/dah",
     artSrc: "/flyer-art.jpg",
     artAlt: "DAH Boxing Club",
+  },
+  {
+    clubName: "Center DC Boxing Club",
+    organizationName: "Center DC",
+    clubSlug: "center-dc",
+    location: "Location TBD",
+    tagline: "Community boxing & fitness",
+    description: "Seasonal boxing and fitness training for adult men of all experience levels.",
+    season: "Season TBD",
+    programName: "The Fight Within",
+    registrationStatus: "Registration opening soon",
+    ctaLabel: "Explore club",
+    ctaDestination: "/clubs/center-dc",
+    artSrc: "/flyer-art.jpg",
+    artAlt: "Center DC Boxing Club",
   },
 ];

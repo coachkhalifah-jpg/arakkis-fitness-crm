@@ -1,9 +1,10 @@
 import { CodegridSlide } from "../components/CodegridSlide";
 import { SectionLabel } from "../components/RevealText";
-import { club } from "../data/club";
+import { useClub } from "../lib/clubContext";
 
 /** Section 02 — purpose stack from club content. */
 export function Purpose() {
+  const club = useClub();
   return (
     <section id="purpose" className="codegrid-about bg-cream text-ink">
       <div className="codegrid-about__container px-[var(--spacing-gutter)]">

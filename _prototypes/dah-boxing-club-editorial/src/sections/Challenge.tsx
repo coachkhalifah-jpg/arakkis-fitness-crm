@@ -4,7 +4,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText";
 import { CodegridSlide } from "../components/CodegridSlide";
 import { SectionLabel } from "../components/RevealText";
-import { club } from "../data/club";
+import { useClub } from "../lib/clubContext";
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
 
@@ -13,6 +13,7 @@ gsap.registerPlugin(ScrollTrigger, SplitText);
  * Centered, restrained headline; largest type reserved for Resilience.
  */
 export function Challenge() {
+  const club = useClub();
   const { headlineLines, body, culminationLead } = club.challenge;
   const culminationRef = useRef<HTMLDivElement | null>(null);
   const resilienceRef = useRef<HTMLHeadingElement | null>(null);

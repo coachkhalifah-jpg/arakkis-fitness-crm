@@ -1,6 +1,6 @@
 import { Accordion } from "../components/Accordion";
 import { RevealText, SectionLabel } from "../components/RevealText";
-import { club } from "../data/club";
+import { useClub } from "../lib/clubContext";
 import { faqContactBlock, faqsForPrograms } from "../data/faqs";
 import type { ProgramOffer } from "../data/programs";
 
@@ -9,6 +9,7 @@ type Props = {
 };
 
 export function Faq({ programs }: Props) {
+  const club = useClub();
   const items = faqsForPrograms(programs);
   const contact = faqContactBlock({ contactHref: club.contactHref });
 

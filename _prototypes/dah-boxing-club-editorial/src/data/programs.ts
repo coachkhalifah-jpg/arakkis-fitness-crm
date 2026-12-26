@@ -1,7 +1,7 @@
 /**
  * Program-specific commercial information + registration destinations.
  * Visual/commercial baseline: tip DoR. Production register hrefs come from
- * `config/launch.ts` + env (`VITE_DAH_REGISTER_SLUG`, `VITE_PUBLIC_REGISTRATION_ENABLED`).
+ * `config/launch.ts` + env (`VITE_DAH_REGISTER_SLUG`, `VITE_CENTER_DC_REGISTER_SLUG`, `VITE_PUBLIC_REGISTRATION_ENABLED`).
  * Stub `registerHref` values below must stay empty — never ship freeze `-trial` placeholders.
  */
 
@@ -362,7 +362,62 @@ export const footworkLab: ProgramOffer = {
   pricingDisclaimer: "*Illustrative price and venue pending approval.",
 };
 
+/** Center DC ship program — DAH Fight Within structure with unverified facts held as TBD. */
+const centerDcCommercial: ProgramCommercial = {
+  seasonWeeks: 12,
+  totalPriceLabel: "Pricing TBD*",
+  installmentAmountLabel: "TBD*",
+  installmentCount: 3,
+  installmentDates: ["TBD", "TBD", "TBD"],
+  trialSessionCount: 2,
+};
+
+const centerDcDerived = deriveOfferFields(centerDcCommercial);
+
+export const centerDcFightWithin: ProgramOffer = {
+  id: "center-dc-the-fight-within",
+  indexLabel: "01",
+  meta: "Adult boxing",
+  name: "The Fight Within",
+  titleLines: ["The fight", "within."],
+  lede: "Learn boxing fundamentals, refine your technique and improve your physical conditioning over 12 weeks.",
+  seasonLabel: "Season TBD",
+  seasonStart: "TBD",
+  seasonEnd: "TBD",
+  audience: "Adult men",
+  experience: "All levels",
+  location: "Location TBD*",
+  scheduleSummary: "Schedule TBD*",
+  scheduleFull: [
+    { label: "Regular sessions", detail: "Schedule TBD*" },
+    { label: "Season window", detail: "Season dates TBD*" },
+    {
+      label: "Make-up / holidays",
+      detail: "Confirm holiday and make-up handling with your coach before enrollment",
+    },
+  ],
+  capacityPaid: 10,
+  commercial: centerDcCommercial,
+  ...centerDcDerived,
+  whatYoullLearn: [...fightWithin.whatYoullLearn],
+  seasonIncluded: seasonIncludedDefault,
+  trainingMethod: trainingMethodDefault,
+  registerHref: "",
+  ctaLabel: "Book your free trial",
+  pricingDisclaimer: "*Pricing, schedule and venue pending approval.",
+};
+
 export const allPrograms = [fightWithin, openFloor, footworkLab] as const;
+
+export const programsByClubSlug: Record<string, readonly ProgramOffer[]> = {
+  dah: allPrograms,
+  "center-dc": [centerDcFightWithin],
+};
+
+export function programsForClub(slug: string): ProgramOffer[] {
+  const list = programsByClubSlug[slug] ?? allPrograms;
+  return list.map((program) => ({ ...program }));
+}
 
 export type ProgramCount = 1 | 2 | 3;
 

@@ -1,6 +1,6 @@
 # Club content pack (edit surface)
 
-These five modules plus `public/` are the code freeze for club pages on the **coachkhalifah.com** marketing SPA (`/clubs/<slug>`).
+These five modules plus `public/` are the code freeze for club pages on the **coachkhalifah.com** marketing SPA (`/clubs/<slug>`). DAH ships at `/clubs/dah`. Center DC Boxing Club ships at `/clubs/center-dc` from the same template; campaign art, commercial facts, and register slug stay pending until supplied.
 
 Nontechnical updates: Google Sheets Website Content & Publishing Register — keep Sheets and these files aligned; do not invent register slugs or live tip URLs.
 

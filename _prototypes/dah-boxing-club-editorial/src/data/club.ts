@@ -132,3 +132,45 @@ export const club: ClubContent = {
     lines: ["Come here.", "Get stronger.", "Together."],
   },
 };
+
+/**
+ * Center DC Boxing Club — structural copy of the DAH page.
+ * Campaign art, venue, season facts, and register slug stay provisional until Coach supplies them.
+ */
+export const centerDcClub: ClubContent = {
+  slug: "center-dc",
+  shortName: "Center DC",
+  formalName: "Center DC",
+  name: "Center DC Boxing Club",
+  organization: "Center DC",
+  tagline: "Community boxing & fitness",
+  locationLabel: "Location TBD",
+  seasonLabel: "Season TBD",
+  accent: "orange",
+  campaignArtSrc: "/flyer-art.jpg",
+  campaignArtAlt: "",
+  contactEmail: tipContactEmail,
+  contactHref: approvedContact,
+  legalHref: tipLegalUrl("participation-agreement"),
+  explore: {
+    coachProfileHref: "#coach",
+    allClubsHref: marketingPaths.clubsIndex,
+    upcomingClassesHref: tipEventsUrl(),
+    manageRegistrationHref: tipManageBookingsUrl(),
+    contactHref: approvedContact,
+  },
+  purpose: club.purpose,
+  culture: club.culture,
+  challenge: club.challenge,
+  seasons: club.seasons,
+  finalCta: club.finalCta,
+};
+
+export const clubPages: Record<string, ClubContent> = {
+  dah: club,
+  "center-dc": centerDcClub,
+};
+
+export function clubPageForSlug(slug: string): ClubContent | undefined {
+  return clubPages[slug];
+}

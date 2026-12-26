@@ -1,10 +1,11 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { PrototypeChrome } from "../components/PrototypeChrome";
 import { Nav } from "../components/Nav";
-import { club } from "../data/club";
+import { clubPageForSlug } from "../data/club";
 import { tipLegalUrl } from "../config/urls";
 import { LAUNCH_PROGRAM_COUNT, launchPrograms } from "../config/launch";
 import { prototypeChromeEnabled } from "../config/env";
+import { ClubProvider, useClub } from "../lib/clubContext";
 import type { ProgramCount } from "../data/programs";
 import { Challenge } from "../sections/Challenge";
 import { Coach } from "../sections/Coach";
@@ -17,17 +18,22 @@ import { Purpose } from "../sections/Purpose";
 import { Seasons } from "../sections/Seasons";
 import { useLenis } from "../lib/useLenis";
 import { useScrollTriggerRefresh } from "../lib/useScrollTriggerRefresh";
+import { NotFound } from "./NotFound";
 
-/** Editorial V3 DAH club page — production chrome off unless local QA env is set. */
-export function ClubPage() {
+function ClubPageBody() {
+  const club = useClub();
   useLenis();
   const chromeOn = prototypeChromeEnabled();
   const [programCount, setProgramCount] = useState<ProgramCount>(LAUNCH_PROGRAM_COUNT);
-  const programs = launchPrograms(chromeOn ? programCount : LAUNCH_PROGRAM_COUNT);
-  useScrollTriggerRefresh(`${programs.length}`);
+  const programs = launchPrograms(club.slug, chromeOn ? programCount : LAUNCH_PROGRAM_COUNT);
+  useScrollTriggerRefresh(`${club.slug}-${programs.length}`);
 
   const contact = club.contactHref;
   const legalHref = club.legalHref || tipLegalUrl();
+
+  useEffect(() => {
+    document.title = `${club.name} — Coach Khalifah`;
+  }, [club.name]);
 
   return (
     <div className="min-h-svh bg-cream font-sans text-ink antialiased">
@@ -64,5 +70,24 @@ export function ClubPage() {
         </span>
       </footer>
     </div>
+  );
+}
+
+/** Editorial club page — production chrome off unless local QA env is set. */
+export function ClubPage({ slug }: { slug: string }) {
+  const club = clubPageForSlug(slug);
+  if (!club) {
+    return (
+      <NotFound
+        title="Club not available"
+        detail={`No marketing page is published for “${slug}” yet.`}
+      />
+    );
+  }
+
+  return (
+    <ClubProvider club={club}>
+      <ClubPageBody />
+    </ClubProvider>
   );
 }
