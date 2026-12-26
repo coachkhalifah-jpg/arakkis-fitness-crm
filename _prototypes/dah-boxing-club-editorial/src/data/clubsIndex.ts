@@ -76,7 +76,7 @@ export const clubListings: ClubListing[] = [
     registrationStatus: "Registration opening soon",
     ctaLabel: "Explore club",
     ctaDestination: "/clubs/centerdc",
-    artSrc: "/flyer-art.jpg",
+    artSrc: "/centerdc-campaign-art.jpg",
     artAlt: "Center DC Boxing Club",
   },
 ];

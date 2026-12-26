@@ -135,7 +135,7 @@ export const club: ClubContent = {
 
 /**
  * Center DC Boxing Club — structural copy of the DAH page.
- * Campaign art, venue, season facts, and register slug stay provisional until Coach supplies them.
+ * Venue, season facts, and register slug stay provisional until Coach supplies them.
  */
 export const centerDcClub: ClubContent = {
   slug: "centerdc",
@@ -147,8 +147,8 @@ export const centerDcClub: ClubContent = {
   locationLabel: "Location TBD",
   seasonLabel: "Season TBD",
   accent: "orange",
-  campaignArtSrc: "/flyer-art.jpg",
-  campaignArtAlt: "",
+  campaignArtSrc: "/centerdc-campaign-art.jpg",
+  campaignArtAlt: "Center DC Boxing Club",
   contactEmail: tipContactEmail,
   contactHref: approvedContact,
   legalHref: tipLegalUrl("participation-agreement"),
