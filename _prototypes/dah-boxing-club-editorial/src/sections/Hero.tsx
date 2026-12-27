@@ -36,6 +36,13 @@ export function Hero() {
     const lines = [lineA, lineB].filter(Boolean) as HTMLElement[];
     const introCopy = [bismillah, eyebrow, footer, invite].filter(Boolean) as HTMLElement[];
 
+    const page = root.closest(".club-page--accent-yellow");
+    const setRevealed = (revealed: boolean) => {
+      if (!page) return;
+      page.classList.toggle("hero-art-revealed", revealed);
+      window.dispatchEvent(new Event("hero-reveal"));
+    };
+
     if (reduceMotion) {
       gsap.set(lines, { yPercent: 0 });
       gsap.set(introCopy, { opacity: 1, y: 0 });
@@ -45,7 +52,8 @@ export function Hero() {
       });
       gsap.set(img, { scale: 1 });
       gsap.set([headerA, headerB], { opacity: 0.12 });
-      return;
+      setRevealed(true);
+      return () => setRevealed(false);
     }
 
     gsap.set(lines, { yPercent: 115 });
@@ -131,6 +139,7 @@ export function Hero() {
         if (footer) {
           gsap.set(footer, { opacity: 0.85 * (1 - Math.min(1, p * 1.7)) });
         }
+        setRevealed(p >= 0.92);
       },
     });
     const refresh = () => requestAnimationFrame(() => ScrollTrigger.refresh());
@@ -149,6 +158,7 @@ export function Hero() {
     return () => {
       intro.kill();
       trigger.kill();
+      setRevealed(false);
     };
   }, []);
 

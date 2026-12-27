@@ -12,6 +12,7 @@ export function Nav() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [rendered, setRendered] = useState(false);
+  const [heroRevealed, setHeroRevealed] = useState(false);
 
   const panelRef = useRef<HTMLElement | null>(null);
   const bgRef = useRef<HTMLDivElement | null>(null);
@@ -30,6 +31,18 @@ export function Nav() {
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    const sync = () =>
+      setHeroRevealed(Boolean(document.querySelector(".club-page--accent-yellow.hero-art-revealed")));
+    sync();
+    window.addEventListener("scroll", sync, { passive: true });
+    window.addEventListener("hero-reveal", sync);
+    return () => {
+      window.removeEventListener("scroll", sync);
+      window.removeEventListener("hero-reveal", sync);
+    };
   }, []);
 
   useEffect(() => {
@@ -182,7 +195,7 @@ export function Nav() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open]);
 
-  const solid = scrolled && !open;
+  const solid = (scrolled || heroRevealed) && !open;
   const mark = open || solid ? "text-ink" : "text-cream";
   const action = open || solid ? "text-ink" : "text-cream";
 

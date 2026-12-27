@@ -162,6 +162,26 @@
   transform-origin: 50% 50%;
 }
 
+/* Center DC: stabilized crop places the left yellow bar under the Bismillah. */
+.club-page--accent-yellow .hero-art img {
+  object-position: 50% 59%;
+}
+
+/* Portrait viewports cover the poster by height, so the plate must grow before the bar can rise. */
+@media (max-aspect-ratio: 4 / 5) {
+  .club-page--accent-yellow .hero-art img {
+    top: auto;
+    bottom: 0;
+    height: 116%;
+    object-position: 12% 100%;
+  }
+}
+
+/* Stabilized Center DC art is cream under the header and yellow under the Bismillah. */
+.club-page--accent-yellow.hero-art-revealed .hero-bismillah {
+  color: #0a0a0a;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .hero-art {
     clip-path: none;

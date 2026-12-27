@@ -162,7 +162,7 @@ export const centerDcClub: ClubContent = {
   locationLabel: "Washington DC",
   seasonLabel: "Winter 2027",
   accent: "yellow",
-  campaignArtSrc: "/centerdc-campaign-art.jpg",
+  campaignArtSrc: "/centerdc-hero-art.jpg",
   campaignArtAlt: "Center DC Boxing Club",
   contactEmail: tipContactEmail,
   contactHref: approvedContact,
