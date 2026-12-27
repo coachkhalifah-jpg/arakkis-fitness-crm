@@ -13,7 +13,7 @@
   --color-ink: #0a0a0a;
   --color-orange: #ff4d00;
   --color-orange-deep: #e04400;
-  /* Center DC Our culture band only. DAH culture stays orange. */
+  /* Center DC accent and culture band. DAH stays orange. */
   --color-yellow: #f5c400;
   --color-muted: #6b6560;
   --color-line: rgba(10, 10, 10, 0.14);
@@ -73,6 +73,16 @@
   [id] {
     scroll-margin-top: 3.5rem;
   }
+}
+
+/* Center DC remaps the shared orange accent utilities to the yellow token. */
+.club-page--accent-yellow {
+  --color-orange: var(--color-yellow);
+  --color-orange-deep: #d4a900;
+}
+
+.club-page--accent-yellow .bg-orange\/55 {
+  background-color: color-mix(in oklab, var(--color-yellow) 55%, transparent);
 }
 
 .font-display {

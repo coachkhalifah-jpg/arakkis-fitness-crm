@@ -42,7 +42,11 @@ function ClubPageBody() {
   }, [club.documentDescription, club.documentTitle, club.name]);
 
   return (
-    <div className="min-h-svh bg-cream font-sans text-ink antialiased">
+    <div
+      className={`min-h-svh bg-cream font-sans text-ink antialiased${
+        club.accent === "yellow" ? " club-page--accent-yellow" : ""
+      }`}
+    >
       {chromeOn ? (
         <PrototypeChrome programCount={programCount} onProgramCount={setProgramCount} />
       ) : null}

@@ -58,7 +58,8 @@ Root type: ~106% under 768px, 100% from `md` up (`styles.css`).
 | `--color-cream` | `#f3ede3` | Canvas, light sections, solid nav |
 | `--color-cream-deep` | `#e8e0d4` | Portrait plate fill |
 | `--color-ink` | `#0a0a0a` | Text, dark bands, footer |
-| `--color-orange` | `#ff4d00` | CTAs, kickers on dark, Culture bg, Final CTA, Resilience |
+| `--color-orange` | `#ff4d00` | DAH CTAs, kickers on dark, Culture bg, Final CTA, Resilience |
+| `--color-yellow` | `#f5c400` | Center DC accent on `/clubs/centerdc`, including CTAs, culture, and the final band |
 | `--color-muted` | `#6b6560` | Secondary labels on cream |
 | `--color-line` / `--color-line-light` | ink/cream alpha rules | Dividers |
 | `--color-menu` | `#ffffff` | Full-screen menu |

@@ -6,7 +6,7 @@
 import { contactHref as contactHrefFromEnv } from "../config/env";
 import { marketingPaths, tipEventsUrl, tipLegalUrl, tipManageBookingsUrl } from "../config/urls";
 
-export type Accent = "orange";
+export type Accent = "orange" | "yellow";
 
 export type ClubContent = {
   slug: string;
@@ -150,7 +150,7 @@ export const club: ClubContent = {
 /**
  * Center DC Boxing Club / SUMUD — DAH template as reference only.
  * Route stays `/clubs/centerdc` per Coach. Registration remains gated.
- * Accent stays orange: register proposed Red, instruction Preserve, design approval required.
+ * Accent is yellow to match the Center DC poster and culture band. DAH stays orange.
  */
 export const centerDcClub: ClubContent = {
   slug: "centerdc",
@@ -161,7 +161,7 @@ export const centerDcClub: ClubContent = {
   tagline: "Boxing, conditioning & community",
   locationLabel: "Washington DC",
   seasonLabel: "Winter 2027",
-  accent: "orange",
+  accent: "yellow",
   campaignArtSrc: "/centerdc-campaign-art.jpg",
   campaignArtAlt: "Center DC Boxing Club",
   contactEmail: tipContactEmail,

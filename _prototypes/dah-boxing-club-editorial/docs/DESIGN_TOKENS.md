@@ -9,8 +9,9 @@ Source of truth in code: `src/styles.css` `@theme` block.
 | `--color-cream` | `#f3ede3` | Page canvas, light sections, solid nav |
 | `--color-cream-deep` | `#e8e0d4` | Portrait placeholder / deep cream |
 | `--color-ink` | `#0a0a0a` | Primary text, dark sections, footer |
-| `--color-orange` | `#ff4d00` | Accent, CTAs, kickers on dark, Resilience |
+| `--color-orange` | `#ff4d00` | DAH accent, CTAs, kickers on dark, Resilience |
 | `--color-orange-deep` | `#e04400` | Hover / pressed accent (available) |
+| `--color-yellow` | `#f5c400` | Center DC accent on `/clubs/centerdc`. DAH stays orange. |
 | `--color-muted` | `#6b6560` | Secondary labels on cream |
 | `--color-line` | `rgba(10,10,10,0.14)` | Rules on cream |
 | `--color-line-light` | `rgba(243,237,227,0.16)` | Rules on ink |
