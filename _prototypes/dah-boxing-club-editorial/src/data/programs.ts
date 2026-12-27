@@ -384,7 +384,7 @@ export const centerDcFightWithin: ProgramOffer = {
   seasonLabel: "Winter 2027",
   seasonStart: "TBD",
   seasonEnd: "TBD",
-  audience: "Adult men",
+  audience: "Adults",
   experience: "All levels",
   location: "Washington DC — venue TBD*",
   scheduleSummary: "Wed Thu · 6:20–7:20 PM",

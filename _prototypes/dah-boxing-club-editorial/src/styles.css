@@ -177,11 +177,6 @@
   }
 }
 
-/* Stabilized Center DC art is cream under the header and yellow under the Bismillah. */
-.club-page--accent-yellow.hero-art-revealed .hero-bismillah {
-  color: #0a0a0a;
-}
-
 @media (prefers-reduced-motion: reduce) {
   .hero-art {
     clip-path: none;
