@@ -36,6 +36,8 @@ export type ClubContent = {
     copy: string;
   };
   culture: {
+    /** Section band. Defaults to orange when omitted. */
+    background?: "orange" | "yellow";
     stack: Array<
       { kind: "display"; text: string; emphasize?: boolean } | { kind: "copy"; text: string }
     >;
@@ -189,6 +191,7 @@ export const centerDcClub: ClubContent = {
     copy: "Sumud means steadfastness: the resolve to remain grounded when challenged. Build your technique, strength and composure alongside a community committed to growth.",
   },
   culture: {
+    background: "yellow",
     stack: [
       { kind: "display", text: "You Don't Train", emphasize: true },
       { kind: "display", text: "Alone." },

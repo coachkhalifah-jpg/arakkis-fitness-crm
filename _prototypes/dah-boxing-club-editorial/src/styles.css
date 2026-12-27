@@ -13,6 +13,8 @@
   --color-ink: #0a0a0a;
   --color-orange: #ff4d00;
   --color-orange-deep: #e04400;
+  /* Center DC Our culture band only. DAH culture stays orange. */
+  --color-yellow: #f5c400;
   --color-muted: #6b6560;
   --color-line: rgba(10, 10, 10, 0.14);
   --color-line-light: rgba(243, 237, 227, 0.16);
@@ -201,6 +203,10 @@
 
 .culture-first-line__rule {
   margin-inline: 0.35em;
+}
+
+.codegrid-about--culture-yellow .culture-first-line {
+  background: var(--color-yellow);
 }
 
 .culture-stack-window {
