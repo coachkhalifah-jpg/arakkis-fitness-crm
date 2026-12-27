@@ -125,6 +125,7 @@ export const home = {
     mark: "Coach Khalifah",
     markHref: "/",
     menu: [
+      { label: "Clubs", href: "/clubs" },
       { label: "The coach", href: "/#home-intro" },
       { label: "The approach", href: "/#home-belief" },
       { label: "Organizations", href: "/#home-together" },
