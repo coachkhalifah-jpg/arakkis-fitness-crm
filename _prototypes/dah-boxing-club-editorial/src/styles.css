@@ -88,6 +88,9 @@
   font-weight: 400;
   letter-spacing: 0;
   text-transform: none;
+  /* Amiri descenders paint below a tight editorial line box; keep them inside the reveal mask. */
+  line-height: 1.35;
+  padding-bottom: 0.22em;
 }
 
 .hero-bismillah {
