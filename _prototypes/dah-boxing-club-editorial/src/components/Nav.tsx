@@ -35,7 +35,9 @@ export function Nav() {
 
   useEffect(() => {
     const sync = () =>
-      setHeroRevealed(Boolean(document.querySelector(".club-page--accent-yellow.hero-art-revealed")));
+      setHeroRevealed(
+        Boolean(document.querySelector(".club-page--accent-yellow.hero-art-revealed")),
+      );
     sync();
     window.addEventListener("scroll", sync, { passive: true });
     window.addEventListener("hero-reveal", sync);
