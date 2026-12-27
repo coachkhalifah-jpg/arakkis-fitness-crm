@@ -85,6 +85,24 @@
   background-color: color-mix(in oklab, var(--color-yellow) 55%, transparent);
 }
 
+/*
+ * Yellow is the Center DC accent, but a yellow focus ring is too close to cream,
+ * white, and the yellow bands. Ink carries the ring on those surfaces; the yellow
+ * outer ring keeps focus visible on ink.
+ */
+.club-page--accent-yellow :focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 6px var(--color-yellow);
+}
+
+/* Menu rows clip overflow for the open animation, so keep the focus ring inside the row. */
+.club-page--accent-yellow .menu-row-text:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: -3px;
+  box-shadow: none;
+}
+
 .font-display {
   font-family: var(--font-display);
   font-weight: 400;
