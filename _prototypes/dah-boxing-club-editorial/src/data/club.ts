@@ -150,7 +150,7 @@ export const club: ClubContent = {
 /**
  * Center DC Boxing Club / SUMUD — DAH template as reference only.
  * Route stays `/clubs/centerdc` per Coach. Registration remains gated.
- * Accent is yellow to match the Center DC poster and culture band. DAH stays orange.
+ * Page accent is yellow. The hero uses the original red poster, without a recolor. DAH stays orange.
  */
 export const centerDcClub: ClubContent = {
   slug: "centerdc",

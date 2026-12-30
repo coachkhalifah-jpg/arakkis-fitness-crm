@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { alignCenterDcHero } from "../lib/alignCenterDcHero";
 import { useClub } from "../lib/clubContext";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -43,6 +44,8 @@ export function Hero() {
       window.dispatchEvent(new Event("hero-reveal"));
     };
 
+    const alignArt = () => alignCenterDcHero(root);
+
     if (reduceMotion) {
       gsap.set(lines, { yPercent: 0 });
       gsap.set(introCopy, { opacity: 1, y: 0 });
@@ -53,7 +56,16 @@ export function Hero() {
       gsap.set(img, { scale: 1 });
       gsap.set([headerA, headerB], { opacity: 0.12 });
       setRevealed(true);
-      return () => setRevealed(false);
+      alignArt();
+      const reducedImg = root.querySelector<HTMLImageElement>(".hero-art img");
+      reducedImg?.addEventListener("load", alignArt);
+      window.addEventListener("resize", alignArt);
+      document.fonts?.ready?.then(alignArt).catch(() => {});
+      return () => {
+        reducedImg?.removeEventListener("load", alignArt);
+        window.removeEventListener("resize", alignArt);
+        setRevealed(false);
+      };
     }
 
     gsap.set(lines, { yPercent: 115 });
@@ -140,11 +152,17 @@ export function Hero() {
           gsap.set(footer, { opacity: 0.85 * (1 - Math.min(1, p * 1.7)) });
         }
         setRevealed(p >= 0.92);
+        if (p >= 0.999) alignArt();
       },
     });
-    const refresh = () => requestAnimationFrame(() => ScrollTrigger.refresh());
+    const refresh = () =>
+      requestAnimationFrame(() => {
+        ScrollTrigger.refresh();
+        alignArt();
+      });
     refresh();
     window.addEventListener("load", refresh, { once: true });
+    window.addEventListener("resize", refresh);
     const art = root.querySelector<HTMLImageElement>(".hero-art img");
     if (art) {
       if (art.complete) refresh();
@@ -158,6 +176,7 @@ export function Hero() {
     return () => {
       intro.kill();
       trigger.kill();
+      window.removeEventListener("resize", refresh);
       setRevealed(false);
     };
   }, []);

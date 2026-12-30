@@ -162,17 +162,16 @@
   transform-origin: 50% 50%;
 }
 
-/* Center DC: stabilized crop places the left yellow bar under the Bismillah. */
+/* Center DC: fallback crop before script seats the red bar under the Bismillah. */
 .club-page--accent-yellow .hero-art img {
   object-position: 50% 59%;
 }
 
-/* Portrait viewports cover the poster by height, so the plate must grow before the bar can rise. */
+/* Portrait viewports cover the poster by height. Script grows the plate only as far as the Bismillah placement needs. */
 @media (max-aspect-ratio: 4 / 5) {
   .club-page--accent-yellow .hero-art img {
     top: auto;
     bottom: 0;
-    height: 116%;
     object-position: 12% 100%;
   }
 }
