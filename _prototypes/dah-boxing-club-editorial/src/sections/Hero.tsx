@@ -83,6 +83,7 @@ export function Hero() {
       .to(lines, { yPercent: 0, duration: 1, stagger: 0.1 }, 0.12)
       .to(invite, { opacity: 1, y: 0, duration: 0.65 }, 0.4)
       .to(footer, { opacity: 0.85, y: 0, duration: 0.65 }, 0.45);
+    intro.eventCallback("onComplete", () => alignArt());
 
     // ~50% of previous pin (was ~2.05 / 2.6 viewports)
     const pinDistance = () =>

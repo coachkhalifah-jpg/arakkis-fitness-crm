@@ -24,6 +24,12 @@ function imageScale(img: HTMLElement) {
   return new DOMMatrix(transform).a;
 }
 
+function introOffsetY(el: HTMLElement) {
+  const transform = getComputedStyle(el).transform;
+  if (!transform || transform === "none") return 0;
+  return new DOMMatrix(transform).f;
+}
+
 function clearAlignStyles(img: HTMLImageElement) {
   img.style.objectPosition = "";
   img.style.height = "";
@@ -59,6 +65,9 @@ export function alignCenterDcHero(root: HTMLElement) {
   if (!page || !img || !bismillah) return;
   if (!img.complete || img.naturalWidth === 0) return;
   if (Math.abs(imageScale(img) - 1) > 0.02) return;
+  // The intro drops the Bismillah a few pixels before it settles. Measuring
+  // that temporary position would leave the bar low after the glyph rises.
+  if (Math.abs(introOffsetY(bismillah)) > 0.5) return;
 
   clearAlignStyles(img);
 
