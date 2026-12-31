@@ -13,6 +13,7 @@ gsap.registerPlugin(ScrollTrigger);
 export function Hero() {
   const club = useClub();
   const rootRef = useRef<HTMLElement | null>(null);
+  const titleLines = club.heroTitleLines ?? [`${club.shortName} Boxing`, "Club."];
   const longMark = club.shortName.length > 6;
   const titleClass = longMark
     ? "hero-line block font-[family-name:var(--font-display)] text-[clamp(3.15rem,13.5vw,6.25rem)] font-normal uppercase leading-[0.84] tracking-[0.01em] text-cream"
@@ -209,10 +210,10 @@ export function Hero() {
         </div>
         <h1 className="flex w-full flex-col">
           <span className="hero-title-a block w-full overflow-hidden">
-            <span className={titleClass}>{club.shortName} Boxing</span>
+            <span className={titleClass}>{titleLines[0]}</span>
           </span>
           <span className="hero-title-b mt-1 block w-full overflow-hidden">
-            <span className={titleClass}>Club.</span>
+            <span className={titleClass}>{titleLines[1]}</span>
           </span>
         </h1>
 

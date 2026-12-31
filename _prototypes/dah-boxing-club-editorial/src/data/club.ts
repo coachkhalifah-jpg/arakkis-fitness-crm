@@ -52,6 +52,8 @@ export type ClubContent = {
   };
   /** Hero eyebrow under the bismillah. Defaults to the DAH line. */
   heroEyebrow?: string;
+  /** Hero headline lines. Defaults to "{shortName} Boxing" then "Club." */
+  heroTitleLines?: [string, string];
   /** In-hero explore CTA. Defaults to Explore current programs. */
   heroCtaLabel?: string;
   documentTitle?: string;
@@ -175,6 +177,7 @@ export const centerDcClub: ClubContent = {
     contactHref: approvedContact,
   },
   heroEyebrow: "Stand firm. Move with purpose.",
+  heroTitleLines: ["Center DC", "Boxing Club."],
   heroCtaLabel: "Explore SUMUD",
   documentTitle: "SUMUD | Center DC Boxing Club",
   documentDescription:
