@@ -15,14 +15,15 @@ const NAV_OFFSET_PX = -56;
  */
 export function scrollToTarget(
   target: string | HTMLElement,
-  options?: { offset?: number; duration?: number },
+  options?: { offset?: number; duration?: number; immediate?: boolean },
 ) {
   const offset = options?.offset ?? NAV_OFFSET_PX;
   const duration = options?.duration ?? 1.15;
+  const immediate = options?.immediate ?? false;
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   if (lenisInstance && !reduce) {
-    lenisInstance.scrollTo(target, { offset, duration, immediate: false });
+    lenisInstance.scrollTo(target, { offset, duration, immediate });
     return;
   }
 
@@ -30,5 +31,5 @@ export function scrollToTarget(
   if (!el) return;
 
   const top = el.getBoundingClientRect().top + window.scrollY + offset;
-  window.scrollTo({ top, behavior: reduce ? "auto" : "smooth" });
+  window.scrollTo({ top, behavior: reduce || immediate ? "auto" : "smooth" });
 }
