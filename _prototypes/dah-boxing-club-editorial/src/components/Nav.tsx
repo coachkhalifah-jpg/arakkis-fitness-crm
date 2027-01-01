@@ -328,7 +328,8 @@ export function Nav() {
                               }
                               event.preventDefault();
                               closeMenu();
-                              const delay = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+                              const delay = window.matchMedia("(prefers-reduced-motion: reduce)")
+                                .matches
                                 ? 0
                                 : 280;
                               window.setTimeout(() => navigate(link.href), delay);
