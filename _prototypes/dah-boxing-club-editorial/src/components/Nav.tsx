@@ -1,15 +1,19 @@
 import { useEffect, useId, useRef, useState } from "react";
 import gsap from "gsap";
-import { club } from "../data/club";
-import { navGroups } from "../data/nav";
+import { navGroupsForClub } from "../data/nav";
+import { useClub } from "../lib/clubContext";
+import { navigate } from "../lib/usePathname";
 
 /** Closest free GSAP stand-in for Zajno --o6 (.19,1,.22,1) */
 const O6 = "expo.out";
 
 export function Nav() {
+  const club = useClub();
+  const navGroups = navGroupsForClub(club);
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [rendered, setRendered] = useState(false);
+  const [heroRevealed, setHeroRevealed] = useState(false);
 
   const panelRef = useRef<HTMLElement | null>(null);
   const bgRef = useRef<HTMLDivElement | null>(null);
@@ -21,7 +25,14 @@ export function Nav() {
   const menuBtnRef = useRef<HTMLButtonElement | null>(null);
   const tlRef = useRef<gsap.core.Timeline | null>(null);
   const openRef = useRef(false);
+  const navTimerRef = useRef<number | null>(null);
   const titleId = useId();
+
+  const clearPendingNavigation = () => {
+    if (navTimerRef.current === null) return;
+    window.clearTimeout(navTimerRef.current);
+    navTimerRef.current = null;
+  };
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > Math.round(window.innerHeight * 1.85));
@@ -29,6 +40,22 @@ export function Nav() {
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+
+  useEffect(() => {
+    const sync = () =>
+      setHeroRevealed(
+        Boolean(document.querySelector(".club-page--accent-yellow.hero-art-revealed")),
+      );
+    sync();
+    window.addEventListener("scroll", sync, { passive: true });
+    window.addEventListener("hero-reveal", sync);
+    return () => {
+      window.removeEventListener("scroll", sync);
+      window.removeEventListener("hero-reveal", sync);
+    };
+  }, []);
+
+  useEffect(() => () => clearPendingNavigation(), []);
 
   useEffect(() => {
     openRef.current = open;
@@ -180,7 +207,7 @@ export function Nav() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open]);
 
-  const solid = scrolled && !open;
+  const solid = (scrolled || heroRevealed) && !open;
   const mark = open || solid ? "text-ink" : "text-cream";
   const action = open || solid ? "text-ink" : "text-cream";
 
@@ -303,7 +330,30 @@ export function Nav() {
                           <a
                             href={link.href}
                             className="menu-row-text grid min-h-12 grid-cols-[2.5rem_1fr] items-center gap-3 py-3.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange md:min-h-0 md:items-baseline md:py-3.5"
-                            onClick={closeMenu}
+                            onClick={(event) => {
+                              const modified =
+                                event.metaKey ||
+                                event.ctrlKey ||
+                                event.shiftKey ||
+                                event.altKey ||
+                                event.button !== 0;
+                              if (modified || !link.href.startsWith("/")) {
+                                clearPendingNavigation();
+                                closeMenu();
+                                return;
+                              }
+                              event.preventDefault();
+                              clearPendingNavigation();
+                              closeMenu();
+                              const delay = window.matchMedia("(prefers-reduced-motion: reduce)")
+                                .matches
+                                ? 0
+                                : 280;
+                              navTimerRef.current = window.setTimeout(() => {
+                                navTimerRef.current = null;
+                                navigate(link.href);
+                              }, delay);
+                            }}
                           >
                             <span className="text-sm font-medium text-ink/45">{link.n}</span>
                             <span className="text-[1.15rem] font-semibold tracking-tight md:text-[1.2rem]">

@@ -1,6 +1,6 @@
 import { useId, useState } from "react";
 import type { ProgramOffer } from "../data/programs";
-import { club } from "../data/club";
+import { useClub } from "../lib/clubContext";
 import { resolveRegisterCta } from "../config/launch";
 import { RevealText, SectionLabel } from "../components/RevealText";
 import { RegisterCta } from "../components/RegisterCta";
@@ -31,12 +31,20 @@ function commercialFacts(program: ProgramOffer) {
   ];
 }
 
-function ProgramModule({ program, multi }: { program: ProgramOffer; multi: boolean }) {
+function ProgramModule({
+  program,
+  multi,
+  clubSlug,
+}: {
+  program: ProgramOffer;
+  multi: boolean;
+  clubSlug: string;
+}) {
   const [detailsOpen, setDetailsOpen] = useState(false);
   const [scheduleOpen, setScheduleOpen] = useState(false);
   const detailsId = useId();
   const scheduleId = useId();
-  const cta = resolveRegisterCta(program);
+  const cta = resolveRegisterCta(program, clubSlug);
 
   return (
     <article
@@ -234,6 +242,7 @@ function ProgramModule({ program, multi }: { program: ProgramOffer; multi: boole
 }
 
 export function Program({ programs }: Props) {
+  const club = useClub();
   const multi = programs.length > 1;
 
   return (
@@ -253,7 +262,7 @@ export function Program({ programs }: Props) {
 
         <div className="mt-8 flex flex-col gap-12">
           {programs.map((program) => (
-            <ProgramModule key={program.id} program={program} multi={multi} />
+            <ProgramModule key={program.id} program={program} multi={multi} clubSlug={club.slug} />
           ))}
         </div>
 

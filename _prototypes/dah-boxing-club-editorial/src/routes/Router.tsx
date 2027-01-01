@@ -1,3 +1,4 @@
+import { clubPageForSlug } from "../data/club";
 import { marketingPaths } from "../config/urls";
 import { IntroDesktopLab } from "../lab/IntroDesktopLab";
 import { usePathname } from "../lib/usePathname";
@@ -11,6 +12,7 @@ import { NotFound } from "./NotFound";
  * `/` → Coach Khalifah homepage
  * `/clubs` → clubs discovery
  * `/clubs/dah` → accepted DAH DoR (soft-launch gated CTAs)
+ * `/clubs/centerdc` → Center DC Boxing Club / SUMUD (DAH template; registration gated)
  * `/__lab/intro-desktop` → local desktop intro layout lab (not production nav)
  * other `/clubs/:slug` → not available
  */
@@ -29,16 +31,15 @@ export function Router() {
     return <ClubsPage />;
   }
 
-  if (pathname === marketingPaths.dah) {
-    return <ClubPage />;
-  }
-
   if (pathname.startsWith("/clubs/")) {
     const slug = pathname.slice("/clubs/".length);
+    if (clubPageForSlug(slug)) {
+      return <ClubPage key={slug} slug={slug} />;
+    }
     return (
       <NotFound
         title="Club not available"
-        detail={`No marketing page is published for “${slug}” yet. DAH Boxing Club is the published club page.`}
+        detail={`No marketing page is published for “${slug}” yet.`}
       />
     );
   }

@@ -20,7 +20,7 @@ Future boxing clubs belong on the **same** marketing website:
 |------|--------|
 | 1 | Keep one Vite marketing app (`_prototypes/dah-boxing-club-editorial` → production SPA). |
 | 2 | Add a content pack: `src/data/*` (or Sheets → codegen) + `public/` assets for the slug. |
-| 3 | Expose the page at `/clubs/<slug>` (DAH ships at `/clubs/dah`). Soft-launch SPA router is on the deployment branch / PR #100. |
+| 3 | Expose the page at `/clubs/<slug>` (DAH ships at `/clubs/dah`; Center DC Boxing Club at `/clubs/centerdc`). Soft-launch SPA router is on the deployment branch / PR #100. |
 | 4 | Wire tip CTAs with absolute `arakkis.coachkhalifah.com` URLs; gate hard registration until legal + live slug. |
 | 5 | Update the Google Sheets Website Content & Publishing Register to match the freeze. |
 

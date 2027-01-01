@@ -22,6 +22,21 @@ export function dahRegisterSlug(): string {
 }
 
 /**
+ * Live Center DC series/occurrence `public_slug`.
+ * Leave unset until Coach verifies a real published slug.
+ */
+export function centerDcRegisterSlug(): string {
+  return String(import.meta.env.VITE_CENTER_DC_REGISTER_SLUG ?? "").trim();
+}
+
+/** Register slug for a marketing club page. Empty = soft CTA. */
+export function registerSlugForClub(clubSlug: string): string {
+  if (clubSlug === "centerdc") return centerDcRegisterSlug();
+  if (clubSlug === "dah") return dahRegisterSlug();
+  return "";
+}
+
+/**
  * Hard public-registration CTAs. Soft launch keeps this false/unset even if a slug exists.
  * Flip only after legal Participation is APPROVED + live slug verified.
  */
@@ -59,9 +74,9 @@ export type SoftLaunchState = {
   contactHref: string;
 };
 
-export function softLaunchState(): SoftLaunchState {
+export function softLaunchState(clubSlug = "dah"): SoftLaunchState {
   const origin = arakkisOrigin();
-  const registerSlug = dahRegisterSlug();
+  const registerSlug = registerSlugForClub(clubSlug);
   const publicRegistration = publicRegistrationEnabled();
   return {
     origin,

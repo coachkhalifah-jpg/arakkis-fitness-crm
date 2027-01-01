@@ -16,10 +16,10 @@ export function NotFound({
       </h1>
       <p className="max-w-[36ch] text-sm text-cream/70">{detail}</p>
       <a
-        href={marketingPaths.dah}
+        href={marketingPaths.clubsIndex}
         className="mt-2 inline-flex h-11 items-center bg-orange px-4 text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-ink"
       >
-        Go to DAH Boxing Club
+        See boxing clubs
       </a>
     </main>
   );

@@ -1,6 +1,6 @@
 /**
  * Clubs discovery page — approved copy (Homepage & Clubs Implementation Brief v1.0).
- * DAH is the only established club. Do not invent listings.
+ * Established clubs only. Do not invent unverified club facts.
  */
 
 export type ClubListing = {
@@ -63,5 +63,21 @@ export const clubListings: ClubListing[] = [
     ctaDestination: "/clubs/dah",
     artSrc: "/flyer-art.jpg",
     artAlt: "DAH Boxing Club",
+  },
+  {
+    clubName: "Center DC Boxing Club",
+    organizationName: "Center DC",
+    clubSlug: "centerdc",
+    location: "Washington DC",
+    tagline: "Boxing, conditioning & community",
+    description:
+      "Learn boxing, improve your conditioning and build composure under pressure with SUMUD.",
+    season: "Winter 2027",
+    programName: "SUMUD",
+    registrationStatus: "Registration opening soon",
+    ctaLabel: "Explore club",
+    ctaDestination: "/clubs/centerdc",
+    artSrc: "/centerdc-campaign-art.jpg",
+    artAlt: "Center DC Boxing Club",
   },
 ];
