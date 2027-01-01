@@ -17,7 +17,6 @@ export function Seasons() {
   const { headlineLines, body, signatureLines, sealText } = club.seasons;
   const timelineRef = useRef<HTMLDivElement | null>(null);
   const fillRef = useRef<HTMLDivElement | null>(null);
-  const sealRef = useRef<SVGSVGElement | null>(null);
 
   useEffect(() => {
     const timeline = timelineRef.current;
@@ -62,25 +61,6 @@ export function Seasons() {
     };
   }, [body.length]);
 
-  useEffect(() => {
-    const seal = sealRef.current;
-    if (!seal) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-    const speedUp = () => {
-      seal.style.animationDuration = "6s";
-    };
-    const restore = () => {
-      seal.style.animationDuration = "24s";
-    };
-    seal.addEventListener("mouseenter", speedUp);
-    seal.addEventListener("mouseleave", restore);
-    return () => {
-      seal.removeEventListener("mouseenter", speedUp);
-      seal.removeEventListener("mouseleave", restore);
-    };
-  }, []);
-
   return (
     <section
       id="seasons"
@@ -91,7 +71,7 @@ export function Seasons() {
         <div className="seasons-editorial__intro">
           <SectionLabel index="06" title="Our seasons" className="seasons-editorial__label" />
 
-          <svg ref={sealRef} className="seasons-seal" viewBox="0 0 200 200" aria-hidden="true">
+          <svg className="seasons-seal" viewBox="0 0 200 200" aria-hidden="true">
             <defs>
               <path
                 id="seasons-seal-circ"
