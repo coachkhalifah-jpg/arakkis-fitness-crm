@@ -2867,8 +2867,9 @@
   border-bottom: 0.14em solid currentColor;
 }
 
-.home-community-copy__cta:hover .home-community-copy__cta-arrow {
-  transform: translateX(4px);
+.home-community-copy__cta:hover .home-community-copy__cta-arrow,
+.home-community-copy__cta:focus-visible .home-community-copy__cta-arrow {
+  transform: translateX(5px);
 }
 
 .home-community-copy__cta:focus-visible {
@@ -2877,7 +2878,12 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .home-community-copy__cta:hover .home-community-copy__cta-arrow {
+  .home-community-copy__cta-arrow {
+    transition: none;
+  }
+
+  .home-community-copy__cta:hover .home-community-copy__cta-arrow,
+  .home-community-copy__cta:focus-visible .home-community-copy__cta-arrow {
     transform: none;
   }
 }
