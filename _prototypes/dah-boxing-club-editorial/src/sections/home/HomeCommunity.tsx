@@ -6,20 +6,13 @@ function ConversationArrow() {
   return (
     <svg
       className="home-community-copy__cta-arrow"
-      viewBox="0 0 78 28"
-      width="78"
-      height="28"
+      viewBox="0 0 109 38"
+      width="109"
+      height="38"
       aria-hidden="true"
       focusable="false"
     >
-      <path
-        d="M3 14h52"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="5.5"
-        strokeLinecap="square"
-      />
-      <path d="M46 3.5 74 14 46 24.5Z" fill="currentColor" />
+      <path fill="currentColor" d="M0 0h8v19h86V8L109 22.5 94 37V27H0V0Z" />
     </svg>
   );
 }

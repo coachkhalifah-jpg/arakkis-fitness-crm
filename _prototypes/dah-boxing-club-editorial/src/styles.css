@@ -2838,16 +2838,16 @@
 .home-community-copy__cta {
   display: inline-flex;
   margin-top: 0.55rem;
-  align-items: center;
-  gap: 0.95rem;
+  align-items: flex-start;
+  gap: clamp(1.55rem, 4.8vw, 2.75rem);
   width: fit-content;
   max-width: 100%;
   color: var(--home-bone);
-  font-family: var(--font-narrow);
-  font-size: clamp(1.05rem, 3.4vw, 1.45rem);
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  line-height: 1;
+  font-family: "Anton", "Archivo Narrow", var(--font-narrow), Impact, sans-serif;
+  font-size: clamp(1.2rem, 3.6vw, 1.7rem);
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  line-height: 0.92;
   text-transform: uppercase;
   text-decoration: none;
 }
@@ -2855,15 +2855,16 @@
 .home-community-copy__cta-arrow {
   display: block;
   flex: 0 0 auto;
-  width: clamp(3.4rem, 12vw, 4.85rem);
+  width: clamp(3.35rem, 10vw, 4.7rem);
   height: auto;
+  margin-top: -0.08em;
   transition: transform 0.25s ease;
 }
 
 .home-community-copy__cta-label {
   display: inline-block;
-  padding-bottom: 0.18em;
-  border-bottom: 0.18em solid currentColor;
+  padding-bottom: 0.22em;
+  border-bottom: 0.14em solid currentColor;
 }
 
 .home-community-copy__cta:hover .home-community-copy__cta-arrow {
