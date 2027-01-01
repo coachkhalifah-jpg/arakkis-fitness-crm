@@ -25,7 +25,14 @@ export function Nav() {
   const menuBtnRef = useRef<HTMLButtonElement | null>(null);
   const tlRef = useRef<gsap.core.Timeline | null>(null);
   const openRef = useRef(false);
+  const navTimerRef = useRef<number | null>(null);
   const titleId = useId();
+
+  const clearPendingNavigation = () => {
+    if (navTimerRef.current === null) return;
+    window.clearTimeout(navTimerRef.current);
+    navTimerRef.current = null;
+  };
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > Math.round(window.innerHeight * 1.85));
@@ -47,6 +54,8 @@ export function Nav() {
       window.removeEventListener("hero-reveal", sync);
     };
   }, []);
+
+  useEffect(() => () => clearPendingNavigation(), []);
 
   useEffect(() => {
     openRef.current = open;
@@ -322,17 +331,28 @@ export function Nav() {
                             href={link.href}
                             className="menu-row-text grid min-h-12 grid-cols-[2.5rem_1fr] items-center gap-3 py-3.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange md:min-h-0 md:items-baseline md:py-3.5"
                             onClick={(event) => {
-                              if (!link.href.startsWith("/")) {
+                              const modified =
+                                event.metaKey ||
+                                event.ctrlKey ||
+                                event.shiftKey ||
+                                event.altKey ||
+                                event.button !== 0;
+                              if (modified || !link.href.startsWith("/")) {
+                                clearPendingNavigation();
                                 closeMenu();
                                 return;
                               }
                               event.preventDefault();
+                              clearPendingNavigation();
                               closeMenu();
                               const delay = window.matchMedia("(prefers-reduced-motion: reduce)")
                                 .matches
                                 ? 0
                                 : 280;
-                              window.setTimeout(() => navigate(link.href), delay);
+                              navTimerRef.current = window.setTimeout(() => {
+                                navTimerRef.current = null;
+                                navigate(link.href);
+                              }, delay);
                             }}
                           >
                             <span className="text-sm font-medium text-ink/45">{link.n}</span>
