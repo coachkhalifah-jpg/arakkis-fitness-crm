@@ -65,10 +65,12 @@ export type ClubContent = {
   seasons: {
     /** Primary section promise — developmental journey, not calendar filler */
     headlineLines: string[];
-    /** Editorial body — season vs workouts; org-agnostic */
+    /** Editorial body — season vs workouts; org-agnostic; each line is a timeline note */
     body: string[];
     /** Quiet brand signature retained under the editorial stack */
     signatureLines: string[];
+    /** Orbiting seal copy around the seasons accent dot */
+    sealText: string;
   };
   finalCta: {
     lines: string[];
@@ -143,6 +145,7 @@ export const club: ClubContent = {
       "That's why we train in seasons. Each one presents a new opportunity to learn, refine our skills and discover what we're capable of.",
     ],
     signatureLines: ["Different seasons.", "Different challenges.", "One community."],
+    sealText: "Train in seasons · Everyone starts · Keep showing up ·",
   },
   finalCta: {
     lines: ["Come here.", "Get stronger.", "Together."],
