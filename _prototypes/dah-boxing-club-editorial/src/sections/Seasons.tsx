@@ -17,6 +17,7 @@ export function Seasons() {
   const { headlineLines, body, signatureLines, sealText } = club.seasons;
   const timelineRef = useRef<HTMLDivElement | null>(null);
   const fillRef = useRef<HTMLDivElement | null>(null);
+  const sealRef = useRef<SVGSVGElement | null>(null);
 
   useEffect(() => {
     const timeline = timelineRef.current;
@@ -61,6 +62,50 @@ export function Seasons() {
     };
   }, [body.length]);
 
+  useEffect(() => {
+    const seal = sealRef.current;
+    if (!seal) return;
+
+    const path = seal.querySelector("path");
+    const textPath = seal.querySelector("textPath");
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    const fitSealText = () => {
+      if (!path || !textPath) return;
+      textPath.removeAttribute("textLength");
+      textPath.removeAttribute("lengthAdjust");
+      const pathLength = path.getTotalLength();
+      const textLength = textPath.getComputedTextLength();
+      if (textLength <= 0) return;
+      textPath.setAttribute("textLength", String(pathLength));
+      textPath.setAttribute("lengthAdjust", "spacing");
+    };
+
+    void document.fonts.ready.then(fitSealText);
+    fitSealText();
+
+    const spinAnimation = () =>
+      seal.getAnimations().find((animation) => animation instanceof CSSAnimation);
+
+    const setSpinRate = (rate: number) => {
+      if (reduceMotion) return;
+      const animation = spinAnimation();
+      if (animation) animation.playbackRate = rate;
+    };
+
+    const speedUp = () => setSpinRate(4);
+    const slowDown = () => setSpinRate(1);
+
+    seal.addEventListener("pointerenter", speedUp);
+    seal.addEventListener("pointerleave", slowDown);
+
+    return () => {
+      seal.removeEventListener("pointerenter", speedUp);
+      seal.removeEventListener("pointerleave", slowDown);
+      setSpinRate(1);
+    };
+  }, [sealText]);
+
   return (
     <section
       id="seasons"
@@ -71,11 +116,11 @@ export function Seasons() {
         <div className="seasons-editorial__intro">
           <SectionLabel index="06" title="Our seasons" className="seasons-editorial__label" />
 
-          <svg className="seasons-seal" viewBox="0 0 200 200" aria-hidden="true">
+          <svg ref={sealRef} className="seasons-seal" viewBox="0 0 200 200" aria-hidden="true">
             <defs>
               <path
                 id="seasons-seal-circ"
-                d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"
+                d="M100,100 m-79.5,0 a79.5,79.5 0 1,1 159,0 a79.5,79.5 0 1,1 -159,0"
               />
             </defs>
             <text>
