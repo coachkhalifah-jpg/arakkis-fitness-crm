@@ -46,7 +46,6 @@ export function navGroupsForClub(club: ClubContent): NavGroup[] {
       n: "09",
       href: club.explore.allClubsHref,
       label: "All boxing clubs",
-      external: true,
     },
     {
       n: "10",

@@ -2,6 +2,7 @@ import { useEffect, useId, useRef, useState } from "react";
 import gsap from "gsap";
 import { navGroupsForClub } from "../data/nav";
 import { useClub } from "../lib/clubContext";
+import { navigate } from "../lib/usePathname";
 
 /** Closest free GSAP stand-in for Zajno --o6 (.19,1,.22,1) */
 const O6 = "expo.out";
@@ -320,7 +321,18 @@ export function Nav() {
                           <a
                             href={link.href}
                             className="menu-row-text grid min-h-12 grid-cols-[2.5rem_1fr] items-center gap-3 py-3.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange md:min-h-0 md:items-baseline md:py-3.5"
-                            onClick={closeMenu}
+                            onClick={(event) => {
+                              if (!link.href.startsWith("/")) {
+                                closeMenu();
+                                return;
+                              }
+                              event.preventDefault();
+                              closeMenu();
+                              const delay = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+                                ? 0
+                                : 280;
+                              window.setTimeout(() => navigate(link.href), delay);
+                            }}
                           >
                             <span className="text-sm font-medium text-ink/45">{link.n}</span>
                             <span className="text-[1.15rem] font-semibold tracking-tight md:text-[1.2rem]">
