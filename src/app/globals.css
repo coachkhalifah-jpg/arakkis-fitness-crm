@@ -14198,10 +14198,14 @@ body:has(.legal-document-page) {
   white-space: pre-wrap;
   color: #d5d8dc;
 }
+@media (max-width: 900px) {
+  .legal-document-nav {
+    padding-inline: 1rem;
+  }
+}
 @media (max-width: 640px) {
   .legal-document-nav {
     gap: 1rem;
-    padding-inline: 1rem;
   }
   .legal-document-main {
     width: min(100% - 1.5rem, 48rem);
