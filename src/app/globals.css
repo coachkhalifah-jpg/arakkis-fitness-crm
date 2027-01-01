@@ -14111,7 +14111,7 @@ body:has(.people-directory-page) .ops-template-overlay-nav {
   font-size: 1rem;
 }
 
-/* Public legal documents: Arakkis product chrome and type, instrument wording unchanged. */
+/* Public legal documents: editorial type on the Arakkis dark palette. Instrument wording unchanged. */
 body:has(.legal-document-page) {
   background: #111315;
 }
@@ -14124,74 +14124,69 @@ body:has(.legal-document-page) {
   border-bottom: 1px solid #41474e;
 }
 .legal-document-main {
-  width: min(100% - 2rem, 48rem);
+  width: min(100% - 3rem, 42rem);
   margin: 0 auto;
-  padding: 2.5rem 0 4.5rem;
+  padding: 3rem 0 5rem;
 }
-.legal-document-card {
-  border: 1px solid #383e45;
-  border-radius: 20px;
-  background: #1b1e22;
-  padding: clamp(1.25rem, 4vw, 2.5rem);
+.legal-document-article {
+  font-family:
+    ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New",
+    monospace;
 }
 .legal-document-kicker {
   margin: 0;
   color: #ff7a3d;
-  font-size: 0.65rem;
+  font-size: 0.78rem;
   font-weight: 400;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
 }
-.legal-document-card h1 {
-  margin: 0.85rem 0 0;
+.legal-document-article h1 {
+  margin: 1.1rem 0 0;
   color: #f7f5f0;
-  font-family:
-    "SF Pro Display",
-    -apple-system,
-    BlinkMacSystemFont,
-    "Helvetica Neue",
-    Arial,
-    sans-serif;
-  font-size: clamp(1.85rem, 4vw, 2.6rem);
-  font-weight: 800;
-  letter-spacing: -0.045em;
-  line-height: 1.05;
+  font-family: inherit;
+  font-size: clamp(1.35rem, 3.4vw, 1.85rem);
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  line-height: 1.35;
 }
 .legal-document-meta {
-  margin: 0.85rem 0 0;
+  margin: 1rem 0 0;
   color: #aeb3bb;
-  font-family: var(--font-oswald), "Oswald", sans-serif;
-  font-size: 0.95rem;
-  font-weight: 300;
-  line-height: 1.35;
+  font-family: inherit;
+  font-size: 0.92rem;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  line-height: 1.6;
+}
+.legal-document-rule {
+  width: 100%;
+  margin: 1.75rem 0 0;
+  border: 0;
+  border-top: 1px dashed #59616b;
 }
 .legal-document-body {
   display: grid;
-  gap: 1.75rem;
+  gap: 2rem;
   margin-top: 2rem;
   color: #f7f5f0;
-  font-family: var(--font-oswald), "Oswald", sans-serif;
-  font-size: 1.05rem;
-  font-weight: 300;
-  line-height: 1.45;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  line-height: 1.85;
 }
 .legal-document-body h2 {
   margin: 0;
   color: #f7f5f0;
-  font-family:
-    "SF Pro Display",
-    -apple-system,
-    BlinkMacSystemFont,
-    "Helvetica Neue",
-    Arial,
-    sans-serif;
-  font-size: 1.2rem;
-  font-weight: 700;
-  letter-spacing: -0.03em;
-  line-height: 1.2;
+  font-family: inherit;
+  font-size: 1.05rem;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  line-height: 1.45;
 }
 .legal-document-body p {
-  margin: 0.55rem 0 0;
+  margin: 0.85rem 0 0;
   color: #d5d8dc;
 }
 .legal-document-exact {
@@ -14200,15 +14195,31 @@ body:has(.legal-document-page) {
 }
 @media (max-width: 900px) {
   .legal-document-nav {
-    padding-inline: 1rem;
+    padding-inline: 1.25rem;
+  }
+  .legal-document-main {
+    width: min(100% - 2.5rem, 42rem);
+    padding-top: 2.25rem;
   }
 }
 @media (max-width: 640px) {
   .legal-document-nav {
     gap: 1rem;
+    padding-inline: 1.25rem;
   }
   .legal-document-main {
-    width: min(100% - 1.5rem, 48rem);
-    padding-top: 1.5rem;
+    width: min(100% - 2.5rem, 42rem);
+    padding: 1.75rem 0 3.5rem;
+  }
+  .legal-document-article h1 {
+    letter-spacing: 0.05em;
+  }
+  .legal-document-meta,
+  .legal-document-body {
+    letter-spacing: 0.03em;
+  }
+  .legal-document-body {
+    font-size: 0.98rem;
+    line-height: 1.75;
   }
 }

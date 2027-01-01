@@ -20,12 +20,13 @@ export default async function LegalDocumentPage({ params }: { params: Promise<{ 
         </Link>
       </nav>
       <main className="legal-document-main">
-        <article className="legal-document-card">
+        <article className="legal-document-article">
           <p className="legal-document-kicker">Eoke LLC</p>
           <h1>{document.title}</h1>
           <p className="legal-document-meta">
             Version {document.version} · Effective {document.effectiveDate} · Owner approved
           </p>
+          <hr className="legal-document-rule" />
           <div className="legal-document-body">
             {document.bodyText !== undefined ? (
               <div className="legal-document-exact">{document.bodyText}</div>
