@@ -9,8 +9,8 @@ gsap.registerPlugin(ScrollTrigger);
 /**
  * Section 06 — Our seasons.
  * Differentiates structured seasonal training from disconnected workouts.
- * Existing editorial copy stays; the old line-and-bar motif is replaced by
- * a scroll-filled timeline that lights each body note in turn.
+ * Coach-approved seasons summary is the visible body; the old line-and-bar
+ * motif is replaced by a scroll-filled timeline that lights each note in turn.
  */
 export function Seasons() {
   const club = useClub();
