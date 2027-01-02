@@ -1,7 +1,9 @@
 import { useId, useState } from "react";
 import type { ProgramOffer } from "../data/programs";
-import { club } from "../data/club";
+import { useClub } from "../lib/clubContext";
+import { resolveRegisterCta } from "../config/launch";
 import { RevealText, SectionLabel } from "../components/RevealText";
+import { RegisterCta } from "../components/RegisterCta";
 
 type Props = {
   programs: ProgramOffer[];
@@ -29,11 +31,20 @@ function commercialFacts(program: ProgramOffer) {
   ];
 }
 
-function ProgramModule({ program, multi }: { program: ProgramOffer; multi: boolean }) {
+function ProgramModule({
+  program,
+  multi,
+  clubSlug,
+}: {
+  program: ProgramOffer;
+  multi: boolean;
+  clubSlug: string;
+}) {
   const [detailsOpen, setDetailsOpen] = useState(false);
   const [scheduleOpen, setScheduleOpen] = useState(false);
   const detailsId = useId();
   const scheduleId = useId();
+  const cta = resolveRegisterCta(program, clubSlug);
 
   return (
     <article
@@ -114,12 +125,11 @@ function ProgramModule({ program, multi }: { program: ProgramOffer; multi: boole
       </div>
 
       <div className="mt-8 flex flex-col gap-4">
-        <a
-          href={program.registerHref}
+        <RegisterCta
+          cta={cta}
           className="flex h-14 w-full items-center justify-center bg-orange text-sm font-semibold uppercase tracking-[0.12em] text-ink"
-        >
-          {program.ctaLabel}
-        </a>
+          softClassName="flex h-14 w-full items-center justify-center bg-orange/55 text-sm font-semibold uppercase tracking-[0.12em] text-ink/80"
+        />
 
         <button
           type="button"
@@ -215,12 +225,11 @@ function ProgramModule({ program, multi }: { program: ProgramOffer; multi: boole
             <p className="mt-2 w-full font-sans text-sm leading-relaxed text-cream/80">
               {program.howToBegin.body}
             </p>
-            <a
-              href={program.registerHref}
+            <RegisterCta
+              cta={cta}
               className="mt-5 flex h-14 w-full items-center justify-center border border-cream bg-cream text-sm font-semibold uppercase tracking-[0.12em] text-ink"
-            >
-              {program.ctaLabel}
-            </a>
+              softClassName="mt-5 flex h-14 w-full items-center justify-center border border-cream/40 bg-cream/70 text-sm font-semibold uppercase tracking-[0.12em] text-ink/75"
+            />
           </div>
         </div>
       </div>
@@ -233,6 +242,7 @@ function ProgramModule({ program, multi }: { program: ProgramOffer; multi: boole
 }
 
 export function Program({ programs }: Props) {
+  const club = useClub();
   const multi = programs.length > 1;
 
   return (
@@ -252,7 +262,7 @@ export function Program({ programs }: Props) {
 
         <div className="mt-8 flex flex-col gap-12">
           {programs.map((program) => (
-            <ProgramModule key={program.id} program={program} multi={multi} />
+            <ProgramModule key={program.id} program={program} multi={multi} clubSlug={club.slug} />
           ))}
         </div>
 

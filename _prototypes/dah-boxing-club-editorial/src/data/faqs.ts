@@ -151,24 +151,27 @@ function ramadanAnswer(programs: ProgramOffer[]): FaqItem | null {
   if (withRamadan.length === 0) return null;
 
   if (withRamadan.length === 1) {
-    const schedule = withRamadan[0].commercial.ramadanTraining!.scheduleLabel;
+    const ramadan = withRamadan[0].commercial.ramadanTraining!;
     return {
       id: "ramadan",
       scope: "seasonal",
       question: "Will training continue during Ramadan?",
-      answer: `Yes. We plan to continue training during Ramadan with an adjusted pre-suhoor schedule from ${schedule}. Confirmed dates and any further adjustments will be communicated to participants.`,
+      answer: `Yes. We plan to continue training during Ramadan with an adjusted ${ramadan.windowLabel} schedule from ${ramadan.scheduleLabel}. Confirmed dates and any further adjustments will be communicated to participants.`,
     };
   }
 
   const detail = withRamadan
-    .map((p) => `${p.name}: pre-suhoor ${p.commercial.ramadanTraining!.scheduleLabel}`)
+    .map((p) => {
+      const ramadan = p.commercial.ramadanTraining!;
+      return `${p.name}: ${ramadan.windowLabel} ${ramadan.scheduleLabel}`;
+    })
     .join("; ");
 
   return {
     id: "ramadan",
     scope: "seasonal",
     question: "Will training continue during Ramadan?",
-    answer: `Yes. Programs with Ramadan adjustments plan to continue training on a pre-suhoor schedule (${detail}). Confirmed dates and any further adjustments will be communicated to participants.`,
+    answer: `Yes. Programs with Ramadan adjustments plan to continue training on an adjusted schedule (${detail}). Confirmed dates and any further adjustments will be communicated to participants.`,
   };
 }
 
@@ -176,7 +179,10 @@ function ramadanAnswer(programs: ProgramOffer[]): FaqItem | null {
  * Ordered FAQ for the active program set.
  * Shared policies stay static; commercial / trial / Ramadan answers derive from program config.
  */
-export function faqsForPrograms(programs: ProgramOffer[]): FaqItem[] {
+export function faqsForPrograms(
+  programs: ProgramOffer[],
+  answerOverrides?: Partial<Record<"trial" | "payment" | "ramadan", string>>,
+): FaqItem[] {
   const byId = new Map(sharedFaqs.map((item) => [item.id, item]));
 
   const orderedIds = [
@@ -199,17 +205,24 @@ export function faqsForPrograms(programs: ProgramOffer[]): FaqItem[] {
       id: "trial",
       scope: "program",
       question: "Can I try a class before committing?",
-      answer: trialAnswer(programs),
+      answer: answerOverrides?.trial ?? trialAnswer(programs),
     },
     payment: {
       id: "payment",
       scope: "program",
       question: "How does payment work?",
-      answer: paymentAnswer(programs),
+      answer: answerOverrides?.payment ?? paymentAnswer(programs),
     },
   };
 
-  const ramadan = ramadanAnswer(programs);
+  const ramadan = answerOverrides?.ramadan
+    ? {
+        id: "ramadan",
+        scope: "seasonal" as const,
+        question: "Will training continue during Ramadan?",
+        answer: answerOverrides.ramadan,
+      }
+    : ramadanAnswer(programs);
   const items: FaqItem[] = [];
 
   for (const id of orderedIds) {

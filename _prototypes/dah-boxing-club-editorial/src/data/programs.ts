@@ -1,6 +1,8 @@
 /**
- * Program-specific commercial information + live registration destinations.
- * Pricing, dates, and policies are provisional until approved.
+ * Program-specific commercial information + registration destinations.
+ * Visual/commercial baseline: tip DoR. Production register hrefs come from
+ * `config/launch.ts` + env (`VITE_DAH_REGISTER_SLUG`, `VITE_CENTER_DC_REGISTER_SLUG`, `VITE_PUBLIC_REGISTRATION_ENABLED`).
+ * Stub `registerHref` values below must stay empty — never ship freeze `-trial` placeholders.
  */
 
 export type TrainingStage = {
@@ -33,7 +35,10 @@ export type ProgramCommercial = {
   trialSessionCount: number;
   /** When present, Ramadan FAQ + seasonal note apply for this program */
   ramadanTraining?: {
+    /** Clock window shown in UI, e.g. "10:00–11:00 PM" */
     scheduleLabel: string;
+    /** Training window relative to prayer, e.g. "post-taraweeh" */
+    windowLabel: "pre-suhoor" | "post-taraweeh";
   };
 };
 
@@ -115,7 +120,7 @@ function deriveOfferFields(
   const seasonalNote = commercial.ramadanTraining
     ? {
         title: "Training through Ramadan",
-        body: `Adjusted pre-suhoor schedule (${commercial.ramadanTraining.scheduleLabel}).`,
+        body: `Adjusted ${commercial.ramadanTraining.windowLabel} schedule (${commercial.ramadanTraining.scheduleLabel}).`,
       }
     : undefined;
   return {
@@ -177,7 +182,8 @@ const fightWithinCommercial: ProgramCommercial = {
   installmentDates: ["January 14", "February 11", "March 11"],
   trialSessionCount: 2,
   ramadanTraining: {
-    scheduleLabel: "4:00–5:00 AM",
+    scheduleLabel: "10:00–11:00 PM",
+    windowLabel: "post-taraweeh",
   },
 };
 
@@ -205,7 +211,7 @@ export const fightWithin: ProgramOffer = {
     },
     {
       label: "Ramadan adjustment",
-      detail: `Pre-suhoor training ${fightWithinCommercial.ramadanTraining!.scheduleLabel}`,
+      detail: `Post-taraweeh training ${fightWithinCommercial.ramadanTraining!.scheduleLabel}`,
     },
     {
       label: "Make-up / holidays",
@@ -224,7 +230,8 @@ export const fightWithin: ProgramOffer = {
   ],
   seasonIncluded: seasonIncludedDefault,
   trainingMethod: trainingMethodDefault,
-  registerHref: "/register/the-fight-within-trial",
+  // Stub only — production href comes from env-gated launch resolver.
+  registerHref: "",
   ctaLabel: "Book your free trial",
   pricingDisclaimer: "*Illustrative price and venue pending approval.",
 };
@@ -287,7 +294,7 @@ export const openFloor: ProgramOffer = {
     ...seasonIncludedDefault.slice(1),
   ],
   trainingMethod: trainingMethodDefault,
-  registerHref: "/register/open-floor-conditioning-trial",
+  registerHref: "",
   ctaLabel: "Book your free trial",
   pricingDisclaimer: "*Illustrative price and venue pending approval.",
 };
@@ -350,12 +357,100 @@ export const footworkLab: ProgramOffer = {
     ...seasonIncludedDefault.slice(1),
   ],
   trainingMethod: trainingMethodDefault,
-  registerHref: "/register/footwork-lab-trial",
+  registerHref: "",
   ctaLabel: "Book your free trial",
   pricingDisclaimer: "*Illustrative price and venue pending approval.",
 };
 
+/** Center DC / SUMUD — DAH logistics, price, and Ramadan times are not inherited. */
+const centerDcCommercial: ProgramCommercial = {
+  seasonWeeks: 12,
+  totalPriceLabel: "Pricing TBD*",
+  installmentAmountLabel: "TBD*",
+  installmentCount: 3,
+  installmentDates: ["TBD", "TBD", "TBD"],
+  trialSessionCount: 2,
+};
+
+const centerDcDerived = deriveOfferFields(centerDcCommercial);
+
+export const centerDcFightWithin: ProgramOffer = {
+  id: "sumud",
+  indexLabel: "01",
+  meta: "Boxing & conditioning",
+  name: "SUMUD",
+  titleLines: ["SUMUD", "صمود"],
+  lede: "The art of standing firm. Learn to box, improve your conditioning and develop composure under pressure.",
+  seasonLabel: "Winter 2027",
+  seasonStart: "TBD",
+  seasonEnd: "TBD",
+  audience: "Adults",
+  experience: "All levels",
+  location: "Washington DC — venue TBD*",
+  scheduleSummary: "Wed Thu · 6:20–7:20 PM",
+  scheduleFull: [
+    { label: "Regular sessions", detail: "Wednesdays and Thursdays, 6:20–7:20 PM*" },
+    { label: "Season window", detail: "Season dates TBD*" },
+    { label: "Ramadan adjustment", detail: "Post-taraweeh training — time TBD*" },
+    {
+      label: "Make-up / holidays",
+      detail: "Confirm holiday and make-up handling with your coach before enrollment",
+    },
+  ],
+  capacityPaid: 10,
+  commercial: centerDcCommercial,
+  ...centerDcDerived,
+  trialOffer: "Trial details TBD*",
+  seasonalNote: {
+    title: "Training through Ramadan",
+    body: "Post-taraweeh training — time TBD*",
+  },
+  whatYoullLearn: [
+    "Stance, balance and purposeful footwork",
+    "Boxing fundamentals and defensive movement",
+    "Non-contact drills to practice composure under pressure",
+    "Progressive conditioning for strength and endurance",
+    "Consistent practice alongside a supportive community",
+  ],
+  seasonIncluded: seasonIncludedDefault,
+  trainingMethod: [
+    {
+      id: "prepare",
+      title: "Prepare",
+      summary: "Find your balance with mobility and movement preparation.",
+    },
+    {
+      id: "learn",
+      title: "Learn",
+      summary: "Develop your stance, footwork and technique through guided practice.",
+    },
+    {
+      id: "apply",
+      title: "Apply",
+      summary: "Put your technique into practice with coached drills and mittwork.",
+    },
+    {
+      id: "condition",
+      title: "Condition",
+      summary: "Build the endurance to stay composed as rounds become more challenging.",
+    },
+  ],
+  registerHref: "",
+  ctaLabel: "Book your free trial",
+  pricingDisclaimer: "*Pricing, schedule and venue pending approval.",
+};
+
 export const allPrograms = [fightWithin, openFloor, footworkLab] as const;
+
+export const programsByClubSlug: Record<string, readonly ProgramOffer[]> = {
+  dah: allPrograms,
+  centerdc: [centerDcFightWithin],
+};
+
+export function programsForClub(slug: string): ProgramOffer[] {
+  const list = programsByClubSlug[slug] ?? allPrograms;
+  return list.map((program) => ({ ...program }));
+}
 
 export type ProgramCount = 1 | 2 | 3;
 

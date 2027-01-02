@@ -1,7 +1,8 @@
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { club } from "../data/club";
+import { alignCenterDcHero } from "../lib/alignCenterDcHero";
+import { useClub } from "../lib/clubContext";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -10,7 +11,13 @@ gsap.registerPlugin(ScrollTrigger);
  * Pin distance ~50% of prior; explore CTA in-hero.
  */
 export function Hero() {
+  const club = useClub();
   const rootRef = useRef<HTMLElement | null>(null);
+  const titleLines = club.heroTitleLines ?? [`${club.shortName} Boxing`, "Club."];
+  const longMark = club.shortName.length > 6;
+  const titleClass = longMark
+    ? "hero-line block font-[family-name:var(--font-display)] text-[clamp(3.15rem,13.5vw,6.25rem)] font-normal uppercase leading-[0.84] tracking-[0.01em] text-cream"
+    : "hero-line block font-[family-name:var(--font-display)] text-[clamp(4.75rem,24vw,8rem)] font-normal uppercase leading-[0.84] tracking-[0.01em] text-cream";
 
   useEffect(() => {
     const root = rootRef.current;
@@ -31,6 +38,15 @@ export function Hero() {
     const lines = [lineA, lineB].filter(Boolean) as HTMLElement[];
     const introCopy = [bismillah, eyebrow, footer, invite].filter(Boolean) as HTMLElement[];
 
+    const page = root.closest(".club-page--accent-yellow");
+    const setRevealed = (revealed: boolean) => {
+      if (!page) return;
+      page.classList.toggle("hero-art-revealed", revealed);
+      window.dispatchEvent(new Event("hero-reveal"));
+    };
+
+    const alignArt = () => alignCenterDcHero(root);
+
     if (reduceMotion) {
       gsap.set(lines, { yPercent: 0 });
       gsap.set(introCopy, { opacity: 1, y: 0 });
@@ -40,7 +56,17 @@ export function Hero() {
       });
       gsap.set(img, { scale: 1 });
       gsap.set([headerA, headerB], { opacity: 0.12 });
-      return;
+      setRevealed(true);
+      alignArt();
+      const reducedImg = root.querySelector<HTMLImageElement>(".hero-art img");
+      reducedImg?.addEventListener("load", alignArt);
+      window.addEventListener("resize", alignArt);
+      document.fonts?.ready?.then(alignArt).catch(() => {});
+      return () => {
+        reducedImg?.removeEventListener("load", alignArt);
+        window.removeEventListener("resize", alignArt);
+        setRevealed(false);
+      };
     }
 
     gsap.set(lines, { yPercent: 115 });
@@ -58,6 +84,7 @@ export function Hero() {
       .to(lines, { yPercent: 0, duration: 1, stagger: 0.1 }, 0.12)
       .to(invite, { opacity: 1, y: 0, duration: 0.65 }, 0.4)
       .to(footer, { opacity: 0.85, y: 0, duration: 0.65 }, 0.45);
+    intro.eventCallback("onComplete", () => alignArt());
 
     // ~50% of previous pin (was ~2.05 / 2.6 viewports)
     const pinDistance = () =>
@@ -126,11 +153,18 @@ export function Hero() {
         if (footer) {
           gsap.set(footer, { opacity: 0.85 * (1 - Math.min(1, p * 1.7)) });
         }
+        setRevealed(p >= 0.92);
+        if (p >= 0.999) alignArt();
       },
     });
-    const refresh = () => requestAnimationFrame(() => ScrollTrigger.refresh());
+    const refresh = () =>
+      requestAnimationFrame(() => {
+        ScrollTrigger.refresh();
+        alignArt();
+      });
     refresh();
     window.addEventListener("load", refresh, { once: true });
+    window.addEventListener("resize", refresh);
     const art = root.querySelector<HTMLImageElement>(".hero-art img");
     if (art) {
       if (art.complete) refresh();
@@ -144,6 +178,8 @@ export function Hero() {
     return () => {
       intro.kill();
       trigger.kill();
+      window.removeEventListener("resize", refresh);
+      setRevealed(false);
     };
   }, []);
 
@@ -169,19 +205,15 @@ export function Hero() {
             {"\uFDFD"}
           </p>
           <p className="hero-eyebrow mt-2 text-[0.95rem] font-medium text-cream/80">
-            You&apos;ve made it.
+            {club.heroEyebrow ?? "You've made it."}
           </p>
         </div>
         <h1 className="flex w-full flex-col">
           <span className="hero-title-a block w-full overflow-hidden">
-            <span className="hero-line block font-[family-name:var(--font-display)] text-[clamp(4.75rem,24vw,8rem)] font-normal uppercase leading-[0.84] tracking-[0.01em] text-cream">
-              {club.shortName} Boxing
-            </span>
+            <span className={titleClass}>{titleLines[0]}</span>
           </span>
           <span className="hero-title-b mt-1 block w-full overflow-hidden">
-            <span className="hero-line block font-[family-name:var(--font-display)] text-[clamp(4.75rem,24vw,8rem)] font-normal uppercase leading-[0.84] tracking-[0.01em] text-cream">
-              Club.
-            </span>
+            <span className={titleClass}>{titleLines[1]}</span>
           </span>
         </h1>
 
@@ -190,7 +222,7 @@ export function Hero() {
             href="#programs"
             className="inline-flex h-12 items-center bg-orange px-5 text-[0.78rem] font-semibold uppercase tracking-[0.14em] text-ink"
           >
-            Explore current programs
+            {club.heroCtaLabel ?? "Explore current programs"}
           </a>
         </div>
       </div>

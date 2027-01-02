@@ -3,6 +3,7 @@ import Lenis from "lenis";
 import "lenis/dist/lenis.css";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { setLenisInstance } from "./scrollTo";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -49,6 +50,7 @@ export function useLenis() {
       syncTouch: false,
       touchMultiplier: 2,
     });
+    setLenisInstance(lenis);
 
     const syncScrollTrigger = () => ScrollTrigger.update();
     lenis.on("scroll", syncScrollTrigger);
@@ -70,6 +72,7 @@ export function useLenis() {
       window.clearTimeout(t2);
       window.removeEventListener("load", refresh);
       gsap.ticker.remove(ticker);
+      setLenisInstance(null);
       lenis.destroy();
     };
   }, []);

@@ -1,0 +1,76 @@
+/* —— Approach + mitt —— */
+.home-belief {
+  display: grid;
+  gap: 2.75rem;
+  align-items: start;
+}
+
+.home-belief__copy,
+.home-belief__copy .line,
+.home-belief__copy .word {
+  font-family: "Archivo Narrow", var(--font-narrow), system-ui, sans-serif;
+}
+
+.home-belief__aside {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.75rem;
+}
+
+.home-belief__clip {
+  width: min(100%, 18rem);
+}
+
+@media (min-width: 900px) {
+  /* Pull type + media into one cluster — no empty mid-field */
+  .home-panel--night:has(.home-belief) {
+    padding-block: clamp(3rem, 6vw, 4.5rem);
+  }
+
+  .home-belief {
+    width: max-content;
+    max-width: 100%;
+    margin-inline: auto;
+    grid-template-columns: minmax(18rem, 28rem) minmax(15rem, 18rem);
+    gap: 1.35rem 1.5rem;
+    align-items: start;
+  }
+
+  .home-stack--belief {
+    gap: 0.95rem;
+    max-width: none;
+  }
+
+  .home-stack--belief .home-stack__display--belief {
+    max-width: 13ch;
+    font-size: clamp(2.6rem, 5vw, 4.25rem);
+  }
+
+  .home-belief__aside {
+    gap: 1.25rem;
+    align-items: stretch;
+  }
+
+  .home-belief__clip {
+    width: 100%;
+    max-width: none;
+  }
+
+  .home-stack--belief .home-stack__emphasis {
+    margin-top: 0.35rem;
+  }
+
+  .home-mitt {
+    padding-top: 2rem;
+  }
+}
+
+.home-mitt {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding-top: 2.75rem;

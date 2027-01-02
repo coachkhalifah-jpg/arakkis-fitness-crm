@@ -3,7 +3,7 @@
 Sources for the template Coach provided:
 
 1. **Full multi-page lemon-bureau HTML/CSS:** `_prototypes/lemon-bureau-reference/` (see `COMPONENT_INVENTORY.md` for **LB-** IDs).  
-2. **Runnable DAH-adapted motion:** `_prototypes/dah-boxing-club-boutique/` on **5175** (**CG-** IDs below).
+2. **Runnable DAH-adapted motion:** `_prototypes/dah-boxing-club-editorial/` on **5176** (**CG-** IDs below; earlier boutique draft retired).
 
 Use the **IDs** below when directing scroll / motion changes on the editorial page (**5176**). For patterns that only exist on Studio/Work/Contact (team sticky, work carousel, contact cube), use the **LB-** IDs in the lemon reference inventory.
 

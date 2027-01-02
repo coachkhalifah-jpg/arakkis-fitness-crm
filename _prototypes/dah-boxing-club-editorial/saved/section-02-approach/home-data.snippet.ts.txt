@@ -1,0 +1,21 @@
+// From src/data/home.ts — copy used by section 02 + mitt + marquee
+
+  belief: {
+    id: "home-belief",
+    sectionLabel: "02 / The approach",
+    headline: "I believe in meeting you where you are.",
+    body: "Whether you've never thrown a punch, want to refine your technique, or simply want to look and feel better.",
+    emphasis: "You don't need to be in shape to begin.",
+    closing: "That's what we're here to work on.",
+  }
+
+  marquee: {
+    words: ["LEARN", "TRAIN", "PROGRESS", "GROW"],
+  }
+
+  mitt: {
+    cue: "Hit here.",
+    hint: "Tap the mitt to try the interaction.",
+    src: "/focus-mitts.png",
+    alt: "Focus mitts",
+  }
