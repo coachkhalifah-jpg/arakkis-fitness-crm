@@ -140,9 +140,9 @@ export const club: ClubContent = {
   seasons: {
     headlineLines: ["Something to", "work towards."],
     body: [
-      "Train in season. Keep showing up. Achieve together.",
-      "A workout fills the hour. Training gives you a purpose, a direction, and something worth working toward.",
-      "Each season is a new chance to learn, refine your craft, and find out what this community can do.",
+      "There's a difference between working out and training.",
+      "Training means having a purpose. A direction. Something you're working towards.",
+      "That's why we train in seasons. Each one presents a new opportunity to learn, refine our skills and discover what we're capable of.",
     ],
     signatureLines: ["Different seasons.", "Different challenges.", "One community."],
     sealText: "Train in season · Keep showing up · Achieve together ·",
